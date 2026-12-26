@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grocery POS - billing prototype</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--bg:#eef1ee;--card:#fff;--ink:#17211b;--soft:#5b685f;--line:#d6ddd7;--brand:#0b6b43;--brand2:#e2f1e8;--red:#b3261e;--amber:#ffc83d}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:grid;grid-template-rows:auto 1fr;background:var(--bg);color:var(--ink);font:16px/1.35 "Segoe UI","Nirmala UI",sans-serif;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:46px;padding:8px 14px;font-weight:600}
+button:hover{border-color:var(--brand)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+header{display:flex;gap:12px;align-items:center;padding:10px 18px;background:var(--ink);color:#fff}
+header b{font-size:18px}header .sp{flex:1}
+header button{background:transparent;color:#fff;border-color:#55635a}
+.tag{font-size:13px;background:var(--amber);color:#17211b;border-radius:6px;padding:3px 8px;font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);min-height:0}
+.shop{padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-height:0}
+#search{width:100%;height:58px;border:2px solid var(--brand);border-radius:12px;padding:0 18px;font-size:20px;background:#fff}
+#cats{display:flex;gap:8px;flex-wrap:wrap}
+#cats button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+#grid{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;align-content:start;padding:3px}
+.item{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:138px;gap:2px;padding:12px}
+.item .pic{font-size:36px;line-height:1.15}.item .nm{flex:1}.item .pr{color:var(--brand);font-weight:700}
+.item small{color:var(--soft);font-weight:400}
+.demo{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.demo button{min-height:38px;font-size:14px;padding:4px 10px}
+.bill{background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.bill h2{font-size:18px;margin:0;padding:14px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+#lines{flex:1;overflow:auto}
+.empty{padding:50px 30px;text-align:center;color:var(--soft)}
+.line{padding:10px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.line.new{background:var(--brand2)}
+.line .amt,.num{font-variant-numeric:tabular-nums}.line .amt{font-weight:700}
+.line small{color:var(--soft)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{min-height:40px;width:42px;padding:0;font-size:20px}.qty span{min-width:30px;text-align:center;font-weight:700}
+.qty .del{color:var(--red);width:auto;padding:0 10px;font-size:14px}
+.tot{padding:12px 18px 18px;border-top:2px solid var(--ink)}
+.row{display:flex;justify-content:space-between;color:var(--soft)}
+.big{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;margin:4px 0 12px}
+.big span:last-child{font-size:38px}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+#pay{width:100%;min-height:68px;font-size:24px}
+dialog{border:0;border-radius:16px;padding:24px;width:min(480px,94vw);max-height:94vh;color:var(--ink)}
+dialog::backdrop{background:#101a14a8}
+dialog h3{margin:0 0 4px;font-size:22px}dialog p{margin:4px 0 12px;color:var(--soft)}
+dialog label{display:block;font-weight:600;margin:10px 0 4px}
+dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);border-radius:10px;padding:0 14px;font-size:22px;background:#fff}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.keys button{font-size:20px}
+.weigh{display:flex;gap:8px}.weigh input{flex:1;min-width:0}.weigh button{min-width:62px;font-size:20px}.weigh button[aria-pressed=true]{background:var(--ink);color:#fff}
+.foot{display:flex;gap:8px;margin-top:14px}.foot button{flex:1;min-height:56px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.tabs button{padding:6px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.err{color:var(--red);font-weight:600;min-height:22px;margin-top:8px}
+.change{font-size:30px;font-weight:700;color:var(--brand)}
+#receipt{font:13px/1.4 Consolas,"Nirmala UI",monospace;width:72mm;max-width:100%;margin:12px auto;border:1px dashed var(--line);padding:10px;max-height:44vh;overflow:auto}
+#receipt .c{text-align:center}#receipt .r{display:flex;justify-content:space-between;gap:8px}#receipt hr{border:0;border-top:1px dashed #000}
+#toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);padding:14px 22px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;z-index:9}
+@media(max-width:800px){body{display:block;overflow:auto;height:auto;padding-bottom:210px}main{display:block}header{flex-wrap:wrap;padding:10px 12px}header .sp{display:none}.shop{height:auto;padding:12px}#grid{height:46vh;flex:none;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}#cats{flex-wrap:nowrap;overflow-x:auto}#cats button{flex:none}#search{font-size:16px}.bill{border-left:0}.empty{padding:20px}
+.tot{position:fixed;left:0;right:0;bottom:0;background:var(--card);padding:8px 12px 12px;z-index:2}.big{margin:0 0 6px}.big span:last-child{font-size:28px}.acts button{padding:4px}#pay{min-height:52px;font-size:20px}dialog{padding:16px}.keys{margin:6px 0;gap:6px}#toast{width:90vw}}
+@media print{@page{size:80mm auto;margin:3mm}body{display:block;height:auto;overflow:visible;background:#fff}header,main,#toast,.noprint{display:none!important}dialog{position:static;padding:0;margin:0;width:auto;max-height:none;overflow:visible}#receipt{border:0;max-height:none;margin:0;padding:0;overflow:visible}}
+</style>
+</head>
+<body>
+<header>
+  <b data-t="shop"></b><span class="tag" data-t="proto"></span><span class="sp"></span>
+  <span data-t="counter"></span>
+  <button id="heldBtn"></button>
+  <button id="lang"></button>
+</header>
+<main>
+  <section class="shop">
+    <input id="search" autocomplete="off" spellcheck="false">
+    <div id="cats"></div>
+    <div id="grid"></div>
+    <div class="demo"><span data-t="noScanner"></span>
+      <button data-scan="milk" data-t="scanMilk"></button>
+      <button data-scan="expired" data-t="scanExpired"></button>
+    </div>
+  </section>
+  <section class="bill">
+    <h2><span data-t="bill"></span><span id="count"></span></h2>
+    <div id="lines"></div>
+    <div class="tot">
+      <div class="row" id="discRow"><span id="discName"></span><span class="num" id="discAmt"></span></div>
+      <div class="big"><span data-t="total"></span><span class="num" id="total"></span></div>
+      <div class="acts"><button id="hold" data-t="hold"></button><button id="disc" data-t="discount"></button><button id="clear" data-t="clear"></button></div>
+      <button class="primary" id="pay" data-t="pay"></button>
+    </div>
+  </section>
+</main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="alert" hidden></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const touch=matchMedia('(pointer:coarse)').matches,hosted=self!==top; // hosted pages cannot print
+const toSearch=()=>{if(!touch)$('#search').focus()}; // on phones this would open the keyboard on every tap
+const T={
+en:{shop:'Sample Grocery',proto:'Demo only',counter:'Counter 1',bill:'Current bill',total:'Total',hold:'Hold (F4)',discount:'Discount',clear:'Clear',pay:'Pay (F9)',search:'Scan a barcode or type a name (F2)',held:'Held bills',items:'items',empty:'Scan or tap an item to start',noScanner:'No scanner? Try:',scanMilk:'Scan milk powder',scanExpired:'Scan expired yoghurt',all:'All',veg:'Vegetables & fruit',dry:'Rice & dry food',dairy:'Milk & eggs',drinks:'Drinks',home:'Home care',remove:'Remove',notFound:'Item not found. Check the barcode or search by name.',many:'Several items match. Tap the right one.',expired:'This item has expired. Do not sell it.',weight:'Weight from the scale',price:'Price',add:'Add to bill',cancel:'Cancel',badWeight:'Enter a weight from 5 g to 100 kg.',payTitle:'Payment',cash:'Cash',card:'Card',qr:'LANKAQR',credit:'Credit',given:'Cash received',exact:'Exact',change:'Change',short:'The cash received is less than the total.',finish:'Finish sale',cardMsg:'Take the payment on the card machine, then press Finish.',qrMsg:'Ask the customer to scan the shop QR. Check the payment arrived, then press Finish.',customer:'Customer',owes:'Already owes',limit:'Limit',over:'This sale goes over the credit limit.',done:'Sale complete',print:'Print receipt',next:'New sale',discTitle:'Bill discount',percent:'Discount %',pin:'Manager PIN (needed above 10%)',badPct:'Enter a number from 0 to 100.',badPin:'The manager PIN is not correct.',apply:'Apply',clearQ:'Clear this bill?',clearP:'All items will be removed.',yesClear:'Yes, clear it',noHeld:'No held bills.',open:'Open',busy:'Hold or finish the current bill first.',thanks:'Thank you. Come again!',retail:'Retail sale',receipt:'Receipt',close:'Close',lang:'සිංහල'},
+si:{shop:'ආදර්ශ සිල්ලර කඩය',proto:'ආදර්ශනයක් පමණි',counter:'කවුන්ටරය 1',bill:'වත්මන් බිල',total:'එකතුව',hold:'රඳවන්න (F4)',discount:'වට්ටම',clear:'මකන්න',pay:'ගෙවන්න (F9)',search:'බාර්කෝඩ් ස්කෑන් කරන්න හෝ නම ලියන්න (F2)',held:'රඳවා ඇති බිල්',items:'භාණ්ඩ',empty:'ආරම්භ කිරීමට භාණ්ඩයක් ස්කෑන් කරන්න හෝ තෝරන්න',noScanner:'ස්කෑනරයක් නැද්ද? උත්සාහ කරන්න:',scanMilk:'කිරිපිටි ස්කෑන් කරන්න',scanExpired:'කල් ඉකුත් වූ යෝගට්',all:'සියල්ල',veg:'එළවළු සහ පලතුරු',dry:'සහල් සහ වියළි ආහාර',dairy:'කිරි සහ බිත්තර',drinks:'බීම',home:'ගෘහ භාණ්ඩ',remove:'ඉවත් කරන්න',notFound:'භාණ්ඩය හමු නොවීය. බාර්කෝඩ් පරීක්ෂා කරන්න හෝ නමින් සොයන්න.',many:'භාණ්ඩ කිහිපයක් ගැළපේ. නිවැරදි එක තෝරන්න.',expired:'මෙම භාණ්ඩය කල් ඉකුත් වී ඇත. විකුණන්න එපා.',weight:'තරාදියේ බර',price:'මිල',add:'බිලට එක් කරන්න',cancel:'අවලංගු කරන්න',badWeight:'5 g සිට 100 kg දක්වා බරක් ඇතුළත් කරන්න.',payTitle:'ගෙවීම',cash:'මුදල්',card:'කාඩ්පත',qr:'LANKAQR',credit:'ණයට',given:'ලැබුණු මුදල',exact:'හරියටම',change:'ඉතිරි මුදල',short:'ලැබුණු මුදල එකතුවට වඩා අඩුය.',finish:'අවසන් කරන්න',cardMsg:'කාඩ් යන්ත්‍රයෙන් ගෙවීම ලබාගෙන අවසන් කරන්න ඔබන්න.',qrMsg:'QR කේතය ස්කෑන් කරවා, ගෙවීම ලැබුණු පසු අවසන් කරන්න ඔබන්න.',customer:'පාරිභෝගිකයා',owes:'දැනට ණය',limit:'සීමාව',over:'මෙම විකිණීම ණය සීමාව ඉක්මවයි.',done:'විකිණීම සම්පූර්ණයි',print:'රිසිට්පත මුද්‍රණය',next:'නව විකිණීමක්',discTitle:'බිලේ වට්ටම',percent:'වට්ටම %',pin:'කළමනාකරු PIN (10% ට වැඩි නම්)',badPct:'0 සිට 100 දක්වා අගයක් ඇතුළත් කරන්න.',badPin:'කළමනාකරු PIN වැරදියි.',apply:'යොදන්න',clearQ:'මෙම බිල මකන්නද?',clearP:'සියලු භාණ්ඩ ඉවත් වේ.',yesClear:'ඔව්, මකන්න',noHeld:'රඳවා ඇති බිල් නැත.',open:'විවෘත කරන්න',busy:'පළමුව වත්මන් බිල රඳවන්න හෝ අවසන් කරන්න.',thanks:'ස්තූතියි. නැවත එන්න!',retail:'සිල්ලර විකිණීම',receipt:'රිසිට්පත',close:'වසන්න',lang:'English'}
+};
+const ean=s=>{let n=0;[...s].forEach((d,i)=>n+=d*(i%2?3:1));return s+(10-n%10)%10};
+const code=n=>ean('20'+String(n).padStart(10,'0'));
+// id, English, Sinhala, picture, category, price in cents (per kg if sold by weight), sold by weight, expired, show price per 100 g
+const P=[
+[1,'Carrot','කැරට්','🥕','veg',42000,1],[2,'Big onion','ලොකු ලූනු','🧅','veg',28000,1],[3,'Potato','අර්තාපල්','🥔','veg',32000,1],[4,'Tomato','තක්කාලි','🍅','veg',36000,1],[5,'Banana','කෙසෙල්','🍌','veg',26000,1],[6,'Coconut','පොල්','🥥','veg',18000],
+[7,'Samba rice','සම්බා සහල්','🍚','dry',26000,1],[8,'Red lentils','පරිප්පු','🫘','dry',34000,1],[9,'White sugar','සුදු සීනි','🧂','dry',27000,1],[21,'Chilli powder','මිරිස් කුඩු','🌶️','dry',180000,1,0,1],[10,'Bread 450 g','පාන් 450 g','🍞','dry',15000],[11,'Biscuits 200 g','බිස්කට් 200 g','🍪','dry',24000],
+[12,'Milk powder 400 g','කිරිපිටි 400 g','🥛','dairy',112000],[13,'Egg','බිත්තර','🥚','dairy',4000],[14,'Butter 200 g','බටර් 200 g','🧈','dairy',86000],[15,'Yoghurt 80 g','යෝගට් 80 g','🍨','dairy',8000,0,1],
+[16,'Tea 200 g','තේ 200 g','🍵','drinks',46000],[17,'Water 1.5 L','වතුර 1.5 L','💧','drinks',13000],[18,'Orange drink 1 L','දොඩම් බීම 1 L','🧃','drinks',35000],
+[19,'Bath soap','නාන සබන්','🧼','home',16000],[20,'Washing powder 1 kg','රෙදි සෝදන කුඩු 1 kg','🧺','home',52000]
+].map(([id,en,si,pic,cat,price,kg,exp,g100])=>({id,en,si,pic,cat,price,kg:!!kg,exp:!!exp,g100:!!g100,code:code(id)}));
+const customers=[{n:'Customer A',owes:350000,limit:1000000},{n:'Customer B',owes:1920000,limit:2000000}];
+let lang='en',cat='all',lines=[],pct=0,held=[],no=1,last=null,toastTimer;
+const t=k=>T[lang][k],name=p=>p[lang];
+const rs=c=>'Rs. '+(c/100).toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2});
+const unitPrice=p=>p.g100?p.price/10:p.price,per=p=>p.kg?(p.g100?'/100 g':'/kg'):'';
+const lineAmt=l=>l.p.kg?Math.round(l.p.price*l.q/1000):l.p.price*l.q;
+const sub=()=>lines.reduce((a,l)=>a+lineAmt(l),0),discount=()=>Math.round(sub()*pct/100),total=()=>sub()-discount();
+const qtyText=l=>l.p.kg?(l.q/1000).toFixed(3)+' kg':String(l.q);
+
+function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.hidden=true,3500)}
+function add(p,q){
+  if(p.exp)return toast(t('expired'));
+  if(p.kg&&!q)return weigh(p);
+  const same=!p.kg&&lines.find(l=>l.p===p);
+  if(same){same.q++;last=same}else{last={p,q:q||1};lines.push(last)}
+  $('#toast').hidden=true;draw();
+}
+function matches(s){s=s.toLowerCase();return P.filter(p=>p.en.toLowerCase().includes(s)||p.si.includes(s))}
+function scan(s){
+  s=s.trim();if(!s)return;
+  $('#search').value='';
+  const exact=P.find(p=>p.code===s);
+  if(exact)add(exact);
+  else if(/^21\d{11}$/.test(s)&&ean(s.slice(0,12))===s){ // scale label: 21 + item(5) + grams(5) + check
+    const p=P.find(p=>p.kg&&p.id===+s.slice(2,7)),g=+s.slice(7,12);
+    p&&g?add(p,g):toast(t('notFound'));
+  }else{
+    const m=/^\d{6,}$/.test(s)?[]:matches(s);
+    if(m.length===1)add(m[0]);
+    else if(m.length){$('#search').value=s;toast(t('many'))}
+    else toast(t('notFound'));
+  }
+  grid();
+}
+function grid(){
+  const s=$('#search').value.trim(),list=s&&!/^\d+$/.test(s)?matches(s):P.filter(p=>cat==='all'||p.cat===cat);
+  $('#grid').innerHTML=list.map(p=>`<button class="item" data-id="${p.id}"><span class="pic">${p.pic}</span><span class="nm">${name(p)}</span><span class="pr num">${rs(unitPrice(p))}<small>${per(p)}</small></span></button>`).join('')||`<p>${t('notFound')}</p>`;
+}
+function draw(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  $('#search').placeholder=t('search');$('#search').setAttribute('aria-label',t('search'));$('#lang').textContent=t('lang');
+  $('#heldBtn').textContent=`${t('held')} (${held.length})`;
+  $('#cats').innerHTML=['all','veg','dry','dairy','drinks','home'].map(c=>`<button data-cat="${c}" aria-pressed="${c===cat}">${t(c)}</button>`).join('');
+  grid();
+  $('#lines').innerHTML=lines.map((l,i)=>`<div class="line ${l===last?'new':''}"><div><b>${name(l.p)}</b><br><small class="num">${qtyText(l)} × ${rs(unitPrice(l.p))}${per(l.p)}</small></div><div class="amt">${rs(lineAmt(l))}</div>
+  <div class="qty">${l.p.kg?'':`<button data-dec="${i}" aria-label="−1 ${name(l.p)}">−</button><span>${l.q}</span><button data-inc="${i}" aria-label="+1 ${name(l.p)}">+</button>`}<button class="del" data-del="${i}">${t('remove')}</button></div></div>`).join('')||`<div class="empty">${t('empty')}</div>`;
+  if(last)$('.line.new')?.scrollIntoView({block:'nearest'});
+  $('#count').textContent=lines.length?`${lines.length} ${t('items')}`:'';
+  $('#discRow').style.display=pct?'':'none';$('#discName').textContent=`${t('discount')} ${pct}%`;$('#discAmt').textContent='− '+rs(discount());
+  $('#total').textContent=rs(total());
+  ['hold','disc','clear','pay'].forEach(i=>$('#'+i).disabled=!lines.length);
+}
+const dlg=$('#dlg');
+function show(html){dlg.innerHTML=html;if(touch&&$('#val')&&$('[data-key]'))$('#val').inputMode='none';if(!dlg.open)dlg.showModal()}
+const foot=(ok,cls='primary')=>`<div class="err" id="err" role="alert"></div><div class="foot"><button data-close>${t('cancel')}</button><button class="${cls}" id="ok">${ok}</button></div>`;
+const keys=()=>`<div class="keys">${['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k=>`<button data-key="${k}">${k}</button>`).join('')}</div>`;
+const err=k=>$('#err').textContent=t(k);
+const number=s=>/^\d+(\.\d+)?$/.test(s.trim())?+s:NaN;
+
+function weigh(p){
+  let unit=p.g100?'g':'kg';
+  show(`<h3>${p.pic} ${name(p)}</h3><p>${rs(unitPrice(p))}${per(p)}</p><label for="val">${t('weight')}</label><div class="weigh"><input id="val" inputmode="decimal" autocomplete="off">${['kg','g'].map(u=>`<button data-unit="${u}">${u}</button>`).join('')}</div><div class="row"><span>${t('price')} <span id="wt"></span></span><span class="change num" id="chg"></span></div>${keys()}${foot(t('add'))}`);
+  const grams=()=>{const g=Math.round(number($('#val').value)*(unit==='kg'?1000:1));return g>=5&&g<=100000?g:0};
+  const update=()=>{
+    const g=grams();
+    $('#val').placeholder=unit==='kg'?'0.500':'500';$('#err').textContent='';
+    $('#wt').textContent=g?`(${qtyText({p,q:g})})`:'';$('#chg').textContent=rs(g?lineAmt({p,q:g}):0);
+    dlg.querySelectorAll('[data-unit]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.unit===unit));
+  };
+  dlg.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>{unit=b.dataset.unit;update();$('#val').focus()});
+  $('#val').oninput=update;update();$('#val').focus();
+  $('#ok').onclick=()=>{const g=grams();if(!g)return err('badWeight');dlg.close();$('#search').value='';add(p,g)};
+}
+function discountBox(){
+  show(`<h3>${t('discTitle')}</h3><label for="val">${t('percent')}</label><input id="val" inputmode="decimal" value="${pct||''}"><label for="pin">${t('pin')}</label><input id="pin" type="password" autocomplete="off">${foot(t('apply'))}`);
+  $('#val').focus();
+  $('#ok').onclick=()=>{const v=number($('#val').value);if(!(v>=0&&v<=100))return err('badPct');if(v>10&&$('#pin').value!=='1234')return err('badPin');pct=v;dlg.close();draw()};
+}
+function payBox(how='cash'){
+  if(!lines.length)return;
+  const due=total();let body='';
+  if(how==='cash'){
+    const notes=[...new Set([100000,200000,500000].map(n=>Math.ceil(due/n)*n))].filter(n=>n>due);
+    body=`<label for="val">${t('given')}</label><input id="val" inputmode="decimal"><div class="keys"><button data-cash="${due}">${t('exact')}</button>${notes.map(n=>`<button data-cash="${n}">${(n/100).toLocaleString()}</button>`).join('')}</div>${keys()}<div class="row"><span>${t('change')}</span><span class="change num" id="chg">${rs(0)}</span></div>`;
+  }else if(how==='credit')body=`<label for="cust">${t('customer')}</label><select id="cust">${customers.map((c,i)=>`<option value="${i}">${c.n}</option>`).join('')}</select><p id="bal"></p>`;
+  else body=`<p>${t(how==='card'?'cardMsg':'qrMsg')}</p>`;
+  show(`<h3>${t('payTitle')}: <span class="num">${rs(due)}</span></h3><div class="tabs">${['cash','card','qr','credit'].map(h=>`<button data-how="${h}" aria-pressed="${h===how}">${t(h)}</button>`).join('')}</div>${body}${foot(t('finish'))}`);
+  if(how==='cash'){$('#val').focus();$('#val').oninput=()=>{const g=Math.round(number($('#val').value)*100);$('#chg').textContent=rs(g>due?g-due:0)}}
+  else $('#ok').focus();
+  if(how==='credit'){const b=()=>{const c=customers[$('#cust').value];$('#bal').textContent=`${t('owes')}: ${rs(c.owes)} · ${t('limit')}: ${rs(c.limit)}`;$('#err').textContent=''};$('#cust').onchange=b;b()}
+  $('#ok').onclick=()=>{
+    let given=due,who='';
+    if(how==='cash'){given=Math.round(number($('#val').value)*100);if(!(given>=due))return err('short')}
+    if(how==='credit'){const c=customers[$('#cust').value];if(c.owes+due>c.limit)return err('over');c.owes+=due;who=c.n}
+    finish(how,given,who);
+  };
+}
+function finish(how,given,who){
+  const due=total(),r=(a,b)=>`<div class="r"><span>${a}</span><span>${b}</span></div>`,id='C1-'+String(no++).padStart(6,'0');
+  const html=`<h3>✓ ${t('done')}</h3>${how==='cash'?`<div class="row noprint"><span>${t('change')}</span><span class="change num">${rs(given-due)}</span></div>`:''}
+  <div id="receipt"><div class="c"><b>${t('shop')}</b><br>${t('proto')}<br>${t('retail')}</div><hr>${r(t('receipt'),id)}${r(new Date().toLocaleDateString('en-GB'),new Date().toLocaleTimeString('en-GB'))}<hr>
+  ${lines.map(l=>`${name(l.p)}${r(`&nbsp;${qtyText(l)} × ${(unitPrice(l.p)/100).toFixed(2)}${per(l.p)}`,(lineAmt(l)/100).toFixed(2))}`).join('')}<hr>
+  ${pct?r(`${t('discount')} ${pct}%`,'-'+(discount()/100).toFixed(2)):''}<b>${r(t('total'),rs(due))}</b>${r(t(how),rs(given))}${how==='cash'?r(t('change'),rs(given-due)):''}${who?r(t('customer'),who):''}<hr><div class="c">${t('thanks')}</div></div>
+  <div class="foot noprint">${hosted?'':`<button id="print">${t('print')}</button>`}<button class="primary" data-close id="next">${t('next')}</button></div>`;
+  lines=[];pct=0;last=null;draw();show(html.replace('<h3>','<h3 class="noprint">'));if($('#print'))$('#print').onclick=()=>print();$('#next').focus();
+}
+function hold(){if(!lines.length)return;held.push({lines,pct,at:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})});lines=[];pct=0;last=null;draw()}
+function heldBox(){
+  const amount=h=>{const s=h.lines.reduce((a,l)=>a+lineAmt(l),0);return s-Math.round(s*h.pct/100)};
+  show(`<h3>${t('held')}</h3>${held.map((h,i)=>`<div class="line"><span><b>${h.at}</b> · ${h.lines.length} ${t('items')} · ${rs(amount(h))}</span><button data-held="${i}">${t('open')}</button></div>`).join('')||`<p>${t('noHeld')}</p>`}<div class="err" id="err"></div><div class="foot"><button data-close>${t('close')}</button></div>`);
+}
+function clearBox(){show(`<h3>${t('clearQ')}</h3><p>${t('clearP')}</p>${foot(t('yesClear'))}`);$('#ok').onclick=()=>{lines=[];pct=0;last=null;dlg.close();draw()}}
+
+dlg.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if('close' in d)dlg.close();
+  if(d.how)payBox(d.how);
+  if(d.key||d.cash){const v=$('#val');if(d.cash)v.value=(d.cash/100).toFixed(2);else v.value=d.key==='⌫'?v.value.slice(0,-1):v.value+d.key;v.dispatchEvent(new Event('input'));v.focus()}
+  if(d.held){if(lines.length)return err('busy');const h=held.splice(+d.held,1)[0];lines=h.lines;pct=h.pct;dlg.close();draw()}
+});
+dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();$('#ok')?.click()}});
+dlg.addEventListener('close',toSearch);
+document.querySelector('main').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.id){$('#search').value='';add(P.find(p=>p.id===+d.id))}
+  if(d.cat){cat=d.cat;$('#search').value='';draw()}
+  if(d.inc){last=lines[d.inc];last.q++;draw()}
+  if(d.dec){const l=lines[d.dec];if(l.q>1){l.q--;last=l;draw()}}
+  if(d.del){lines.splice(d.del,1);last=null;if(!lines.length)pct=0;draw()}
+  if(d.scan)scan({milk:code(12),expired:code(15)}[d.scan]);
+  if(!dlg.open)toSearch();
+});
+$('#search').addEventListener('input',grid);
+$('#search').addEventListener('keydown',e=>{if(e.key==='Enter')scan(e.target.value)});
+$('#pay').onclick=()=>payBox();$('#hold').onclick=hold;$('#disc').onclick=discountBox;$('#clear').onclick=clearBox;$('#heldBtn').onclick=heldBox;
+$('#lang').onclick=()=>{lang=lang==='en'?'si':'en';draw();toSearch()};
+document.addEventListener('keydown',e=>{
+  if(['F2','F4','F9'].includes(e.key)){e.preventDefault();if(dlg.open)return;if(e.key==='F2')$('#search').focus();if(e.key==='F4')hold();if(e.key==='F9')payBox()}
+  else if(!dlg.open&&e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.target!==$('#search'))$('#search').focus(); // scanner always types into the search box
+});
+draw();toSearch();
+</script>
+</body>
+</html>
