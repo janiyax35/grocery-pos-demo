@@ -66,6 +66,18 @@ dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);b
 .menu{display:grid;gap:8px;margin-top:12px}.menu button{text-align:left;min-height:54px;font-size:18px}.menu .sc{display:inline-block;min-width:30px;margin-right:12px;text-align:center;background:var(--bg);border-radius:6px}
 .ret{display:flex;align-items:center;gap:6px}.ret input{width:96px;height:46px;text-align:center}
 #dlg .line{padding:8px 0}#receipt.report{max-height:56vh}
+[hidden]{display:none!important}
+#owner{padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-height:0;width:100%;max-width:1200px;margin:0 auto}
+.ohead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ohead h2{margin:0;font-size:24px}.ohead .sp{flex:1}
+#psearch{height:54px;border:2px solid var(--brand);border-radius:12px;padding:0 18px;font-size:18px;background:#fff;flex:none}
+#pcats{display:flex;gap:6px;flex-wrap:wrap}#pcats button{padding:8px 11px}#pcats [aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+#prows{flex:1;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.prow{display:grid;grid-template-columns:20px 44px 64px minmax(0,1fr) auto auto auto;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.prow.sel{background:var(--brand2)}.prow.off .nm b,.prow.off .pr,.prow.off .pic{opacity:.5}.prow.drag{opacity:.4}.prow.over{outline:3px solid var(--brand);outline-offset:-3px}
+.prow .pic{font-size:30px}.prow .sc{background:var(--bg);border-radius:6px;text-align:center;padding:2px 0;font-weight:700}.prow small{color:var(--soft);font-weight:400}.prow .pr{color:var(--brand);font-weight:700;text-align:right}.grip{color:var(--soft);cursor:grab}
+.mv{display:flex;gap:4px}.mv button{width:42px;padding:0}
+#dlg.wideBox{width:min(760px,96vw)}.form{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form .wide{grid-column:1/-1}.form label{margin:8px 0 2px;font-size:15px}.form input,.form select{height:46px;font-size:18px}.info{min-height:22px}.bad{color:var(--red)}#swap{width:100%}
+#toast.good{background:var(--brand)}.numbers{font-size:16px!important}
 #receipt{font:13px/1.4 Consolas,"Nirmala UI",monospace;width:72mm;max-width:100%;margin:12px auto;border:1px dashed var(--line);padding:10px;max-height:44vh;overflow:auto}
 #receipt .c{text-align:center}#receipt .r{display:flex;justify-content:space-between;gap:8px}#receipt hr{border:0;border-top:1px dashed #000}
 .qty .n{width:auto;min-width:46px;padding:0 10px;font-size:16px}
@@ -74,9 +86,9 @@ dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);b
 #pay.armed{background:var(--amber);border-color:var(--amber);color:var(--ink)}.armed .big span:last-child{color:var(--brand)}
 .hint{color:var(--soft);font-size:14px;margin:0}
 #toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);padding:14px 22px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;z-index:9}
-@media(max-width:800px){.hint,#cats .step{display:none}body{display:block;overflow:auto;height:auto;padding-bottom:210px}main{display:block}header{flex-wrap:wrap;padding:10px 12px}header .sp{display:none}.shop{height:auto;padding:12px}#grid{height:46vh;flex:none;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}#cats{flex-wrap:nowrap;overflow-x:auto}#cats button{flex:none}#search{font-size:16px}.bill{border-left:0}.empty{padding:20px}
+@media(max-width:800px){.prow{grid-template-columns:36px 52px minmax(0,1fr) auto;padding:8px}.prow .grip,.prow>[data-pedit]{display:none}.prow .mv{grid-column:3/-1;justify-content:flex-end}#owner{padding:12px}#pcats{flex-wrap:nowrap;overflow-x:auto}#pcats button{flex:none}.form{grid-template-columns:1fr 1fr;gap:0 8px}.hint,#cats .step{display:none}body{display:block;overflow:auto;height:auto;padding-bottom:210px}main{display:block}header{flex-wrap:wrap;padding:10px 12px}header .sp{display:none}.shop{height:auto;padding:12px}#grid{height:46vh;flex:none;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}#cats{flex-wrap:nowrap;overflow-x:auto}#cats button{flex:none}#search{font-size:16px}.bill{border-left:0}.empty{padding:20px}
 .tot{position:fixed;left:0;right:0;bottom:0;background:var(--card);padding:8px 12px 12px;z-index:2}.big{margin:0 0 6px}.big span:last-child{font-size:28px}.acts button{padding:4px}#pay{min-height:52px;font-size:20px}dialog{padding:16px}.keys{margin:6px 0;gap:6px}#toast{width:90vw}}
-@media print{@page{size:80mm auto;margin:3mm}body{display:block;height:auto;overflow:visible;background:#fff}header,main,#toast,.noprint{display:none!important}dialog{position:static;padding:0;margin:0;width:auto;max-height:none;overflow:visible}#receipt{border:0;max-height:none;margin:0;padding:0;overflow:visible}}
+@media print{@page{size:80mm auto;margin:3mm}body{display:block;height:auto;overflow:visible;background:#fff}header,main,#owner,#toast,.noprint{display:none!important}dialog{position:static;padding:0;margin:0;width:auto;max-height:none;overflow:visible}#receipt{border:0;max-height:none;margin:0;padding:0;overflow:visible}}
 </style>
 </head>
 <body>
@@ -110,16 +122,23 @@ dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);b
     </div>
   </section>
 </main>
+<section id="owner" hidden>
+  <div class="ohead"><button id="pback"></button><h2 id="ptitle"></h2><span class="sp"></span><button id="plistBtn"></button><button id="padd" class="primary"></button></div>
+  <input id="psearch" autocomplete="off" spellcheck="false">
+  <div id="pcats"></div>
+  <p class="hint" id="phint"></p>
+  <div id="prows"></div>
+</section>
 <dialog id="dlg"></dialog>
 <div id="toast" role="alert" hidden></div>
 
 <script>
 const $=s=>document.querySelector(s);
 const touch=matchMedia('(pointer:coarse)').matches,hosted=self!==top; // hosted pages cannot print
-const toSearch=()=>{if(touch)return;const q=$('#qty');if(q){q.focus({preventScroll:true});q.select();q.scrollIntoView({block:'center'})}else $('#search').focus()}; // on phones this would open the keyboard on every tap
+const toSearch=()=>{if(touch)return;if(view==='products')return $('#psearch').focus();const q=$('#qty');if(q){q.focus({preventScroll:true});q.select();q.scrollIntoView({block:'center'})}else $('#search').focus()}; // on phones this would open the keyboard on every tap
 const T={
-en:{shop:'Sample Grocery',proto:'Demo only',counter:'Counter 1',bill:'Current bill',total:'Total',hold:'Hold (F4)',discount:'Discount',clear:'Clear',pay:'Pay (F9)',search:'Scan, or type a name or number (F2)',held:'Held bills',items:'items',empty:'Scan or tap an item to start',noScanner:'No scanner? Try:',scanHide:'Scan Hide & Seek',scanFab:'Scan Fab! Bourbon',scanExpired:'Scan expired yoghurt',all:'All',veg:'Vegetables & fruit',dry:'Rice & dry food',dairy:'Milk & eggs',drinks:'Drinks',home:'Home care',remove:'Remove',notFound:'Item not found. Check the barcode or search by name.',kgcat:'Sold by weight',hint:'* and /: category  ·  Arrow keys: choose an item  ·  Enter: add, then next item  ·  Enter twice: pay  ·  −: change the bill  ·  Delete: remove',item1:'item',prevCat:'Previous category',nextCat:'Next category',payAgain:'Press Enter again to pay',payHint:'← → changes the payment type. Esc goes back to the bill.',qty:'Quantity',badQty:'Enter a quantity of 1 or more.',sure:'Is this correct?',yes:'Yes, correct',no:'No, change it',finishFirst:'Not scanned. Finish this step, then scan again.',badCash:'This amount is too large. Check the cash received.',lastChange:'Change for the last sale',expired:'This item has expired. Do not sell it.',weight:'Weight from the scale',price:'Price',add:'Add to bill',cancel:'Cancel',badWeight:'Enter a weight from 5 g to 100 kg.',payTitle:'Payment',cash:'Cash',card:'Card',qr:'LANKAQR',credit:'Credit',given:'Cash received',exact:'Exact',change:'Change',short:'The cash received is less than the total.',finish:'Finish sale',cardMsg:'Take the payment on the card machine, then press Finish.',qrMsg:'Ask the customer to scan the shop QR. Check the payment arrived, then press Finish.',customer:'Customer',owes:'Already owes',limit:'Limit',over:'This sale goes over the credit limit.',done:'Sale complete',print:'Print receipt',next:'New sale',discTitle:'Bill discount',percent:'Discount %',pin:'Manager PIN (needed above 10%)',badPct:'Enter a number from 0 to 100.',badPin:'The manager PIN is not correct.',apply:'Apply',clearQ:'Clear this bill?',clearP:'All items will be removed.',yesClear:'Yes, clear it',noHeld:'No held bills.',busy:'Hold or finish the current bill first.',thanks:'Thank you. Come again!',retail:'Retail sale',receipt:'Receipt',close:'Close',menu:'Menu',lock:'Lock / change cashier',login:'Log in',demoPins:'Sample PINs',enter:'Enter',wrongPin:'This PIN is not correct. Try again.',mpin:'Manager PIN',cashier:'Cashier',startDay:'Start the day',startMsg:'Count the cash in the drawer and enter it.',lastCount:'Last closing count',opening:'Opening cash',amount:'Amount',badAmount:'Enter a correct amount.',tooMuch:'This is more than the amount still to pay.',stillDue:'Still to pay',partQ:'Take only part of the payment?',partYes:'Yes, pay the rest another way',partNo:'No, change the amount',undoQ:'Give back this payment?',undoYes:'Yes, give it back',undoNo:'No, continue paying',returned:'Return',creditPay:'Customer pays credit',copy:'COPY',forBill:'For bill',refund:'Refund',paidNow:'Paid now',offCredit:'Taken off credit',stillOwes:'Still owes',reason:'Reason',findBill:'Find or reprint a bill',findHint:'Bill number, amount or customer',hasReturn:'has a return',noBills:'No bills found.',open:'Open',printCopy:'Print a copy',returnItems:'Return items',returnPick:'Return items: choose the bill',returnMsg:'Enter how many the customer brought back.',canReturn:'Can return',refundBy:'Give the refund by',damaged:'Damaged',expiredItem:'Expired',wrongItem:'Wrong item',changedMind:'Changed their mind',giveRefund:'Give refund',tooMany:'Check the quantities. One is more than can be returned.',noneChosen:'Enter the quantity of at least one item.',returnDone:'Return complete',moreThanOwed:'This is more than the customer owes.',creditDone:'Credit payment saved',noneOwe:'No customer owes money.',cashMove:'Cash in or out of the drawer',cashIn:'Cash in',cashOut:'Cash out',type:'Type',note:'What is it for?',needNote:'Write what it is for.',save:'Save',endDay:'End the day',endBlocked:'First finish the open bill and all held bills.',countMsg:'Count all the cash in the drawer. The system shows the expected amount after you enter your count.',counted:'Counted cash',countAgain:'Count again',closeDay:'Close the day',dayClosed:'The day is closed',finishDay:'Finish',continue:'Continue',dayReport:'Day report',started:'Started',ended:'Ended',sales:'Sales',bills:'Bills',returns:'Returns',netSales:'Net sales',howPaid:'How customers paid (after refunds)',collected:'Credit collected',byCashier:'Sales by cashier',drawer:'Cash drawer',cashSales:'Cash sales',cashCredit:'Credit paid in cash',cashRefunds:'Cash refunds',expected:'Expected cash',missing:'Missing',extra:'Extra',matches:'Cash is correct',timesCounted:'Times counted',reset:'Reset the sample',resetMsg:'All sample bills, returns and day reports in this browser will be deleted.',resetYes:'Yes, reset',lang:'සිංහල'},
-si:{shop:'ආදර්ශ සිල්ලර කඩය',proto:'ආදර්ශනයක් පමණි',counter:'කවුන්ටරය 1',bill:'වත්මන් බිල',total:'එකතුව',hold:'රඳවන්න (F4)',discount:'වට්ටම',clear:'මකන්න',pay:'ගෙවන්න (F9)',search:'ස්කෑන් කරන්න, නම හෝ අංකය ලියන්න (F2)',held:'රඳවා ඇති බිල්',items:'භාණ්ඩ',empty:'ආරම්භ කිරීමට භාණ්ඩයක් ස්කෑන් කරන්න හෝ තෝරන්න',noScanner:'ස්කෑනරයක් නැද්ද? උත්සාහ කරන්න:',scanHide:'Hide & Seek ස්කෑන් කරන්න',scanFab:'Fab! Bourbon ස්කෑන් කරන්න',scanExpired:'කල් ඉකුත් වූ යෝගට්',all:'සියල්ල',veg:'එළවළු සහ පලතුරු',dry:'සහල් සහ වියළි ආහාර',dairy:'කිරි සහ බිත්තර',drinks:'බීම',home:'ගෘහ භාණ්ඩ',remove:'ඉවත් කරන්න',notFound:'භාණ්ඩය හමු නොවීය. බාර්කෝඩ් පරීක්ෂා කරන්න හෝ නමින් සොයන්න.',kgcat:'බරට විකුණන',hint:'* සහ /: කාණ්ඩය  ·  ඊතල යතුරු: භාණ්ඩයක් තෝරන්න  ·  Enter: එක් කරන්න, ඊළඟ භාණ්ඩය  ·  Enter දෙවරක්: ගෙවීම  ·  −: බිල වෙනස් කරන්න  ·  Delete: ඉවත් කරන්න',item1:'භාණ්ඩ',prevCat:'පෙර කාණ්ඩය',nextCat:'ඊළඟ කාණ්ඩය',payAgain:'ගෙවීමට නැවත Enter ඔබන්න',payHint:'← → ගෙවීම් ක්‍රමය වෙනස් කරයි. Esc බිලට ආපසු යයි.',qty:'ප්‍රමාණය',badQty:'1 හෝ ඊට වැඩි ප්‍රමාණයක් ඇතුළත් කරන්න.',sure:'මෙය නිවැරදිද?',yes:'ඔව්, නිවැරදියි',no:'නැත, වෙනස් කරන්න',finishFirst:'ස්කෑන් නොවීය. මෙම පියවර අවසන් කර නැවත ස්කෑන් කරන්න.',badCash:'මෙම මුදල ඉතා වැඩිය. ලැබුණු මුදල පරීක්ෂා කරන්න.',lastChange:'අවසන් විකිණීමේ ඉතිරි මුදල',expired:'මෙම භාණ්ඩය කල් ඉකුත් වී ඇත. විකුණන්න එපා.',weight:'තරාදියේ බර',price:'මිල',add:'බිලට එක් කරන්න',cancel:'අවලංගු කරන්න',badWeight:'5 g සිට 100 kg දක්වා බරක් ඇතුළත් කරන්න.',payTitle:'ගෙවීම',cash:'මුදල්',card:'කාඩ්පත',qr:'LANKAQR',credit:'ණයට',given:'ලැබුණු මුදල',exact:'හරියටම',change:'ඉතිරි මුදල',short:'ලැබුණු මුදල එකතුවට වඩා අඩුය.',finish:'අවසන් කරන්න',cardMsg:'කාඩ් යන්ත්‍රයෙන් ගෙවීම ලබාගෙන අවසන් කරන්න ඔබන්න.',qrMsg:'QR කේතය ස්කෑන් කරවා, ගෙවීම ලැබුණු පසු අවසන් කරන්න ඔබන්න.',customer:'පාරිභෝගිකයා',owes:'දැනට ණය',limit:'සීමාව',over:'මෙම විකිණීම ණය සීමාව ඉක්මවයි.',done:'විකිණීම සම්පූර්ණයි',print:'රිසිට්පත මුද්‍රණය',next:'නව විකිණීමක්',discTitle:'බිලේ වට්ටම',percent:'වට්ටම %',pin:'කළමනාකරු PIN (10% ට වැඩි නම්)',badPct:'0 සිට 100 දක්වා අගයක් ඇතුළත් කරන්න.',badPin:'කළමනාකරු PIN වැරදියි.',apply:'යොදන්න',clearQ:'මෙම බිල මකන්නද?',clearP:'සියලු භාණ්ඩ ඉවත් වේ.',yesClear:'ඔව්, මකන්න',noHeld:'රඳවා ඇති බිල් නැත.',busy:'පළමුව වත්මන් බිල රඳවන්න හෝ අවසන් කරන්න.',thanks:'ස්තූතියි. නැවත එන්න!',retail:'සිල්ලර විකිණීම',receipt:'රිසිට්පත',close:'වසන්න',menu:'මෙනුව',lock:'අගුළු දමන්න / අයකැමි මාරු කරන්න',login:'පිවිසෙන්න',demoPins:'ආදර්ශන PIN',enter:'පිවිසෙන්න',wrongPin:'PIN අංකය වැරදියි. නැවත උත්සාහ කරන්න.',mpin:'කළමනාකරු PIN',cashier:'අයකැමි',startDay:'දවස ආරම්භ කරන්න',startMsg:'ලාච්චුවේ ඇති මුදල් ගණන් කර ඇතුළත් කරන්න.',lastCount:'පෙර අවසන් ගණනය',opening:'ආරම්භක මුදල',amount:'මුදල',badAmount:'නිවැරදි මුදලක් ඇතුළත් කරන්න.',tooMuch:'මෙය ගෙවීමට ඉතිරි මුදලට වඩා වැඩිය.',stillDue:'තව ගෙවිය යුතු',partQ:'ගෙවීමෙන් කොටසක් පමණක් ගන්නවාද?',partYes:'ඔව්, ඉතිරිය වෙනත් ක්‍රමයකින්',partNo:'නැත, මුදල වෙනස් කරන්න',undoQ:'මෙම ගෙවීම ආපසු දෙනවාද?',undoYes:'ඔව්, ආපසු දෙන්න',undoNo:'නැත, ගෙවීම කරගෙන යන්න',returned:'ආපසු ගැනීම',creditPay:'පාරිභෝගිකයා ණය ගෙවයි',copy:'පිටපත',forBill:'අදාළ බිල',refund:'ආපසු ගෙවීම',paidNow:'දැන් ගෙවූ මුදල',offCredit:'ණයෙන් අඩු කළා',stillOwes:'ඉතිරි ණය',reason:'හේතුව',findBill:'බිලක් සොයන්න / නැවත මුද්‍රණය',findHint:'බිල් අංකය, මුදල හෝ පාරිභෝගිකයා',hasReturn:'ආපසු ගැනීමක් ඇත',noBills:'බිල් හමු නොවීය.',open:'විවෘත කරන්න',printCopy:'පිටපතක් මුද්‍රණය',returnItems:'භාණ්ඩ ආපසු ගන්න',returnPick:'භාණ්ඩ ආපසු ගැනීම: බිල තෝරන්න',returnMsg:'පාරිභෝගිකයා ආපසු ගෙනා ප්‍රමාණය ඇතුළත් කරන්න.',canReturn:'ආපසු ගත හැකි',refundBy:'මුදල් ආපසු දෙන ක්‍රමය',damaged:'හානි වී ඇත',expiredItem:'කල් ඉකුත් වී ඇත',wrongItem:'වැරදි භාණ්ඩයකි',changedMind:'අදහස වෙනස් විය',giveRefund:'මුදල් ආපසු දෙන්න',tooMany:'ප්‍රමාණ පරීක්ෂා කරන්න. එකක් ආපසු ගත හැකි ප්‍රමාණයට වඩා වැඩිය.',noneChosen:'අවම වශයෙන් එක් භාණ්ඩයක ප්‍රමාණය ඇතුළත් කරන්න.',returnDone:'ආපසු ගැනීම සම්පූර්ණයි',moreThanOwed:'මෙය පාරිභෝගිකයාගේ ණයට වඩා වැඩිය.',creditDone:'ණය ගෙවීම සුරැකිණි',noneOwe:'ණය ඇති පාරිභෝගිකයන් නැත.',cashMove:'ලාච්චුවට මුදල් දැමීම / ගැනීම',cashIn:'මුදල් දැමීම',cashOut:'මුදල් ගැනීම',type:'වර්ගය',note:'කුමක් සඳහාද?',needNote:'කුමක් සඳහාදැයි ලියන්න.',save:'සුරකින්න',endDay:'දවස අවසන් කරන්න',endBlocked:'පළමුව විවෘත බිල සහ රඳවා ඇති බිල් අවසන් කරන්න.',countMsg:'ලාච්චුවේ ඇති සියලු මුදල් ගණන් කරන්න. ඔබ ගණන ඇතුළත් කළ පසු තිබිය යුතු මුදල පෙන්වයි.',counted:'ගණන් කළ මුදල',countAgain:'නැවත ගණන් කරන්න',closeDay:'දවස වසන්න',dayClosed:'දවස වසා ඇත',finishDay:'අවසන්',continue:'ඉදිරියට',dayReport:'දෛනික වාර්තාව',started:'ආරම්භය',ended:'අවසානය',sales:'විකුණුම්',bills:'බිල්',returns:'ආපසු ගැනීම්',netSales:'ශුද්ධ විකුණුම්',howPaid:'ගෙවූ ක්‍රමය (ආපසු ගෙවීම් අඩු කර)',collected:'ලැබුණු ණය මුදල්',byCashier:'අයකැමි අනුව විකුණුම්',drawer:'මුදල් ලාච්චුව',cashSales:'මුදල් විකුණුම්',cashCredit:'මුදලින් ගෙවූ ණය',cashRefunds:'මුදලින් ආපසු ගෙවීම්',expected:'තිබිය යුතු මුදල',missing:'අඩු මුදල',extra:'වැඩි මුදල',matches:'මුදල නිවැරදියි',timesCounted:'ගණන් කළ වාර',reset:'ආදර්ශනය මුල සිට',resetMsg:'මෙම බ්‍රවුසරයේ ඇති සියලු ආදර්ශන බිල්, ආපසු ගැනීම් සහ වාර්තා මැකේ.',resetYes:'ඔව්, මකන්න',lang:'English'}
+en:{shop:'Sample Grocery',proto:'Demo only',counter:'Counter 1',bill:'Current bill',total:'Total',hold:'Hold (F4)',discount:'Discount',clear:'Clear',pay:'Pay (F9)',search:'Scan, or type a name or number (F2)',held:'Held bills',items:'items',empty:'Scan or tap an item to start',noScanner:'No scanner? Try:',scanHide:'Scan Hide & Seek',scanFab:'Scan Fab! Bourbon',scanExpired:'Scan expired yoghurt',all:'All',veg:'Vegetables & fruit',dry:'Rice & dry food',dairy:'Milk & eggs',drinks:'Drinks',home:'Home care',remove:'Remove',notFound:'Item not found. Check the barcode or search by name.',kgcat:'Sold by weight',hint:'* and /: category  ·  Arrow keys: choose an item  ·  Enter: add, then next item  ·  Enter twice: pay  ·  −: change the bill  ·  Delete: remove',item1:'item',prevCat:'Previous category',nextCat:'Next category',payAgain:'Press Enter again to pay',payHint:'← → changes the payment type. Esc goes back to the bill.',qty:'Quantity',badQty:'Enter a quantity of 1 or more.',sure:'Is this correct?',yes:'Yes, correct',no:'No, change it',finishFirst:'Not scanned. Finish this step, then scan again.',badCash:'This amount is too large. Check the cash received.',lastChange:'Change for the last sale',expired:'This item has expired. Do not sell it.',weight:'Weight from the scale',price:'Price',add:'Add to bill',cancel:'Cancel',badWeight:'Enter a weight from 5 g to 100 kg.',payTitle:'Payment',cash:'Cash',card:'Card',qr:'LANKAQR',credit:'Credit',given:'Cash received',exact:'Exact',change:'Change',short:'The cash received is less than the total.',finish:'Finish sale',cardMsg:'Take the payment on the card machine, then press Finish.',qrMsg:'Ask the customer to scan the shop QR. Check the payment arrived, then press Finish.',customer:'Customer',owes:'Already owes',limit:'Limit',over:'This sale goes over the credit limit.',done:'Sale complete',print:'Print receipt',next:'New sale',discTitle:'Bill discount',percent:'Discount %',pin:'Manager PIN (needed above 10%)',badPct:'Enter a number from 0 to 100.',badPin:'The manager PIN is not correct.',apply:'Apply',clearQ:'Clear this bill?',clearP:'All items will be removed.',yesClear:'Yes, clear it',noHeld:'No held bills.',busy:'Hold or finish the current bill first.',thanks:'Thank you. Come again!',retail:'Retail sale',receipt:'Receipt',close:'Close',menu:'Menu',lock:'Lock / change cashier',login:'Log in',demoPins:'Sample PINs',enter:'Enter',wrongPin:'This PIN is not correct. Try again.',mpin:'Manager PIN',cashier:'Cashier',startDay:'Start the day',startMsg:'Count the cash in the drawer and enter it.',lastCount:'Last closing count',opening:'Opening cash',amount:'Amount',badAmount:'Enter a correct amount.',tooMuch:'This is more than the amount still to pay.',stillDue:'Still to pay',partQ:'Take only part of the payment?',partYes:'Yes, pay the rest another way',partNo:'No, change the amount',undoQ:'Give back this payment?',undoYes:'Yes, give it back',undoNo:'No, continue paying',returned:'Return',creditPay:'Customer pays credit',copy:'COPY',forBill:'For bill',refund:'Refund',paidNow:'Paid now',offCredit:'Taken off credit',stillOwes:'Still owes',reason:'Reason',findBill:'Find or reprint a bill',findHint:'Bill number, amount or customer',hasReturn:'has a return',noBills:'No bills found.',open:'Open',printCopy:'Print a copy',returnItems:'Return items',returnPick:'Return items: choose the bill',returnMsg:'Enter how many the customer brought back.',canReturn:'Can return',refundBy:'Give the refund by',damaged:'Damaged',expiredItem:'Expired',wrongItem:'Wrong item',changedMind:'Changed their mind',giveRefund:'Give refund',tooMany:'Check the quantities. One is more than can be returned.',noneChosen:'Enter the quantity of at least one item.',returnDone:'Return complete',moreThanOwed:'This is more than the customer owes.',creditDone:'Credit payment saved',noneOwe:'No customer owes money.',cashMove:'Cash in or out of the drawer',cashIn:'Cash in',cashOut:'Cash out',type:'Type',note:'What is it for?',needNote:'Write what it is for.',save:'Save',endDay:'End the day',endBlocked:'First finish the open bill and all held bills.',countMsg:'Count all the cash in the drawer. The system shows the expected amount after you enter your count.',counted:'Counted cash',countAgain:'Count again',closeDay:'Close the day',dayClosed:'The day is closed',finishDay:'Finish',continue:'Continue',dayReport:'Day report',started:'Started',ended:'Ended',sales:'Sales',bills:'Bills',returns:'Returns',netSales:'Net sales',howPaid:'How customers paid (after refunds)',collected:'Credit collected',byCashier:'Sales by cashier',drawer:'Cash drawer',cashSales:'Cash sales',cashCredit:'Credit paid in cash',cashRefunds:'Cash refunds',expected:'Expected cash',missing:'Missing',extra:'Extra',matches:'Cash is correct',timesCounted:'Times counted',reset:'Reset the sample',resetMsg:'All sample bills, day reports and product changes in this browser will be deleted.',resetYes:'Yes, reset',products:'Products',managerOnly:'Only the owner or manager can change products.',back:'← Back to cashier',addProduct:'Add product',editProduct:'Edit product',numberList:'Number list',numberMsg:'Items without a barcode. Keep it beside the counter.',printList:'Print the list',psearch:'Search by name, number or barcode, or scan',phint:'↑ ↓: choose  ·  Enter: edit  ·  Drag a row or press Alt + ↑ ↓: change the order. Item numbers stay the same.',noProducts:'No products found.',stopped:'Not for sale',edit:'Edit',moveTop:'Move to the top',moveUp:'Move up',moveDown:'Move down',barcode:'Barcode (scan it, or leave empty)',nameEn:'Name in English',nameSi:'Name in Sinhala',category:'Category',sellBy:'Sold by',byUnit:'Each item',byKg:'Weight, price per kg',by100:'Weight, price per 100 g',sellPrice:'Selling price',mrp:'MRP on the pack (optional)',cost:'Cost price (optional)',itemNo:'Item number',picture:'Picture',selling:'Sell this item?',onSale:'Yes',stopSale:'No, stop selling',oldPrice:'Old price',profit:'Profit',belowCost:'The price is lower than the cost',badBarcode:'This barcode is not correct. Scan it again.',usedBarcode:'This barcode is already used by',needName:'Enter the name.',aboveMrp:'The price cannot be more than the MRP.',badNo:'Use a number from 101 to 99999.',inBill:'This item is in an open or held bill. Finish that bill first.',usedNo:'This number is already used by',swapNo:'Swap the numbers',saved:'Saved',lang:'සිංහල'},
+si:{shop:'ආදර්ශ සිල්ලර කඩය',proto:'ආදර්ශනයක් පමණි',counter:'කවුන්ටරය 1',bill:'වත්මන් බිල',total:'එකතුව',hold:'රඳවන්න (F4)',discount:'වට්ටම',clear:'මකන්න',pay:'ගෙවන්න (F9)',search:'ස්කෑන් කරන්න, නම හෝ අංකය ලියන්න (F2)',held:'රඳවා ඇති බිල්',items:'භාණ්ඩ',empty:'ආරම්භ කිරීමට භාණ්ඩයක් ස්කෑන් කරන්න හෝ තෝරන්න',noScanner:'ස්කෑනරයක් නැද්ද? උත්සාහ කරන්න:',scanHide:'Hide & Seek ස්කෑන් කරන්න',scanFab:'Fab! Bourbon ස්කෑන් කරන්න',scanExpired:'කල් ඉකුත් වූ යෝගට්',all:'සියල්ල',veg:'එළවළු සහ පලතුරු',dry:'සහල් සහ වියළි ආහාර',dairy:'කිරි සහ බිත්තර',drinks:'බීම',home:'ගෘහ භාණ්ඩ',remove:'ඉවත් කරන්න',notFound:'භාණ්ඩය හමු නොවීය. බාර්කෝඩ් පරීක්ෂා කරන්න හෝ නමින් සොයන්න.',kgcat:'බරට විකුණන',hint:'* සහ /: කාණ්ඩය  ·  ඊතල යතුරු: භාණ්ඩයක් තෝරන්න  ·  Enter: එක් කරන්න, ඊළඟ භාණ්ඩය  ·  Enter දෙවරක්: ගෙවීම  ·  −: බිල වෙනස් කරන්න  ·  Delete: ඉවත් කරන්න',item1:'භාණ්ඩ',prevCat:'පෙර කාණ්ඩය',nextCat:'ඊළඟ කාණ්ඩය',payAgain:'ගෙවීමට නැවත Enter ඔබන්න',payHint:'← → ගෙවීම් ක්‍රමය වෙනස් කරයි. Esc බිලට ආපසු යයි.',qty:'ප්‍රමාණය',badQty:'1 හෝ ඊට වැඩි ප්‍රමාණයක් ඇතුළත් කරන්න.',sure:'මෙය නිවැරදිද?',yes:'ඔව්, නිවැරදියි',no:'නැත, වෙනස් කරන්න',finishFirst:'ස්කෑන් නොවීය. මෙම පියවර අවසන් කර නැවත ස්කෑන් කරන්න.',badCash:'මෙම මුදල ඉතා වැඩිය. ලැබුණු මුදල පරීක්ෂා කරන්න.',lastChange:'අවසන් විකිණීමේ ඉතිරි මුදල',expired:'මෙම භාණ්ඩය කල් ඉකුත් වී ඇත. විකුණන්න එපා.',weight:'තරාදියේ බර',price:'මිල',add:'බිලට එක් කරන්න',cancel:'අවලංගු කරන්න',badWeight:'5 g සිට 100 kg දක්වා බරක් ඇතුළත් කරන්න.',payTitle:'ගෙවීම',cash:'මුදල්',card:'කාඩ්පත',qr:'LANKAQR',credit:'ණයට',given:'ලැබුණු මුදල',exact:'හරියටම',change:'ඉතිරි මුදල',short:'ලැබුණු මුදල එකතුවට වඩා අඩුය.',finish:'අවසන් කරන්න',cardMsg:'කාඩ් යන්ත්‍රයෙන් ගෙවීම ලබාගෙන අවසන් කරන්න ඔබන්න.',qrMsg:'QR කේතය ස්කෑන් කරවා, ගෙවීම ලැබුණු පසු අවසන් කරන්න ඔබන්න.',customer:'පාරිභෝගිකයා',owes:'දැනට ණය',limit:'සීමාව',over:'මෙම විකිණීම ණය සීමාව ඉක්මවයි.',done:'විකිණීම සම්පූර්ණයි',print:'රිසිට්පත මුද්‍රණය',next:'නව විකිණීමක්',discTitle:'බිලේ වට්ටම',percent:'වට්ටම %',pin:'කළමනාකරු PIN (10% ට වැඩි නම්)',badPct:'0 සිට 100 දක්වා අගයක් ඇතුළත් කරන්න.',badPin:'කළමනාකරු PIN වැරදියි.',apply:'යොදන්න',clearQ:'මෙම බිල මකන්නද?',clearP:'සියලු භාණ්ඩ ඉවත් වේ.',yesClear:'ඔව්, මකන්න',noHeld:'රඳවා ඇති බිල් නැත.',busy:'පළමුව වත්මන් බිල රඳවන්න හෝ අවසන් කරන්න.',thanks:'ස්තූතියි. නැවත එන්න!',retail:'සිල්ලර විකිණීම',receipt:'රිසිට්පත',close:'වසන්න',menu:'මෙනුව',lock:'අගුළු දමන්න / අයකැමි මාරු කරන්න',login:'පිවිසෙන්න',demoPins:'ආදර්ශන PIN',enter:'පිවිසෙන්න',wrongPin:'PIN අංකය වැරදියි. නැවත උත්සාහ කරන්න.',mpin:'කළමනාකරු PIN',cashier:'අයකැමි',startDay:'දවස ආරම්භ කරන්න',startMsg:'ලාච්චුවේ ඇති මුදල් ගණන් කර ඇතුළත් කරන්න.',lastCount:'පෙර අවසන් ගණනය',opening:'ආරම්භක මුදල',amount:'මුදල',badAmount:'නිවැරදි මුදලක් ඇතුළත් කරන්න.',tooMuch:'මෙය ගෙවීමට ඉතිරි මුදලට වඩා වැඩිය.',stillDue:'තව ගෙවිය යුතු',partQ:'ගෙවීමෙන් කොටසක් පමණක් ගන්නවාද?',partYes:'ඔව්, ඉතිරිය වෙනත් ක්‍රමයකින්',partNo:'නැත, මුදල වෙනස් කරන්න',undoQ:'මෙම ගෙවීම ආපසු දෙනවාද?',undoYes:'ඔව්, ආපසු දෙන්න',undoNo:'නැත, ගෙවීම කරගෙන යන්න',returned:'ආපසු ගැනීම',creditPay:'පාරිභෝගිකයා ණය ගෙවයි',copy:'පිටපත',forBill:'අදාළ බිල',refund:'ආපසු ගෙවීම',paidNow:'දැන් ගෙවූ මුදල',offCredit:'ණයෙන් අඩු කළා',stillOwes:'ඉතිරි ණය',reason:'හේතුව',findBill:'බිලක් සොයන්න / නැවත මුද්‍රණය',findHint:'බිල් අංකය, මුදල හෝ පාරිභෝගිකයා',hasReturn:'ආපසු ගැනීමක් ඇත',noBills:'බිල් හමු නොවීය.',open:'විවෘත කරන්න',printCopy:'පිටපතක් මුද්‍රණය',returnItems:'භාණ්ඩ ආපසු ගන්න',returnPick:'භාණ්ඩ ආපසු ගැනීම: බිල තෝරන්න',returnMsg:'පාරිභෝගිකයා ආපසු ගෙනා ප්‍රමාණය ඇතුළත් කරන්න.',canReturn:'ආපසු ගත හැකි',refundBy:'මුදල් ආපසු දෙන ක්‍රමය',damaged:'හානි වී ඇත',expiredItem:'කල් ඉකුත් වී ඇත',wrongItem:'වැරදි භාණ්ඩයකි',changedMind:'අදහස වෙනස් විය',giveRefund:'මුදල් ආපසු දෙන්න',tooMany:'ප්‍රමාණ පරීක්ෂා කරන්න. එකක් ආපසු ගත හැකි ප්‍රමාණයට වඩා වැඩිය.',noneChosen:'අවම වශයෙන් එක් භාණ්ඩයක ප්‍රමාණය ඇතුළත් කරන්න.',returnDone:'ආපසු ගැනීම සම්පූර්ණයි',moreThanOwed:'මෙය පාරිභෝගිකයාගේ ණයට වඩා වැඩිය.',creditDone:'ණය ගෙවීම සුරැකිණි',noneOwe:'ණය ඇති පාරිභෝගිකයන් නැත.',cashMove:'ලාච්චුවට මුදල් දැමීම / ගැනීම',cashIn:'මුදල් දැමීම',cashOut:'මුදල් ගැනීම',type:'වර්ගය',note:'කුමක් සඳහාද?',needNote:'කුමක් සඳහාදැයි ලියන්න.',save:'සුරකින්න',endDay:'දවස අවසන් කරන්න',endBlocked:'පළමුව විවෘත බිල සහ රඳවා ඇති බිල් අවසන් කරන්න.',countMsg:'ලාච්චුවේ ඇති සියලු මුදල් ගණන් කරන්න. ඔබ ගණන ඇතුළත් කළ පසු තිබිය යුතු මුදල පෙන්වයි.',counted:'ගණන් කළ මුදල',countAgain:'නැවත ගණන් කරන්න',closeDay:'දවස වසන්න',dayClosed:'දවස වසා ඇත',finishDay:'අවසන්',continue:'ඉදිරියට',dayReport:'දෛනික වාර්තාව',started:'ආරම්භය',ended:'අවසානය',sales:'විකුණුම්',bills:'බිල්',returns:'ආපසු ගැනීම්',netSales:'ශුද්ධ විකුණුම්',howPaid:'ගෙවූ ක්‍රමය (ආපසු ගෙවීම් අඩු කර)',collected:'ලැබුණු ණය මුදල්',byCashier:'අයකැමි අනුව විකුණුම්',drawer:'මුදල් ලාච්චුව',cashSales:'මුදල් විකුණුම්',cashCredit:'මුදලින් ගෙවූ ණය',cashRefunds:'මුදලින් ආපසු ගෙවීම්',expected:'තිබිය යුතු මුදල',missing:'අඩු මුදල',extra:'වැඩි මුදල',matches:'මුදල නිවැරදියි',timesCounted:'ගණන් කළ වාර',reset:'ආදර්ශනය මුල සිට',resetMsg:'මෙම බ්‍රවුසරයේ ඇති සියලු ආදර්ශන බිල්, වාර්තා සහ භාණ්ඩ වෙනස්කම් මැකේ.',resetYes:'ඔව්, මකන්න',products:'භාණ්ඩ ලැයිස්තුව',managerOnly:'භාණ්ඩ වෙනස් කළ හැක්කේ හිමිකරුට හෝ කළමනාකරුට පමණි.',back:'← අයකැමි තිරයට',addProduct:'භාණ්ඩයක් එක් කරන්න',editProduct:'භාණ්ඩය වෙනස් කරන්න',numberList:'අංක ලැයිස්තුව',numberMsg:'බාර්කෝඩ් නැති භාණ්ඩ. කවුන්ටරය ළඟ තබා ගන්න.',printList:'ලැයිස්තුව මුද්‍රණය',psearch:'නම, අංකය හෝ බාර්කෝඩ් එකෙන් සොයන්න, නැතහොත් ස්කෑන් කරන්න',phint:'↑ ↓: තෝරන්න  ·  Enter: වෙනස් කරන්න  ·  පේළිය ඇදගෙන යන්න හෝ Alt + ↑ ↓: පිළිවෙළ වෙනස් කරන්න. භාණ්ඩ අංක වෙනස් නොවේ.',noProducts:'භාණ්ඩ හමු නොවීය.',stopped:'විකිණීමට නැත',edit:'වෙනස් කරන්න',moveTop:'මුලටම ගෙනයන්න',moveUp:'ඉහළට',moveDown:'පහළට',barcode:'බාර්කෝඩ් (ස්කෑන් කරන්න, නැත්නම් හිස්ව තබන්න)',nameEn:'ඉංග්‍රීසි නම',nameSi:'සිංහල නම',category:'කාණ්ඩය',sellBy:'විකුණන ආකාරය',byUnit:'එකක් බැගින්',byKg:'බරට, 1 kg මිල',by100:'බරට, 100 g මිල',sellPrice:'විකුණුම් මිල',mrp:'පැකට්ටුවේ MRP (අවශ්‍ය නම්)',cost:'ගැනුම් මිල (අවශ්‍ය නම්)',itemNo:'භාණ්ඩ අංකය',picture:'රූපය',selling:'විකුණනවාද?',onSale:'ඔව්',stopSale:'නැත, විකිණීම නවත්වන්න',oldPrice:'පැරණි මිල',profit:'ලාභය',belowCost:'විකුණුම් මිල ගැනුම් මිලට වඩා අඩුය',badBarcode:'බාර්කෝඩ් එක වැරදියි. නැවත ස්කෑන් කරන්න.',usedBarcode:'මෙම බාර්කෝඩ් එක දැනටමත් භාවිත කරන්නේ',needName:'නම ඇතුළත් කරන්න.',aboveMrp:'මිල MRP එකට වඩා වැඩි විය නොහැක.',badNo:'101 සිට 99999 දක්වා අංකයක් යොදන්න.',inBill:'මෙම භාණ්ඩය විවෘත හෝ රඳවා ඇති බිලක ඇත. පළමුව එම බිල අවසන් කරන්න.',usedNo:'මෙම අංකය දැනටමත් භාවිත කරන්නේ',swapNo:'අංක මාරු කරන්න',saved:'සුරැකිණි',lang:'English'}
 };
 const ean=s=>{let n=0;[...s].forEach((d,i)=>n+=d*(i%2?3:1));return s+(10-n%10)%10};
 const code=n=>ean('20'+String(n).padStart(10,'0'));
@@ -130,19 +149,21 @@ const P=[
 [12,'Milk powder 400 g','කිරිපිටි 400 g','🥛','dairy',112000],[13,'Egg','බිත්තර','🥚','dairy',4000],[14,'Butter 200 g','බටර් 200 g','🧈','dairy',86000],[15,'Yoghurt 80 g','යෝගට් 80 g','🍨','dairy',8000,0,1],
 [16,'Tea 200 g','තේ 200 g','🍵','drinks',46000],[17,'Water 1.5 L','වතුර 1.5 L','💧','drinks',13000],[18,'Orange drink 1 L','දොඩම් බීම 1 L','🧃','drinks',35000],
 [19,'Bath soap','නාන සබන්','🧼','home',16000],[20,'Washing powder 1 kg','රෙදි සෝදන කුඩු 1 kg','🧺','home',52000]
-].map(([id,en,si,pic,cat,price,kg,exp,g100,bar])=>({id,en,si,pic,cat,price,kg:!!kg,exp:!!exp,g100:!!g100,code:bar||code(id),loose:!!kg||[6,13].includes(id)}));
+].map(([id,en,si,pic,cat,price,kg,exp,g100,bar])=>({id,en,si,pic,cat,price,kg:!!kg,exp:!!exp,g100:!!g100,code:kg||[6,13].includes(id)?'':bar||code(id)}));
 // item numbers: 101-999 for loose items, from 1001 for items with a barcode
-let nextNo=1001;P.forEach(p=>p.short=String(p.loose?100+p.id:nextNo++));
+let nextNo=1001;P.forEach(p=>p.short=String(p.code?nextNo++:100+p.id));
 let lang='en',cat='all',lines=[],pct=0,held=[],no=1,last=null,edit=null,armed=false,sel=0,nav=false,pos=-1,lastChange=null,toastTimer; // edit = the bill line whose quantity is open; sel = chosen search result; nav and pos = item chosen with the arrow keys
-const t=k=>T[lang][k],name=p=>p[lang];
+const t=k=>T[lang][k],name=p=>esc(p[lang]||p.en);
 const rs=c=>'Rs. '+(c/100).toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2});
 const unitPrice=p=>p.g100?p.price/10:p.price,per=p=>p.kg?(p.g100?'/100 g':'/kg'):'';
 const lineAmt=l=>l.p.kg?Math.round(l.p.price*l.q/1000):l.p.price*l.q;
 const sub=()=>lines.reduce((a,l)=>a+lineAmt(l),0),discount=()=>Math.round(sub()*pct/100),total=()=>sub()-discount();
 const qtyText=l=>l.p.kg?(l.q/1000).toFixed(3)+' kg':String(l.q);
 
-function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.hidden=true,3500)}
+const note=m=>toast(m,1);
+function toast(m,good){const e=$('#toast');e.classList.toggle('good',!!good);e.textContent=m;e.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.hidden=true,3500)}
 function add(p,q){
+  if(p.off){toast((p[lang]||p.en)+': '+t('stopped'));return toSearch()}
   if(p.exp){toast(t('expired'));return toSearch()}
   if(p.kg&&!q)return weigh(p);
   const same=!p.kg&&lines.find(l=>l.p===p);
@@ -172,19 +193,19 @@ function commit(then=toSearch,keep=false){
   else done(q);
 }
 const lineVal=l=>l.p.kg?(l.q/1000).toFixed(3):String(l.q);
-function matches(s){s=s.toLowerCase();return P.filter(p=>p.en.toLowerCase().includes(s)||p.si.includes(s))}
+function matches(s){s=s.toLowerCase();return P.filter(p=>!p.off&&(p.en.toLowerCase().includes(s)||p.si.toLowerCase().includes(s)))}
 const typed=()=>$('#search').value.trim(),isName=()=>!!typed()&&!/^\d+$/.test(typed());
 function found(){
   const s=typed();
   if(isName())return matches(s);
-  if(/^\d{1,4}$/.test(s))return P.filter(p=>p.short.startsWith(s));
-  return P.filter(p=>cat==='all'||(cat==='kg'?p.kg:p.cat===cat));
+  if(/^\d{1,5}$/.test(s))return P.filter(p=>!p.off&&p.short.startsWith(s));
+  return P.filter(p=>!p.off&&(cat==='all'||(cat==='kg'?p.kg:p.cat===cat)));
 }
 function take(s){ // a scanned barcode, a short code, or a typed name
   s=s.trim();
   let p=P.find(p=>p.code===s||p.short===s),g=0;
-  if(!p&&/^21\d{11}$/.test(s)&&ean(s.slice(0,12))===s){ // scale label: 21 + item(5) + grams(5) + check
-    g=+s.slice(7,12);p=g&&P.find(p=>p.kg&&p.id===+s.slice(2,7));
+  if(!p&&/^21\d{11}$/.test(s)&&ean(s.slice(0,12))===s){ // scale label: 21 + item number(5) + grams(5) + check
+    g=+s.slice(7,12);p=g&&P.find(p=>p.kg&&+p.short===+s.slice(2,7));
   }
   if(!p&&!/^\d+$/.test(s))p=matches(s)[sel];
   $('#search').value='';sel=0;nav=false;arm(false);grid();
@@ -194,11 +215,13 @@ function scanned(code){ // a real scanner, or a demo button
   const a=document.activeElement;
   if(a?.tagName==='INPUT'&&a.value.endsWith(code))a.value=a.value.slice(0,-code.length);
   if(dlg.open){
+    if(dlg.onscan)return dlg.onscan(code);
     if($('#receipt[data-done]')){dlg.close();return take(code)}
     if(a?.id==='val')a.dispatchEvent(new Event('input'));
     if($('#err'))$('#err').textContent=t('finishFirst');
     return;
   }
+  if(view==='products')return productScan(code);
   commit(()=>take(code),true);
 }
 function arm(on){armed=on;const b=$('#pay');b.classList.toggle('armed',on);b.parentElement.classList.toggle('armed',on);b.textContent=t(on?'payAgain':'pay')}
@@ -235,6 +258,8 @@ function hotkey(k){
 }
 function draw(){
   document.documentElement.lang=lang;armed=false;
+  $('main').hidden=view!=='cashier';$('#owner').hidden=view!=='products';$('#heldBtn').hidden=$('#menuBtn').hidden=view!=='cashier';
+  if(view==='products')drawProducts();
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   $('#search').placeholder=t('search');$('#search').setAttribute('aria-label',t('search'));$('#lang').textContent=t('lang');
   $('#who').textContent=t('counter')+(user?' · '+uname(user.id):'');$('#menuBtn').textContent=t('menu')+' (F8)';
@@ -251,7 +276,7 @@ function draw(){
   ['hold','disc','clear','pay'].forEach(i=>$('#'+i).disabled=!lines.length);
 }
 const dlg=$('#dlg');
-function show(html){dlg.oncancel=dlg.onkeydown=null;dlg.innerHTML=html;if(touch&&$('#val')&&$('[data-key]'))$('#val').inputMode='none';if(!dlg.open)dlg.showModal()}
+function show(html){dlg.oncancel=dlg.onkeydown=dlg.onscan=null;dlg.classList.remove('wideBox');dlg.innerHTML=html;if(touch&&$('#val')&&$('[data-key]'))$('#val').inputMode='none';if(!dlg.open)dlg.showModal()}
 const foot=(ok,cls='primary')=>`<div class="err" id="err" role="alert"></div><div class="foot"><button data-close>${t('cancel')}</button><button class="${cls}" id="ok">${ok}</button></div>`;
 const keys=()=>`<div class="keys">${['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k=>`<button data-key="${k}">${k}</button>`).join('')}</div>`;
 const err=k=>$('#err').textContent=t(k);
@@ -324,7 +349,7 @@ function record(type,o){
   const s={type,id:{sale:'C1-',return:'R1-',credit:'P1-'}[type]+String(db.no[type]++).padStart(6,'0'),at:new Date().toISOString(),by:user.id,shift:db.shift.id,...o};
   db.sales.push(s);save();return s;
 }
-const snap=l=>({p:{id:l.p.id,en:l.p.en,si:l.p.si,pic:l.p.pic,price:l.p.price,kg:l.p.kg,g100:l.p.g100},q:l.q}); // keeps old bills correct when a price changes later
+const snap=l=>({p:{id:l.p.id,en:l.p.en,si:l.p.si,short:l.p.short,pic:l.p.pic,price:l.p.price,kg:l.p.kg,g100:l.p.g100},q:l.q}); // keeps old bills correct when a price changes later
 const pair=(a,b)=>`<div class="r"><span>${a}</span><span>${b}</span></div>`;
 const when=s=>new Date(s.at).toLocaleDateString('en-GB')+' '+new Date(s.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const sumLines=a=>a.reduce((n,l)=>n+lineAmt(l),0);
@@ -360,6 +385,7 @@ dlg.addEventListener('click',e=>{
   if(d.held){if(lines.length)return err('busy');const h=held.splice(+d.held,1)[0];lines=h.lines;pct=h.pct;dlg.close();draw()}
 });
 dlg.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.dataset.f!==undefined){e.preventDefault();const f=[...dlg.querySelectorAll('[data-f]')],n=f[f.indexOf(e.target)+1]||$('#ok');n.focus();if(n.select)n.select();return}
   if(e.key==='Enter'&&e.target.dataset.ret){e.preventDefault();const f=[...dlg.querySelectorAll('[data-ret]:enabled')];return (f[f.indexOf(e.target)+1]||$('#pin')||$('#ok')).focus()}
   if(e.key==='Enter'&&['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();$('#ok')?.click()}
   const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||e.target.tagName==='SELECT'||e.target.tagName==='INPUT'&&(e.target.value!==e.target.defaultValue||!$('[data-how]')))return;
@@ -391,7 +417,7 @@ $('#lines').addEventListener('keydown',e=>{
   if(k==='Enter'){
     e.preventDefault();
     const m=/^([\d.]*?)(\d{8,})$/.exec(e.target.value.trim()); // slow scanner: too many digits for a quantity
-    if(m){const v=m[0],p=P.find(p=>v.endsWith(p.code)),c=p?p.code:m[2];e.target.value=v.slice(0,-c.length);return commit(()=>take(c),true)}
+    if(m){const v=m[0],p=P.find(p=>p.code&&v.endsWith(p.code)),c=p?p.code:m[2];e.target.value=v.slice(0,-c.length);return commit(()=>take(c),true)}
     commit();
   }else if(k==='ArrowUp'||k==='ArrowDown'){
     e.preventDefault();
@@ -427,6 +453,11 @@ document.addEventListener('keydown',e=>{
   }else if(e.key.length===1&&!e.ctrlKey&&!e.altKey&&!e.metaKey){run=!e.repeat&&gap<50?run+e.key:e.key;lastKey=e.timeStamp}
 },true);
 document.addEventListener('keydown',e=>{
+  if(view==='products'){
+    if(e.key==='F2')e.preventDefault();
+    if(!dlg.open&&e.target.id!=='psearch'&&(e.key==='F2'||e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.altKey&&!e.metaKey))$('#psearch').focus();
+    return;
+  }
   if(['F2','F4','F8','F9'].includes(e.key)){e.preventDefault();if(dlg.open)return;commit({F2:toSearch,F4:hold,F8:menuBox,F9:()=>payBox()}[e.key],true)}
   else if(!dlg.open&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!['search','qty'].includes(e.target.id)&&!$('#qty')&&hotkey(e.key))e.preventDefault();
   else if(!dlg.open&&e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!['search','qty'].includes(e.target.id))($('#qty')||$('#search')).focus(); // a scan is never lost when a button has the focus
@@ -452,7 +483,7 @@ function startBox(){
   $('#val').focus();dlg.oncancel=e=>e.preventDefault();$('#no').onclick=lock;
   $('#ok').onclick=()=>{const c=cents($('#val').value);if(!(c>=0&&c<1e9))return err('badAmount');db.shift={id:db.no.shift++,at:new Date().toISOString(),by:user.id,float:c,moves:[],counts:0};dlg.close();draw();toSearch()};
 }
-function lock(){user=null;if(dlg.open)dlg.close();draw();gate()}
+function lock(){user=null;view='cashier';if(dlg.open)dlg.close();draw();gate()}
 function daySummary(sh){
   const all=db.sales.filter(s=>s.shift===sh.id),of=k=>all.filter(s=>s.type===k),sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
   const by=(k,how)=>sum(of(k),s=>sum(s.pays.filter(p=>p.how===how),p=>p.amt)),moves=d=>sum(sh.moves.filter(m=>m.dir===d),m=>m.amt);
@@ -556,7 +587,7 @@ function creditBox(){
 }
 // ---- menu (F8) ----
 function menuBox(){
-  const jobs=[['findBill',()=>billsBox()],['returnItems',()=>billsBox(true)],['creditPay',creditBox],['cashMove',cashBox],['lock',lock],['endDay',endBox],['reset',resetBox]];
+  const jobs=[['findBill',()=>billsBox()],['returnItems',()=>billsBox(true)],['creditPay',creditBox],['cashMove',cashBox],['lock',lock],['endDay',endBox],['products',productsBox],['reset',resetBox]];
   show(`<h3>${t('menu')}</h3><div class="menu">${jobs.map(([k],i)=>`<button data-job="${i}"><span class="sc num">${i+1}</span>${t(k)}</button>`).join('')}</div><div class="err" id="err" role="alert"></div><div class="foot"><button data-close>${t('close')}</button></div>`);
   const b=[...dlg.querySelectorAll('[data-job]')];b[0].focus();
   b.forEach((e,i)=>e.onclick=()=>jobs[i][1]());
@@ -566,15 +597,130 @@ function menuBox(){
     else if(b[e.key-1])setTimeout(()=>{if(run===e.key&&b[0].isConnected)b[e.key-1].click()},70); // wait: a scan also starts with a digit
   };
 }
-function resetBox(){ask(t('reset')+'?',`<p>${t('resetMsg')}</p>`,()=>{db=fresh();held=[];clearBill();lastChange=null;user=null;draw();gate()},toSearch,t('resetYes'),t('cancel'))}
+function resetBox(){ask(t('reset')+'?',`<p>${t('resetMsg')}</p>`,()=>{db=fresh();loadProducts();held=[];clearBill();lastChange=null;user=null;draw();gate()},toSearch,t('resetYes'),t('cancel'))}
+// ---- products (owner or manager) ----
+let view='cashier',pcat='all',psel=0,dragId=0;
+const plist=()=>{const q=$('#psearch').value.trim().toLowerCase();return P.filter(p=>(pcat==='all'||(pcat==='kg'?p.kg:p.cat===pcat))&&(!q||p.en.toLowerCase().includes(q)||p.si.toLowerCase().includes(q)||p.short.startsWith(q)||(p.code&&p.code.includes(q))))};
+function productsBox(){
+  const open=()=>{if(dlg.open)dlg.close();view='products';pcat='all';psel=0;$('#psearch').value='';draw();toSearch()};
+  if(user.manager)return open();
+  show(`<h3>${t('products')}</h3><p>${t('managerOnly')}</p>${pinField('val')}${foot(t('open'))}`);$('#val').focus();
+  $('#ok').onclick=()=>{if(!approved($('#val').value.trim())){$('#val').value='';return err('badPin')}open()};
+}
+function closeProducts(){view='cashier';draw();toSearch()}
+function drawProducts(){
+  $('#ptitle').textContent=t('products');$('#pback').textContent=t('back');$('#padd').textContent='+ '+t('addProduct');$('#plistBtn').textContent=t('numberList');
+  $('#psearch').placeholder=t('psearch');$('#psearch').setAttribute('aria-label',t('psearch'));$('#phint').textContent=t('phint');
+  $('#pcats').innerHTML=CATS.map(c=>`<button data-pcat="${c}" aria-pressed="${c===pcat}">${t(c==='kg'?'kgcat':c)}</button>`).join('');
+  const list=plist(),fixed=!!$('#psearch').value.trim();psel=Math.max(0,Math.min(psel,list.length-1));
+  const btn=(p,k,sign,label,off)=>`<button data-move="${k}" data-pid="${p.id}" aria-label="${t(label)}: ${name(p)}" title="${t(label)}" ${off?'disabled':''}>${sign}</button>`;
+  $('#prows').innerHTML=list.map((p,i)=>`<div class="prow ${i===psel?'sel':''} ${p.off?'off':''}" data-prow="${p.id}" draggable="${!fixed&&!touch}"><span class="grip" aria-hidden="true">⠿</span><span class="pic">${p.pic}</span><span class="sc num">${p.short}</span><span class="nm"><b>${name(p)}</b>${p.off?` <span class="tag">${t('stopped')}</span>`:''}<br><small>${t(p.cat)}${p.code?' · '+p.code:''}</small></span><span class="pr num">${rs(unitPrice(p))}<small>${per(p)}</small></span><span class="mv">${btn(p,'top','⤒','moveTop',fixed||!i)}${btn(p,'up','▲','moveUp',fixed||!i)}${btn(p,'down','▼','moveDown',fixed||i===list.length-1)}</span><button data-pedit="${p.id}">${t('edit')}</button></div>`).join('')||`<p class="empty">${t('noProducts')}</p>`;
+}
+// change only the display order; item numbers stay the same
+function moveProduct(id,to){
+  const list=plist(),i=list.findIndex(p=>p.id===id),p=list[i];
+  const target=typeof to==='number'?list.find(x=>x.id===to):list[to==='top'?0:to==='up'?i-1:i+1];
+  if(!target||target===p)return;
+  const after=typeof to==='number'?i<list.indexOf(target):to==='down';
+  P.splice(P.indexOf(p),1);P.splice(P.indexOf(target)+(after?1:0),0,p);
+  psel=plist().indexOf(p);draw();$('#prows .sel').scrollIntoView({block:'nearest'});
+}
+// next automatic number: loose items 101-999, items with a barcode from 1001. A number is never given out twice automatically
+function autoNo(bar){
+  let k=bar?'bar':'loose',n=db.no[k];
+  while(P.some(p=>p.short===String(n)))n++;
+  if(k==='loose'&&n>999)return autoNo(true);
+  return n;
+}
+const PICS='🛒 🥕 🧅 🥔 🍅 🍌 🥥 🥬 🥦 🍆 🥒 🫑 🌶️ 🧄 🍋 🍎 🍍 🥭 🍇 🍉 🍚 🫘 🌾 🧂 🍞 🍪 🍫 🍬 🍜 🥫 🫙 🥛 🥚 🧈 🧀 🍨 🍗 🐟 🍵 ☕ 💧 🧃 🥤 🧼 🧺 🧴 🧻 🪥 🧽 🕯️ 🔋'.split(' ');
+function productBox(p,bar=''){
+  const isNew=!p,k=p?.g100?10:1,m=v=>v===undefined||v===null?'':(v/k/100).toFixed(2),sel=(id,o,v)=>`<select id="${id}" data-f>${o.map(([a,b])=>`<option value="${a}" ${a===v?'selected':''}>${b}</option>`).join('')}</select>`;
+  const f=(id,label,html,wide)=>`<div class="${wide?'wide':''}"><label for="${id}">${t(label)}</label>${html}</div>`,inp=(id,v,mode='text',max=60)=>`<input id="${id}" data-f autocomplete="off" inputmode="${mode}" maxlength="${max}" value="${esc(String(v))}">`;
+  const pics=p&&!PICS.includes(p.pic)?[p.pic,...PICS]:PICS;
+  show(`<h3>${t(isNew?'addProduct':'editProduct')}</h3><div class="form">
+  ${f('fbar','barcode',inp('fbar',p?p.code:bar,'numeric',14),1)}${f('fen','nameEn',inp('fen',p?p.en:''))}${f('fsi','nameSi',inp('fsi',p?p.si:''))}
+  ${f('fcat','category',sel('fcat',CATS.slice(2).map(c=>[c,t(c)]),p?p.cat:CATS.includes(pcat)&&!['all','kg'].includes(pcat)?pcat:'veg'))}${f('fsell','sellBy',sel('fsell',[['unit',t('byUnit')],['kg',t('byKg')],['g100',t('by100')]],p?(p.g100?'g100':p.kg?'kg':'unit'):pcat==='kg'?'kg':'unit'))}
+  ${f('fprice','sellPrice',inp('fprice',p?m(p.price):'','decimal',12))}${f('fmrp','mrp',inp('fmrp',m(p?.mrp),'decimal',12))}${f('fcost','cost',inp('fcost',m(p?.cost),'decimal',12))}
+  ${f('fno','itemNo',inp('fno',p?p.short:autoNo(bar),'numeric',5))}${f('fpic','picture',sel('fpic',pics.map(x=>[x,x]),p?p.pic:'🛒'))}${f('foff','selling',sel('foff',[['',t('onSale')],['1',t('stopSale')]],p?.off?'1':''))}</div>
+  <p id="info" class="info"></p><button id="swap" hidden></button>${foot(t('save'))}`);
+  dlg.classList.add('wideBox');
+  let ownNo=!isNew,swap=null;
+  const val=id=>$('#'+id).value.trim(),money=id=>{const v=val(id);return v===''?null:cents(v)*(val('fsell')==='g100'?10:1)};
+  const info=()=>{
+    $('#err').textContent='';swap=null;$('#swap').hidden=true;
+    if(!ownNo)$('#fno').value=autoNo(val('fbar'));
+    const a=money('fprice'),c=money('fcost'),o=[];
+    if(p&&a&&a!==p.price)o.push(`${t('oldPrice')}: ${rs(unitPrice(p))}${per(p)}`);
+    if(a&&c!==null&&!isNaN(c))o.push(a<c?`<b class="bad">${t('belowCost')}</b>`:`${t('profit')}: ${rs((a-c)/(val('fsell')==='g100'?10:1))} (${Math.round((a-c)/a*100)}%)`);
+    $('#info').innerHTML=o.join(' · ');
+  };
+  dlg.querySelectorAll('[data-f]').forEach(e=>e.oninput=()=>{if(e.id==='fno')ownNo=true;info()});
+  dlg.onscan=c=>{$('#fbar').value=c;info();(val('fen')?$('#fprice'):$('#fen')).focus()}; // scanning fills the barcode
+  info();(isNew&&!bar?$('#fbar'):isNew?$('#fen'):$('#fprice')).focus();if(!isNew)$('#fprice').select();
+  const bad=(id,k,extra='')=>{$('#err').textContent=t(k)+extra;$('#'+id).focus()};
+  $('#ok').onclick=()=>{
+    const en=val('fen')||val('fsi'),sell=val('fsell'),price=money('fprice'),mrp=money('fmrp'),cost=money('fcost'),code=val('fbar'),no=val('fno');
+    if(code&&(!/^\d{6,14}$/.test(code)||[8,12,13].includes(code.length)&&!goodCode(code)))return bad('fbar','badBarcode');
+    const same=code&&P.find(x=>x!==p&&x.code===code);if(same)return bad('fbar','usedBarcode',' '+same[lang]);
+    if(!en)return bad('fen','needName');
+    if(!(price>0&&price<1e9))return bad('fprice','badAmount');
+    if(mrp!==null&&!(mrp>0&&mrp<1e9))return bad('fmrp','badAmount');
+    if(mrp!==null&&price>mrp)return bad('fprice','aboveMrp');
+    if(cost!==null&&!(cost>=0&&cost<1e9))return bad('fcost','badAmount');
+    if(!/^[1-9]\d{2,4}$/.test(no)||+no<101)return bad('fno','badNo');
+    const kg=sell!=='unit',owner=P.find(x=>x!==p&&x.short===no);
+    if(p&&kg!==p.kg&&[lines,...held.map(h=>h.lines)].some(a=>a.some(l=>l.p===p)))return bad('fsell','inBill');
+    if(owner&&swap!==owner){
+      bad('fno','usedNo',' '+(owner[lang]||owner.en));const b=$('#swap');b.hidden=false;
+      b.textContent=`${t('swapNo')}: ${owner[lang]||owner.en} → ${p?p.short:autoNo(owner.code)}`;b.onclick=()=>{swap=owner;$('#ok').click()};return;
+    }
+    if(owner)owner.short=p?p.short:String(autoNo(owner.code));
+    const x=p||{id:Math.max(...P.map(p=>p.id))+1,exp:false};
+    Object.assign(x,{en,si:val('fsi')||en,pic:val('fpic'),cat:val('fcat'),price,kg,g100:sell==='g100',code,short:no,mrp,cost,off:!!val('foff')});
+    if(isNew)P.push(x);
+    P.forEach(p=>{const k=+p.short<1000?'loose':+p.short===db.no.bar?'bar':'';if(k&&+p.short>=db.no[k])db.no[k]=+p.short+1});
+    dlg.close();if(!plist().includes(x)){pcat='all';$('#psearch').value=''}
+    psel=plist().indexOf(x);draw();$('#prows .sel')?.scrollIntoView({block:'nearest'});note(t('saved')+': '+x.short+' '+(x[lang]||x.en));
+  };
+}
+const goodCode=c=>{const a=[...c].map(Number),last=a.pop();return (10-a.reverse().reduce((n,d,i)=>n+d*(i%2?1:3),0)%10)%10===last}; // EAN-8, UPC-A, EAN-13
+function productScan(c){const p=P.find(p=>p.code===c);if(p){$('#psearch').value='';pcat='all';psel=P.indexOf(p);draw();productBox(p)}else productBox(null,c)}
+function numberList(){
+  const list=P.filter(p=>!p.code&&!p.off);
+  show(`<h3 class="noprint">${t('numberList')}</h3><p class="noprint">${t('numberMsg')}</p><div id="receipt" class="report numbers"><div class="c"><b>${t('shop')}</b><br>${t('numberList')}</div><hr>${list.map(p=>`<div class="r"><span>${p.pic} ${name(p)}</span><b>${p.short}</b></div>`).join('')}</div><div class="err" id="err" role="alert"></div><div class="foot noprint"><button data-close>${t('close')}</button>${hosted?'':`<button class="primary" id="print">${t('printList')}</button>`}</div>`);
+  if($('#print')){$('#print').onclick=()=>print();$('#print').focus()}
+}
+$('#owner').addEventListener('click',e=>{
+  const b=e.target.closest('button'),row=e.target.closest('[data-prow]'),d=b?.dataset;
+  if(!b){if(row)productBox(P.find(p=>p.id===+row.dataset.prow));return}
+  if(b.id==='pback')closeProducts();
+  if(b.id==='padd')productBox();
+  if(b.id==='plistBtn')numberList();
+  if(d.pcat){pcat=d.pcat;psel=0;$('#psearch').value='';drawProducts();toSearch()}
+  if(d.pedit)productBox(P.find(p=>p.id===+d.pedit));
+  if(d.move){moveProduct(+d.pid,d.move);toSearch()}
+});
+$('#psearch').oninput=()=>{psel=0;drawProducts()};
+$('#psearch').onkeydown=e=>{
+  const d={ArrowUp:-1,ArrowDown:1}[e.key],p=plist()[psel];
+  if(d){e.preventDefault();if(e.altKey){if(p&&!e.target.value.trim())moveProduct(p.id,d<0?'up':'down')}else{psel+=d;drawProducts();$('#prows .sel')?.scrollIntoView({block:'nearest'})}}
+  else if(e.key==='Enter'){e.preventDefault();if(p)productBox(p)}
+  else if(e.key==='Escape'){e.preventDefault();if(e.target.value){e.target.value='';drawProducts()}else closeProducts()}
+};
+$('#prows').ondragstart=e=>{const r=e.target.closest('[data-prow]');if(!r)return;dragId=+r.dataset.prow;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',r.dataset.prow);r.classList.add('drag')};
+$('#prows').ondragover=e=>{const r=e.target.closest('[data-prow]');if(!r||!dragId)return;e.preventDefault();$('#prows').querySelectorAll('.over').forEach(x=>x.classList.remove('over'));r.classList.add('over')};
+$('#prows').ondrop=e=>{const r=e.target.closest('[data-prow]');e.preventDefault();if(r&&dragId)moveProduct(dragId,+r.dataset.prow);dragId=0};
+$('#prows').ondragend=()=>{dragId=0;drawProducts()};
 // ---- sample data stays in this browser only ----
 const KEY='grocery-pos-sample-1';
-const fresh=()=>({no:{sale:1,return:1,credit:1,shift:1},sales:[],shifts:[],shift:null,customers:[{n:'Customer A',owes:350000,limit:1000000},{n:'Customer B',owes:1920000,limit:2000000}],held:[],open:[],pct:0,lang:'en'});
+const fresh=()=>({no:{sale:1,return:1,credit:1,shift:1,loose:122,bar:1013},sales:[],shifts:[],shift:null,customers:[{n:'Customer A',owes:350000,limit:1000000},{n:'Customer B',owes:1920000,limit:2000000}],held:[],open:[],pct:0,lang:'en'});
 let db=fresh(),pays=[],user=null;
 const pack=a=>a.map(l=>[l.p.id,l.q]),unpack=a=>a.map(([id,q])=>({p:P.find(p=>p.id===id),q})).filter(l=>l.p);
-function save(){Object.assign(db,{lang,pct,open:pack(lines),held:held.map(h=>({...h,lines:pack(h.lines)}))});try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}}
+const samples=JSON.stringify(P);
+function loadProducts(){db.no.loose??=122;db.no.bar??=1013;P.splice(0,P.length,...(db.products||JSON.parse(samples)))}
+function save(){Object.assign(db,{products:P,lang,pct,open:pack(lines),held:held.map(h=>({...h,lines:pack(h.lines)}))});try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}}
 try{db=JSON.parse(localStorage.getItem(KEY))||db}catch{}
-lang=db.lang;pct=db.pct;lines=unpack(db.open);held=db.held.map(h=>({...h,lines:unpack(h.lines)}));
+loadProducts();lang=db.lang;pct=db.pct;lines=unpack(db.open);held=db.held.map(h=>({...h,lines:unpack(h.lines)}));
 draw();gate();
 </script>
 </body>
