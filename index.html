@@ -62,7 +62,7 @@ dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);b
 .err{color:var(--red);font-weight:600;min-height:22px;margin-top:8px}
 .change{font-size:30px;font-weight:700;color:var(--brand)}
 .pin{-webkit-text-security:disc}
-#rows{max-height:44vh;overflow:auto;display:grid;gap:6px;margin-top:10px}#rows button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font-weight:400}#rows small{color:var(--soft)}#rows .sel{border-color:var(--brand);box-shadow:inset 0 0 0 2px var(--brand)}
+#rows{max-height:44vh;overflow:auto;display:grid;gap:6px;margin-top:10px}#rows button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font-weight:400}#rows.fix{height:min(44vh,400px);align-content:start}#rows.fix.few{height:min(30vh,260px)}#rows.fix p{margin:0}.rowsBal{min-height:24px}#rows small{color:var(--soft)}#rows .sel{border-color:var(--brand);box-shadow:inset 0 0 0 2px var(--brand)}
 .menu{display:grid;gap:8px;margin-top:12px}.menu button{text-align:left;min-height:54px;font-size:18px}.menu .sc{display:inline-block;min-width:30px;margin-right:12px;text-align:center;background:var(--bg);border-radius:6px}
 .ret{display:flex;align-items:center;gap:6px}.ret input{width:96px;height:46px;text-align:center}
 #dlg .line{padding:8px 0}#receipt.report{max-height:56vh}
@@ -95,7 +95,7 @@ dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);b
 .bars{position:absolute;inset:0 0 0 64px;display:flex}.col{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 1px}.col span{width:100%;max-width:24px;background:var(--brand);border-radius:4px 4px 0 0}.col.on{background:var(--brand2)}.col i{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-style:normal;color:var(--soft)}
 .tip{position:absolute;top:-10px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:14px;white-space:nowrap;pointer-events:none;z-index:1}summary{cursor:pointer;font-weight:600;padding:6px 0}
 #receipt{font:13px/1.4 Consolas,"Nirmala UI",monospace;width:var(--paper,72mm);overflow-wrap:anywhere;max-width:100%;margin:12px auto;border:1px dashed var(--line);padding:10px;max-height:44vh;overflow:auto}
-#receipt .c{text-align:center}#receipt .r{display:flex;justify-content:space-between;gap:8px}#receipt hr{border:0;border-top:1px dashed #000}
+#receipt .c{text-align:center}#receipt .r{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px}#receipt .r>:last-child{text-align:right;margin-left:auto}#receipt .amt{white-space:nowrap;flex:none}#receipt hr{border:0;border-top:1px dashed #000}
 .qty .n{width:auto;min-width:46px;padding:0 10px;font-size:16px}
 #qty{width:92px;height:42px;border:2px solid var(--brand);border-radius:10px;text-align:center;font-size:20px;font-weight:700;background:#fff}
 .item.sel{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}.item .sc{position:absolute;right:10px;top:10px;background:var(--bg);border-radius:6px;padding:1px 7px;font-size:14px}
@@ -103,7 +103,7 @@ dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);b
 .hint{color:var(--soft);font-size:14px;margin:0}
 #toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);padding:14px 22px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;z-index:9}
 @media(max-width:800px){.prow{grid-template-columns:36px 52px minmax(0,1fr) auto;padding:8px}.prow .grip,.prow>[data-pedit]{display:none}.prow .mv{grid-column:3/-1;justify-content:flex-end}#owner,#stockView,#people,#reports,#settings{padding:12px}.set2{grid-template-columns:minmax(0,1fr)}#reports h2{flex:1}.kpis,.cards{grid-template-columns:minmax(0,1fr)}.card{padding:12px;overflow-x:auto}.kpi b{font-size:23px}.rt{font-size:13px}.rt th{font-size:12px}.rt th,.rt td{padding:6px 2px}.bars{left:52px}.arow{grid-template-columns:minmax(0,1fr) auto}.arow .bdg{grid-row:2;grid-column:1;justify-self:start}.arow>span:empty{display:none}.arow>button{grid-column:2}.srow{grid-template-columns:36px 52px minmax(0,1fr) auto}.srow .bdg{grid-column:3;justify-self:start}.srow>.pr{grid-row:1;grid-column:4}.srow>button{grid-column:4}#pcats{flex-wrap:nowrap;overflow-x:auto}#pcats button{flex:none}.form{grid-template-columns:1fr 1fr;gap:0 8px}.hint,#cats .step{display:none}body{display:block;overflow:auto;height:auto;padding-bottom:210px}main{display:block}header{flex-wrap:wrap;padding:10px 12px}header .sp{display:none}.shop{height:auto;padding:12px}#grid{height:46vh;flex:none;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}#cats{flex-wrap:nowrap;overflow-x:auto}#cats button{flex:none}#search{font-size:16px}.bill{border-left:0}.empty{padding:20px}
-.tot{position:fixed;left:0;right:0;bottom:0;background:var(--card);padding:8px 12px 12px;z-index:2}.big{margin:0 0 6px}.big span:last-child{font-size:28px}.acts button{padding:4px}#pay{min-height:52px;font-size:20px}dialog{padding:16px}.keys{margin:6px 0;gap:6px}#toast{width:90vw}}
+.tot{position:fixed;left:0;right:0;bottom:0;background:var(--card);padding:8px 12px 12px;z-index:2}.big{margin:0 0 6px}.big span:last-child{font-size:28px}.acts button{padding:4px}#pay{min-height:52px;font-size:20px}dialog{padding:16px}.keys{margin:6px 0;gap:6px}.rowsBal{min-height:46px}#toast{width:90vw}}
 @media print{@page{size:80mm auto;margin:3mm}body{display:block;height:auto;overflow:visible;background:#fff}header,main,#owner,#stockView,#people,#reports,#settings,#toast,.noprint{display:none!important}dialog{position:static;padding:0;margin:0;width:auto;max-height:none;overflow:visible}#receipt{border:0;max-height:none;margin:0;padding:0;overflow:visible}}
 </style>
 </head>
@@ -368,7 +368,7 @@ function payBox(how='cash'){
   if(how==='cash'){
     const notes=[...new Set([100000,200000,500000].map(n=>Math.ceil(due/n)*n))].filter(n=>n>due);
     body=`<label for="val">${t('given')}</label><input id="val" inputmode="decimal" autocomplete="off"><div class="keys"><button data-cash="${due}">${t('exact')}</button>${notes.map(n=>`<button data-cash="${n}">${(n/100).toLocaleString()}</button>`).join('')}</div>${keys()}<div class="row"><span>${t('change')}</span><span class="change num" id="chg">${rs(0)}</span></div>`;
-  }else if(how==='credit')body=`<label for="cfind">${t('customer')}</label><input id="cfind" autocomplete="off" placeholder="${t('nameOrPhone')}"><div id="rows"></div><p id="bal"></p>`;
+  }else if(how==='credit')body=`<label for="cfind">${t('customer')}</label><input id="cfind" autocomplete="off" placeholder="${t('nameOrPhone')}"><div id="rows" class="fix few"></div><p id="bal" class="rowsBal"></p>`;
   else body=`<p>${t(how==='card'?'cardMsg':'qrMsg')}</p><label for="val">${t('amount')}</label><input id="val" inputmode="decimal" autocomplete="off" value="${(due/100).toFixed(2)}">`;
   show(`<h3>${t(pays.length?'stillDue':'payTitle')}: <span class="num">${rs(due)}</span></h3>${pays.map(p=>`<div class="row"><span>✓ ${t(p.how)}</span><span class="num">${rs(p.amt)}</span></div>`).join('')}<div class="tabs">${['cash','card','qr','credit'].map(h=>`<button data-how="${h}" aria-pressed="${h===how}">${t(h)}</button>`).join('')}</div>${body}<p class="hint">${t('payHint')}</p>${foot(t('finish'))}`);
   if(how==='credit'){if(!touch)$('#cfind').focus()}else{$('#val').focus();$('#val').select()}
@@ -412,7 +412,7 @@ function record(type,o){
   db.sales.push(s);save();return s;
 }
 const snap=l=>({p:{id:l.p.id,en:l.p.en,si:l.p.si,short:l.p.short,pic:l.p.pic,price:l.p.price,kg:l.p.kg,g100:l.p.g100},q:l.q}); // keeps old bills correct when a price changes later
-const pair=(a,b)=>`<div class="r"><span>${a}</span><span>${b}</span></div>`;
+const pair=(a,b)=>`<div class="r"><span>${a}</span><span${/\d\.\d\d$/.test(b)?' class="amt"':''}>${b}</span></div>`; // an amount never splits over two lines
 const when=s=>new Date(s.at).toLocaleDateString('en-GB')+' '+new Date(s.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const sumLines=a=>a.reduce((n,l)=>n+lineAmt(l),0);
 function receipt(s,copy,sample){ // printed in the language chosen in Settings
@@ -608,7 +608,7 @@ function cashBox(okBy=user){
 }
 // ---- find a bill, return items, credit payments ----
 function picker(title,hint,list,row,pick,empty){
-  show(`<h3>${title}</h3><input id="val" autocomplete="off" placeholder="${hint}" aria-label="${hint}"><div id="rows"></div>${foot(t('open'))}`);
+  show(`<h3>${title}</h3><input id="val" autocomplete="off" placeholder="${hint}" aria-label="${hint}"><div id="rows" class="fix"></div>${foot(t('open'))}`);
   let i=0,items=[];
   const up=()=>{items=list($('#val').value.trim().toLowerCase()).slice(0,30);i=Math.max(0,Math.min(i,items.length-1));$('#rows').innerHTML=items.map((x,j)=>`<button class="${j===i?'sel':''}" data-row="${j}">${row(x)}</button>`).join('')||`<p>${empty}</p>`;$('#rows .sel')?.scrollIntoView({block:'nearest'})};
   $('#val').oninput=()=>{i=0;$('#err').textContent='';up()};
