@@ -63,7 +63,7 @@ dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);b
 .change{font-size:30px;font-weight:700;color:var(--brand)}
 .pin{-webkit-text-security:disc}
 #rows{max-height:44vh;overflow:auto;display:grid;gap:6px;margin-top:10px}#rows button{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;font-weight:400}#rows.fix{height:min(44vh,400px);align-content:start}#rows.fix.few{height:min(30vh,260px)}#rows.fix p{margin:0}.rowsBal{min-height:24px}#rows small{color:var(--soft)}#rows .sel{border-color:var(--brand);box-shadow:inset 0 0 0 2px var(--brand)}
-.menu{display:grid;gap:8px;margin-top:12px}.menu button{text-align:left;min-height:54px;font-size:18px}.menu .sc{display:inline-block;min-width:30px;margin-right:12px;text-align:center;background:var(--bg);border-radius:6px}
+.menu{display:grid;gap:8px;margin-top:12px}.menu button{text-align:left;min-height:54px;font-size:18px}.menu.jobs{gap:6px}.menu.jobs button{min-height:50px}.menu .sc{display:inline-block;min-width:30px;margin-right:12px;text-align:center;background:var(--bg);border-radius:6px}
 .ret{display:flex;align-items:center;gap:6px}.ret input{width:96px;height:46px;text-align:center}
 #dlg .line{padding:8px 0}#receipt.report{max-height:56vh}
 [hidden]{display:none!important}
@@ -122,6 +122,11 @@ dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);b
 @media(max-width:1000px){.adm #sideBtn{display:block;padding:0 14px;font-size:20px}#side{display:none;position:fixed;inset:0 auto 0 0;width:min(290px,84vw);z-index:6}.sideOpen #side{display:flex}.sideOpen #shade{display:block;position:fixed;inset:0;background:#000a;z-index:5}.adm .cgo{display:block;margin-left:auto}.dgrid{grid-template-columns:minmax(0,1fr)}#dash .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){#dash .kpis{gap:8px}#dash .kpi{padding:10px}#dash .kpi b{font-size:19px}#dash .kpi small{font-size:12px}}
 @media print{#side,#shade{display:none!important}}
+#dlg.grnBox{width:min(1060px,97vw)}.form.four{grid-template-columns:repeat(5,minmax(0,1fr))}.form.four .wide{grid-column:span 2}.form.three3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 128px 112px 92px 116px 116px 46px 46px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.grow>.num,.grow.gh>span{text-align:right}.grow.gh{font-size:14px;color:var(--soft);padding:2px 0}.grow.gh>:first-child{text-align:left}.grow small{display:block;color:var(--soft)}.grow small.bad{color:var(--red)}.grow small.min{color:var(--brand)}.grow button{min-height:42px;padding:4px}
+#dlg.grnBox .foot,#dlg.wideBox:has(#rx) .foot,#dlg.wideBox:has([data-do=paper]) .foot{position:sticky;bottom:0;background:var(--card,#fff);padding:10px 0;margin-bottom:0;z-index:2;box-shadow:0 26px 0 var(--card,#fff)}#dlg:has([data-do=paper]) #rows{max-height:40vh}#dlg:has(#rx) #info{columns:2;column-gap:20px}#glines{max-height:30vh;overflow:auto;min-height:60px}.gend{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,460px);gap:18px;align-items:start;margin-top:8px}.gend .rcost{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px}.gsum .row{padding:3px 0}.gsum label{font-size:15px}.gsum input,.gsum select{height:44px;font-size:18px}.ord{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 0}.ord button{min-height:38px;padding:4px 12px}
+#rx{border-top:1px solid var(--line);margin-top:8px;padding-top:4px}#rx .rcost{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px}#rpast summary{cursor:pointer;padding:6px 0;font-size:15px}#rpast table{margin:0 0 6px}.keys.quick{grid-template-columns:repeat(auto-fit,minmax(74px,1fr))}.keys.quick button{padding:4px;font-size:18px}:lang(si) .keys.quick button{font-size:16px}#dlg.grnBox .form.four input,#dlg.grnBox .form.four select{font-size:17px;padding:0 8px}#dlg:has(#rx) .form.three3 input{font-size:18px;padding:0 8px}#dlg:has(#rx) .rcost{gap:6px}#dlg:has(#rx) .rcost select{font-size:16px;padding:0 4px}
+@media(max-width:800px){.form.four,.form.three3{grid-template-columns:repeat(2,minmax(0,1fr))}.form.four input,.form.three3 input,.form.four select{min-width:0;padding-left:8px;padding-right:4px}.form.three3 .rcost{gap:4px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.form.three3>div:has(#rcost),.form.three3>div:has(#rdisc){grid-column:1/-1}.gsum .form{grid-template-columns:minmax(0,1fr)}#dlg:has(#rx) #info{columns:1}.form.three3 .rcost:has([hidden]){grid-template-columns:minmax(0,1fr)}.form.three3 .rcost select{min-width:0;padding:4px;font-size:15px}.grow{grid-template-columns:minmax(0,1fr) auto 44px 44px;gap:2px 8px}.grow.gh,.grow .gc,.grow .gd,.grow .gs{display:none}.grow>:first-child{grid-column:1/-1}.grow .gq{text-align:left}#glines,#dlg:has([data-do=paper]) #rows{max-height:none}#dlg:has([data-do=paper]) .line{grid-template-columns:minmax(0,1fr) auto}#dlg:has([data-do=paper]) .line [data-rep]{grid-column:1/-1}#dlg:has([data-do=paper]) .foot{flex-wrap:wrap}#dlg:has([data-do=paper]) .foot button{flex:1 1 40%;min-height:46px}.gend{grid-template-columns:minmax(0,1fr)}#dlg .tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .bar{display:block;width:42.375mm;height:14mm;margin:6px auto;shape-rendering:crispEdges}.nno{font-size:17px}.nrow{align-items:center;gap:8px}.nrow span:first-child{flex:1}.nrow button{min-height:34px;padding:2px 10px}.soft{color:var(--soft)}.frule{padding:0 0 12px}.frule label{display:block;font-size:15px}.frule select{width:100%;height:46px}
 .pick{height:46px;border:2px solid var(--brand);border-radius:10px;padding:0 12px;background:#fff;max-width:100%}
 .tabsG{display:flex;gap:6px;flex-wrap:wrap}.tabsG button{padding:8px 11px}.tabsG [aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
@@ -274,8 +279,10 @@ Object.assign(T.en,{"f_sellbox":"Selling by the box","fd_sellbox":"Sell a whole 
 Object.assign(T.si,{"f_sellbox":"පෙට්ටි වශයෙන් විකිණීම","fd_sellbox":"සම්පූර්ණ පෙට්ටියක් එයටම වෙන් වූ මිලකට විකුණන්න.","boxPriceOpt":"පෙට්ටියක මිල (අවශ්‍ය නම්)","boxOf":"පැකට් # පෙට්ටිය","asBox":"පෙට්ටිය","toBox":"පෙට්ටියකට මාරු කරන්න","toPack":"පැකට්ටුවකට මාරු කරන්න","noBoxFor":"මෙම භාණ්ඩයට පෙට්ටි මිලක් නැත. භාණ්ඩ තුළ එය එක් කරන්න.","noBoxPrice":"සම්පූර්ණ පෙට්ටියකට විකුණුම් මිලක් තවම නැත. එක් පැකට්ටුවක් ස්කෑන් කරන්න.","needBoxSize":"පළමුව පෙට්ටියක පැකට් ගණන ලියන්න.","boxTooLow":"මෙය එක් පැකට්ටුවක මිලට වඩා වැඩි නැත. සම්පූර්ණ පෙට්ටියේ මිල ලියන්න.","boxOverMrp":"පෙට්ටියේ මිල එහි පැකට්වල උපරිම සිල්ලර මිලට වඩා වැඩිය.","onePackIs":"පෙට්ටියක එක් පැකට්ටුවක්","boxLess":"තනි පැකට්වලට වඩා අඩුයි","boxMore":"පෙට්ටිය තනි පැකට්වලට වඩා මිල වැඩිය","boxBelow":"පෙට්ටියේ මිල ගත් මිලට වඩා අඩුය","boxStays":"පෙට්ටියක විකුණුම් මිල වෙනස් නොවේ","wholeOnly":"පෙට්ටියක් සම්පූර්ණයෙන් පමණක් ආපසු ගත හැක."});
 Object.assign(T.en,{"top5":"Top 5 items","noSalesYet":"No sales yet today, so this is yesterday.","sideHint":"Menu (F8)","altHint":"Alt + key opens a screen","lowItems":"items","allEnough":"Enough stock"});
 Object.assign(T.si,{"top5":"වැඩියෙන්ම විකිණුණු භාණ්ඩ 5","noSalesYet":"අද තවම විකුණුම් නැත. මේ ඊයේ විස්තර.","sideHint":"මෙනුව (F8)","altHint":"Alt + යතුර: තිරය විවෘත කරයි","lowItems":"භාණ්ඩ","allEnough":"තොග ප්‍රමාණවත්"});
-Object.assign(T.en,{"cnote": "Credit note", "cnotes": "Credit notes", "f_cnote": "Credit notes", "fd_cnote": "For a returned item, give a note with a barcode in place of cash. The customer uses it on the next bill.", "refundRule": "When an item is returned", "rr_choose": "The cashier chooses cash or a credit note", "rr_note": "Credit note only. A manager can approve cash for damaged or expired items", "giveNote": "Give credit note", "noteNoL": "Credit note number", "noteHint": "Scan the note, or type its number", "noteBad": "Type the full number, for example CN00001-12345.", "noteUnknown": "This credit note was not found.", "noteUsed": "This credit note is already used.", "noteTwice": "This credit note is already on the bill.", "noteEnough": "The bill is already covered.", "noteCovers": "The credit note covers this bill. There is nothing more to pay.", "toPay": "To pay", "noteLeft": "Left on the note", "noteValue": "Value of this note", "noteUse": "Use it on your next bill. What is left stays on this note. It cannot be changed for cash.", "noteSpent": "Used", "notesOpen": "Unused credit notes", "noNotes": "No credit notes yet.", "noteFind": "Note number or customer", "offNotes": "Unused credit notes given to customers", "offNotes2": "They still work until they are used.", "takeOff": "Take off the bill"});
-Object.assign(T.si,{"cnote": "බැර සටහන", "cnotes": "බැර සටහන්", "f_cnote": "බැර සටහන් (Credit notes)", "fd_cnote": "ආපසු දුන් භාණ්ඩයකට මුදල් වෙනුවට බාර්කෝඩ් සහිත සටහනක් දෙන්න. පාරිභෝගිකයා එය ඊළඟ බිලට භාවිත කරයි.", "refundRule": "භාණ්ඩයක් ආපසු දුන් විට", "rr_choose": "අයකැමි මුදල් හෝ බැර සටහන තෝරයි", "rr_note": "බැර සටහන පමණයි. හානි වූ හෝ කල් ඉකුත් වූ භාණ්ඩවලට කළමනාකරුට මුදල් අනුමත කළ හැක", "giveNote": "බැර සටහන දෙන්න", "noteNoL": "බැර සටහන් අංකය", "noteHint": "සටහන ස්කෑන් කරන්න, නැත්නම් අංකය ලියන්න", "noteBad": "සම්පූර්ණ අංකය ලියන්න. උදා: CN00001-12345", "noteUnknown": "මෙම බැර සටහන හමු නොවීය.", "noteUsed": "මෙම බැර සටහන දැනටමත් භාවිත කර ඇත.", "noteTwice": "මෙම බැර සටහන දැනටමත් බිලේ ඇත.", "noteEnough": "බිල දැනටමත් පියවී ඇත.", "noteCovers": "බැර සටහනෙන් මුළු බිල පියවේ. තව ගෙවීමට නැත.", "toPay": "ගෙවිය යුතු", "noteLeft": "සටහනේ ඉතිරිය", "noteValue": "සටහනේ වටිනාකම", "noteUse": "ඊළඟ බිලට භාවිත කරන්න. ඉතිරිය මෙම සටහනේම පවතී. මුදලට මාරු කළ නොහැක.", "noteSpent": "භාවිත කර ඇත", "notesOpen": "භාවිත නොකළ බැර සටහන්", "noNotes": "තවම බැර සටහන් නැත.", "noteFind": "සටහන් අංකය හෝ පාරිභෝගිකයා", "offNotes": "පාරිභෝගිකයන්ට දුන්, භාවිත නොකළ බැර සටහන්", "offNotes2": "භාවිත කරන තුරු ඒවා වලංගුයි.", "takeOff": "බිලෙන් ඉවත් කරන්න"});
+Object.assign(T.en,{"cnote": "Credit note", "cnotes": "Credit notes", "f_cnote": "Credit notes", "fd_cnote": "For a returned item, give a note with a barcode in place of cash. The customer uses it on the next bill.", "refundRule": "When an item is returned", "rr_choose": "The cashier chooses cash or a credit note", "rr_note": "Credit note only", "giveNote": "Give credit note", "noteNoL": "Credit note number", "noteHint": "Scan the note, or type its number", "noteBad": "Type the full number, for example CN00001-12345.", "noteUnknown": "This credit note was not found.", "noteUsed": "This credit note is already used.", "noteTwice": "This credit note is already on the bill.", "noteEnough": "The bill is already covered.", "noteCovers": "The credit note covers this bill. There is nothing more to pay.", "toPay": "To pay", "noteLeft": "Left on the note", "noteValue": "Value of this note", "noteUse": "Use it on your next bill. What is left stays on this note. It cannot be changed for cash.", "noteSpent": "Used", "notesOpen": "Unused credit notes", "noNotes": "No credit notes yet.", "noteFind": "Note number or customer", "offNotes": "Unused credit notes given to customers", "offNotes2": "They still work until they are used.", "takeOff": "Take off the bill"});
+Object.assign(T.si,{"cnote": "බැර සටහන", "cnotes": "බැර සටහන්", "f_cnote": "බැර සටහන් (Credit notes)", "fd_cnote": "ආපසු දුන් භාණ්ඩයකට මුදල් වෙනුවට බාර්කෝඩ් සහිත සටහනක් දෙන්න. පාරිභෝගිකයා එය ඊළඟ බිලට භාවිත කරයි.", "refundRule": "භාණ්ඩයක් ආපසු දුන් විට", "rr_choose": "අයකැමි මුදල් හෝ බැර සටහන තෝරයි", "rr_note": "බැර සටහන පමණයි", "giveNote": "බැර සටහන දෙන්න", "noteNoL": "බැර සටහන් අංකය", "noteHint": "සටහන ස්කෑන් කරන්න, නැත්නම් අංකය ලියන්න", "noteBad": "සම්පූර්ණ අංකය ලියන්න. උදා: CN00001-12345", "noteUnknown": "මෙම බැර සටහන හමු නොවීය.", "noteUsed": "මෙම බැර සටහන දැනටමත් භාවිත කර ඇත.", "noteTwice": "මෙම බැර සටහන දැනටමත් බිලේ ඇත.", "noteEnough": "බිල දැනටමත් පියවී ඇත.", "noteCovers": "බැර සටහනෙන් මුළු බිල පියවේ. තව ගෙවීමට නැත.", "toPay": "ගෙවිය යුතු", "noteLeft": "සටහනේ ඉතිරිය", "noteValue": "සටහනේ වටිනාකම", "noteUse": "ඊළඟ බිලට භාවිත කරන්න. ඉතිරිය මෙම සටහනේම පවතී. මුදලට මාරු කළ නොහැක.", "noteSpent": "භාවිත කර ඇත", "notesOpen": "භාවිත නොකළ බැර සටහන්", "noNotes": "තවම බැර සටහන් නැත.", "noteFind": "සටහන් අංකය හෝ පාරිභෝගිකයා", "offNotes": "පාරිභෝගිකයන්ට දුන්, භාවිත නොකළ බැර සටහන්", "offNotes2": "භාවිත කරන තුරු ඒවා වලංගුයි.", "takeOff": "බිලෙන් ඉවත් කරන්න"});
+Object.assign(T.en,{"rrHelp": "A manager can still approve cash for damaged or expired items.", "newBill": "New GRN (goods received)", "openDraft": "Unfinished GRN", "supBill": "Goods received (GRN)", "grn": "GRN", "billHelp": "Scan each item, or press Add item. Saving adds the goods to the stock.", "cancelBill": "Cancel this GRN", "dropBill": "Delete this GRN", "billDay": "Date on the bill", "moreGrn": "Free items, damaged packs or discount", "freeQty": "Free, not on the bill", "badQty": "Damaged or missing", "missing2": "Missing", "actOff": "Take off the bill", "actRep": "They will replace it", "whatDo": "What will the supplier do?", "lineDisc": "Discount on this item", "billDisc": "Discount on the whole bill", "realCost": "Real cost of", "one1": "1 pack", "profitAt": "Profit at", "lastTime": "Last time", "oldBuys": "Old purchase prices", "upBy": "more than last time", "downBy": "less than last time", "noBuys": "Not bought before.", "g_item": "Item", "g_qty": "On the bill", "g_cost": "Cost", "g_disc": "Discount", "g_sell": "Sell / profit", "g_total": "Total", "freeTag": "free", "ordered": "Ordered", "notHere": "Ordered, but not on this GRN yet", "useOrder": "Compare with the order of", "receiveIt": "Receive", "claims": "Damaged or missing, taken off", "willOwe": "You will owe", "badFree": "Check the free quantity.", "badBad": "Damaged or missing cannot be more than the bill quantity.", "badDisc": "Check the discount.", "startNew": "Start a new GRN", "draftsHelp": "These are kept and not in the stock yet.", "noBillYet": "no number yet", "payNow": "Pay now", "printGrn": "Print the GRN", "grnSaved": "Goods received", "claim": "Taken off the bill", "waitRep": "Waiting for replacement", "repCame": "Replacement received", "recvBy": "Received by", "checkBy": "Checked by", "supplierSign": "Supplier", "notCame": "Ordered, but not received", "orderKept": "This order is kept. When the goods arrive, the GRN can compare with it.", "putIn": "Added to stock", "editLine": "Change"});
+Object.assign(T.si,{"rrHelp": "හානි වූ හෝ කල් ඉකුත් වූ භාණ්ඩවලට කළමනාකරුට තවමත් මුදල් අනුමත කළ හැක.", "newBill": "නව GRN (ලැබුණු භාණ්ඩ)", "openDraft": "අවසන් නොකළ GRN", "supBill": "ලැබුණු භාණ්ඩ (GRN)", "grn": "GRN", "billHelp": "භාණ්ඩ ස්කෑන් කරන්න, නැත්නම් එක් කරන්න. සුරැකූ විට තොගයට එකතු වේ.", "cancelBill": "මෙම GRN අවලංගු කරන්න", "dropBill": "මෙම GRN මකන්න", "billDay": "බිල්පතේ දිනය", "moreGrn": "නොමිලේ, හානි වූ හෝ වට්ටම්", "freeQty": "නොමිලේ (බිලේ නැති)", "badQty": "හානි වූ / අඩු", "missing2": "අඩුයි", "actOff": "බිලෙන් අඩු කරයි", "actRep": "වෙනුවට අලුත් ඒවා දෙයි", "whatDo": "සැපයුම්කරු කුමක් කරයිද?", "lineDisc": "මෙම භාණ්ඩයේ වට්ටම", "billDisc": "මුළු බිලේ වට්ටම", "realCost": "සැබෑ ගැනුම් මිල:", "one1": "පැකට් 1", "profitAt": "ලාභය, මිල", "lastTime": "පසුගිය වර", "oldBuys": "පැරණි ගැනුම් මිල", "upBy": "පසුගිය වරට වඩා වැඩියි", "downBy": "පසුගිය වරට වඩා අඩුයි", "noBuys": "කලින් මිලදී ගෙන නැත.", "g_item": "භාණ්ඩය", "g_qty": "බිලේ ගණන", "g_cost": "ගැනුම් මිල", "g_disc": "වට්ටම", "g_sell": "විකුණුම් / ලාභ", "g_total": "එකතුව", "freeTag": "නොමිලේ", "ordered": "ඇණවුම", "notHere": "ඇණවුම් කළ, තවම මෙම GRN එකේ නැති", "useOrder": "ඇණවුම සමඟ සසඳන්න:", "receiveIt": "භාරගන්න", "claims": "හානි / අඩු, බිලෙන් අඩු කළ", "willOwe": "ඔබ ගෙවිය යුතු", "badFree": "නොමිලේ ලැබුණු ගණන පරීක්ෂා කරන්න.", "badBad": "හානි වූ / අඩු ගණන බිලේ ගණනට වඩා වැඩි විය නොහැක.", "badDisc": "වට්ටම පරීක්ෂා කරන්න.", "startNew": "නව GRN එකක් අරඹන්න", "draftsHelp": "මේවා සුරැකී ඇත. තවම තොගයට එකතු කර නැත.", "noBillYet": "තවම අංකයක් නැත", "payNow": "දැන් ගෙවන්න", "printGrn": "GRN මුද්‍රණය", "grnSaved": "භාණ්ඩ භාරගත්තා", "claim": "බිලෙන් අඩු කළ", "waitRep": "අලුත් ඒවා ලැබෙන තුරු", "repCame": "අලුත් ඒවා ලැබුණා", "recvBy": "භාරගත්තේ", "checkBy": "පරීක්ෂා කළේ", "supplierSign": "සැපයුම්කරු", "notCame": "ඇණවුම් කළ, නොලැබුණු", "orderKept": "මෙම ඇණවුම සුරැකේ. භාණ්ඩ ලැබුණු විට GRN එකේදී සැසඳිය හැක.", "putIn": "තොගයට එකතු කළ", "editLine": "වෙනස් කරන්න"});
 const FEATS=[['g_sell',['weight','discount','hold','groups']],['g_pay',['card','qr','credit','cnote']],['g_goods',['stock','expiry','prices','boxes','sellbox','suppliers','orders']],['g_money',['expenses','notes']]],ALLF=FEATS.flatMap(x=>x[1]);
 const NEEDS={expiry:'stock',prices:'stock',boxes:'stock',sellbox:'boxes',suppliers:'stock',orders:'stock'},SIMPLE=['weight','discount','hold'],PRESETS={simple:SIMPLE,standard:[...SIMPLE,'card','qr','credit','stock','expiry','notes','groups','prices','boxes'],full:ALLF};
 const isOn=(f,k)=>!!f[k]&&(!NEEDS[k]||isOn(f,NEEDS[k])),on=k=>isOn(db.feat,k);
@@ -507,7 +514,7 @@ function draw(){
   ['hold','disc','clear','pay'].forEach(i=>$('#'+i).disabled=!lines.length);
 }
 const dlg=$('#dlg');
-function show(html){dlg.oncancel=dlg.onkeydown=dlg.onscan=null;dlg.classList.remove('wideBox');dlg.innerHTML=html;if(touch&&$('#val')&&$('[data-key]'))$('#val').inputMode='none';if(!dlg.open)dlg.showModal()}
+function show(html){dlg.oncancel=dlg.onkeydown=dlg.onscan=null;dlg.classList.remove('wideBox','grnBox');dlg.innerHTML=html;if(touch&&$('#val')&&$('[data-key]'))$('#val').inputMode='none';if(!dlg.open)dlg.showModal()}
 const foot=(ok,cls='primary')=>`<div class="err" id="err" role="alert"></div><div class="foot"><button data-close>${t('cancel')}</button><button class="${cls}" id="ok">${ok}</button></div>`;
 const keys=()=>`<div class="keys">${['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k=>`<button data-key="${k}">${k}</button>`).join('')}</div>`;
 const err=k=>$('#err').textContent=t(k);
@@ -583,10 +590,10 @@ function payBox(how='cash'){
   else if(how==='cnote')body=`<label for="val">${t('noteNoL')}</label><input id="val" autocomplete="off" maxlength="20" placeholder="CN00001-12345"><p>${t('noteHint')}</p>`;
   else if(how==='cash'){
     const notes=[...new Set([100000,200000,500000].map(n=>Math.ceil(due/n)*n))].filter(n=>n>due);
-    body=`<label for="val">${t('given')}</label><input id="val" inputmode="decimal" autocomplete="off"><div class="keys"><button data-cash="${due}">${t('exact')}</button>${notes.map(n=>`<button data-cash="${n}">${(n/100).toLocaleString()}</button>`).join('')}</div>${keys()}<div class="row"><span>${t('change')}</span><span class="change num" id="chg">${rs(0)}</span></div>`;
+    body=`<label for="val">${t('given')}</label><input id="val" inputmode="decimal" autocomplete="off"><div class="keys quick"><button data-cash="${due}">${t('exact')}</button>${notes.map(n=>`<button data-cash="${n}">${(n/100).toLocaleString()}</button>`).join('')}</div>${keys()}<div class="row"><span>${t('change')}</span><span class="change num" id="chg">${rs(0)}</span></div>`;
   }else if(how==='credit')body=`<label for="cfind">${t('customer')}</label><input id="cfind" autocomplete="off" placeholder="${t('nameOrPhone')}"><div id="rows" class="fix few"></div><p id="bal" class="rowsBal"></p>`;
   else body=`<p>${t(how==='card'?'cardMsg':'qrMsg')}</p><label for="val">${t('amount')}</label><input id="val" inputmode="decimal" autocomplete="off" value="${(due/100).toFixed(2)}">`;
-  show(`<h3>${t(pays.length?'stillDue':'payTitle')}: <span class="num">${rs(due)}</span></h3>${pays.map(p=>`<div class="row"><span>✓ ${t(p.how)}${p.note?' '+noteId({id:p.note}):''}</span><span class="num">${rs(p.amt)}</span></div>`).join('')}<div class="tabs" style="grid-template-columns:repeat(${payWays().length},1fr)" ${payWays().length>1&&!full?'':'hidden'}>${payWays().map(h=>`<button data-how="${h}" aria-pressed="${h===how}">${t(h)}</button>`).join('')}</div>${body}${payWays().length>1&&!full?`<p class="hint">${t('payHint')}</p>`:''}${foot(t('finish'))}`);
+  show(`<h3>${t(pays.length?'stillDue':'payTitle')}: <span class="num">${rs(due)}</span></h3>${pays.map(p=>`<div class="row"><span>✓ ${t(p.how)}${p.note?' '+noteId({id:p.note}):''}</span><span class="num">${rs(p.amt)}</span></div>`).join('')}<div class="tabs" style="grid-template-columns:repeat(${payWays().length},minmax(0,1fr))" ${payWays().length>1&&!full?'':'hidden'}>${payWays().map(h=>`<button data-how="${h}" aria-pressed="${h===how}">${t(h)}</button>`).join('')}</div>${body}${payWays().length>1&&!full?`<p class="hint">${t('payHint')}</p>`:''}${foot(t('finish'))}`);
   if(full)$('#ok').focus();else if(how==='credit'){if(!touch)$('#cfind').focus()}else{$('#val').focus();$('#val').select()}
   const putNote=(s,loose)=>{const e=addNote(s,loose);if(e)return err(e);draw();payBox()};
   dlg.onscan=c=>readNote(c)&&noteOn()?putNote(c):err('finishFirst');
@@ -711,7 +718,7 @@ dlg.addEventListener('click',e=>{
   if(d.held){if(lines.length)return err('busy');const h=held.splice(+d.held,1)[0];lines=h.lines;pct=h.pct;bn=[...new Set([...bn,...(h.notes||[])])];dlg.close();draw()}
 });
 dlg.addEventListener('keydown',e=>{
-  if(e.key==='Enter'&&e.target.dataset.f!==undefined){e.preventDefault();const f=[...dlg.querySelectorAll('[data-f]')],n=f[f.indexOf(e.target)+1]||$('#ok');n.focus();if(n.select)n.select();return}
+  if(e.key==='Enter'&&e.target.dataset.f!==undefined){e.preventDefault();const f=[...dlg.querySelectorAll('[data-f]')].filter(x=>x.offsetParent),n=f[f.indexOf(e.target)+1]||$('#ok');n.focus();if(n.select)n.select();return}
   if(e.key==='Enter'&&e.target.dataset.ret){e.preventDefault();const f=[...dlg.querySelectorAll('[data-ret]:enabled')];return (f[f.indexOf(e.target)+1]||$('#pin')||$('#ok')).focus()}
   if(e.key==='Enter'&&['INPUT','SELECT'].includes(e.target.tagName)){e.preventDefault();$('#ok')?.click()}
   const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||e.target.tagName==='SELECT'||e.target.tagName==='INPUT'&&(e.target.value!==e.target.defaultValue||!$('[data-how]')))return;
@@ -952,7 +959,7 @@ function payCredit(c){
 // ---- menu (F8) ----
 function menuBox(){
   const jobs=[['findBill',()=>billsBox()],['returnItems',()=>billsBox(true)],['creditPay',creditBox],['cashMove',()=>need('cashMove',cashBox)],['lock',lock],['endDay',()=>need('endDay',endBox)],['products',()=>openView('products')],['stock',()=>openView('stock')],['customers',()=>openView('customers')],['suppliers',()=>openView('suppliers')],['reports',()=>openView('reports')],['settings',()=>openView('settings')],['reset',resetBox],['dash',goDash],['orders',()=>openView('orders')],['expenses',()=>openView('expenses')],['cnotes',cnotesBox]],order=[0,1,2,16,3,4,5,6,7,8,9,14,15,10,11,12,13],alerts={stock:P.filter(isLow).length+soon().length+toCount().length,customers:db.customers.filter(isLate).length,suppliers:db.suppliers.filter(isDue).length};
-  show(`<h3>${t('menu')}</h3><div class="menu">${order.map(i=>[jobs[i][0],i]).filter(([k,i])=>k==='dash'?isAdmin():k==='creditPay'?shown('customers'):k==='cnotes'?on('cnote')||db.cnotes.length>0:i<6||k==='reset'||!isAdmin()&&shown(k)&&can(user,k)).map(([k,i])=>`<button data-job="${i}"><span class="sc num">${i<10?(i+1)%10:{reports:'R',settings:'S',dash:'D',orders:'O',expenses:'E',cnotes:'N'}[k]||'·'}</span>${t(k)}${alerts[k]?` <span class="bdg a">${alerts[k]}</span>`:''}</button>`).join('')}</div><div class="err" id="err" role="alert"></div><div class="foot"><button data-close>${t('close')}</button></div>`);
+  show(`<h3>${t('menu')}</h3><div class="menu jobs">${order.map(i=>[jobs[i][0],i]).filter(([k,i])=>k==='dash'?isAdmin():k==='creditPay'?shown('customers'):k==='cnotes'?on('cnote')||db.cnotes.length>0:i<6||k==='reset'||!isAdmin()&&shown(k)&&can(user,k)).map(([k,i])=>`<button data-job="${i}"><span class="sc num">${i<10?(i+1)%10:{reports:'R',settings:'S',dash:'D',orders:'O',expenses:'E',cnotes:'N'}[k]||'·'}</span>${t(k)}${alerts[k]?` <span class="bdg a">${alerts[k]}</span>`:''}</button>`).join('')}</div><div class="err" id="err" role="alert"></div><div class="foot"><button data-close>${t('close')}</button></div>`);
   const b=[...dlg.querySelectorAll('[data-job]')];b[0].focus();
   b.forEach(e=>e.onclick=()=>jobs[e.dataset.job][1]());const press=i=>b.find(e=>+e.dataset.job===i)?.click();
   dlg.onkeydown=e=>{
@@ -1202,10 +1209,17 @@ const saveStock=m=>{dlg.close();draw();note(m)};
 function pickItem(pick){
     picker(t('receive'),t('psearch'),q=>P.filter(p=>live(p)&&hit(p,q)),p=>`<span>${p.pic} <b>${name(p)}</b> <small>${p.short}</small></span><span class="num">${qtyText({p,q:stockOf(p)})}</span>`,pick,t('noProducts'));
 }
-function receiveBox(p,done,sid,boxScan){
+// earlier purchases of one item, the newest first
+const buysOf=p=>db.sbills.filter(b=>!b.void).flatMap(b=>b.lines.filter(l=>l.p.id===p.id&&(l.eff??l.cost)>0).map(l=>({day:b.day||isoDay(new Date(b.at)),at:b.at,sid:b.sid,cost:l.eff??l.cost}))).sort((a,b)=>b.at.localeCompare(a.at));
+function receiveBox(p,done,sid,boxScan,was){ // done = the item goes on a GRN; was = the line that is changed, or the ordered amount
   if(!p){pickItem(p=>receiveBox(p));dlg.onscan=stockScan;return}
-  const k=p.g100?10:1,unit=p.kg?' (kg)':'',c0=p.sups?.[sid]?.cost??p.cost,can=on('boxes')&&!p.kg;let box=hasBox(p),own=false; // own = the cost was typed here
-  show(`<h3>${t('receive')}</h3><p>${p.pic} <b>${name(p)}</b> · ${t('inStock')}: ${qtyText({p,q:stockOf(p)})}</p><div id="rbox"><div class="bx"><label for="rbx">${t('boxesIn')}</label><input id="rbx" autocomplete="off" inputmode="numeric" maxlength="5"></div><div class="bx"><label for="rsz">${t('boxSize')}</label><input id="rsz" autocomplete="off" inputmode="numeric" maxlength="3" value="${p.box||''}"></div><div><label for="rq" id="rql"></label><input id="rq" data-f autocomplete="off" inputmode="${p.kg?'decimal':'numeric'}"></div></div>${can&&!box?`<button id="rboxon" class="wideBtn">${t('buyBox')}</button>`:''}<div ${on('expiry')?'':'hidden'}><label for="rexp">${t('expDate')}</label><input id="rexp" ${on('expiry')?'data-f':''} type="date" min="${isoDay()}"></div><label for="rcost">${t('costNow')}${per(p)}</label><div class="rcost"><input id="rcost" data-f autocomplete="off" inputmode="decimal"><select id="rper" aria-label="${t('costNow')}"><option value="box">${t('perBox')}</option><option value="pack">${t('perPack')}</option></select></div>${twoPrices(p)?`<label for="rprice">${t('packPrice')}</label><input id="rprice" data-f autocomplete="off" inputmode="decimal" value="${(p.price/100).toFixed(2)}">`:''}<p id="info" class="info"></p>${foot(t('save'))}`);
+  const k=p.g100?10:1,unit=p.kg?' (kg)':'',c0=p.sups?.[sid]?.list??p.sups?.[sid]?.cost??p.cost,can=on('boxes')&&!p.kg;let box=hasBox(p),own=false; // own = the cost was typed here
+  show(`<h3>${t('receive')}</h3><p>${p.pic} <b>${name(p)}</b> · ${t('inStock')}: ${qtyText({p,q:stockOf(p)})}</p><div id="rbox"><div class="bx"><label for="rbx">${t('boxesIn')}</label><input id="rbx" autocomplete="off" inputmode="numeric" maxlength="5"></div><div class="bx"><label for="rsz">${t('boxSize')}</label><input id="rsz" autocomplete="off" inputmode="numeric" maxlength="3" value="${p.box||''}"></div><div><label for="rq" id="rql"></label><input id="rq" data-f autocomplete="off" inputmode="${p.kg?'decimal':'numeric'}"></div></div>${can&&!box?`<button id="rboxon" class="wideBtn">${t('buyBox')}</button>`:''}<div class="${done?'form three3':''}"><div ${on('expiry')?'':'hidden'}><label for="rexp">${t('expDate')}</label><input id="rexp" ${on('expiry')?'data-f':''} type="date" min="${isoDay()}"></div><div><label for="rcost">${t('costNow')}${per(p)}</label><div class="rcost"><input id="rcost" data-f autocomplete="off" inputmode="decimal"><select id="rper" aria-label="${t('costNow')}"><option value="box">${t('perBox')}</option><option value="pack">${t('perPack')}</option></select></div></div>${twoPrices(p)||done?`<div><label for="rprice">${t(twoPrices(p)?'packPrice':'sellPrice')}${per(p)}</label><input id="rprice" data-f autocomplete="off" inputmode="decimal" value="${(p.price/k/100).toFixed(2)}"></div>`:''}</div>${done?`<details id="rpast"><summary></summary>${pastTable(p)}</details><button id="rmore" class="wideBtn">+ ${t('moreGrn')}</button><div id="rx" hidden><div class="form three3"><div><label for="rfree">${t('freeQty')}${unit}</label><input id="rfree" data-f autocomplete="off" inputmode="decimal" maxlength="8"></div><div><label for="rdisc">${t('lineDisc')}</label><div class="rcost"><input id="rdisc" data-f autocomplete="off" inputmode="decimal" maxlength="10"><select id="rdk" aria-label="${t('lineDisc')}"><option value="pct">%</option><option value="rs">Rs.</option></select></div></div><div><label for="rbad">${t('badQty')}${unit}</label><input id="rbad" data-f autocomplete="off" inputmode="decimal" maxlength="8"></div></div><div class="form" id="rbadBox" hidden><div><label for="rwhy">${t('reason')}</label><select id="rwhy"><option value="damaged">${t('damaged')}</option><option value="missing2">${t('missing2')}</option></select></div><div><label for="ract">${t('whatDo')}</label><select id="ract"><option value="off">${t('actOff')}</option><option value="rep">${t('actRep')}</option></select></div></div></div>`:''}<p id="info" class="info"></p>${foot(t('save'))}`);
+  if(done)dlg.classList.add('wideBox');
+  // free packs, damaged packs and a discount, only in a GRN
+  const part=id=>{const v=$(id)?.value.trim();return v?readQty(p,v):0};
+  const extra=()=>{if(!done)return {};const v=$('#rdisc').value.trim(),k=$('#rdk').value,n=v?k==='pct'?number(v):cents(v):0;return {free:part('#rfree'),short:part('#rbad'),disc:n?{v:n,k}:null}};
+  const moreOn=()=>{$('#rmore').hidden=true;$('#rx').hidden=false};
   const whole=(id,empty)=>{const v=$(id).value.trim();return v===''&&empty!==undefined?empty:/^\d+$/.test(v)?+v:NaN};
   const size=()=>{const z=whole('#rsz');return z>=2&&z<1000?z:NaN},perBox=()=>box&&$('#rper').value==='box';
   const qty=()=>box?whole('#rbx',0)*size()+whole('#rq',0):readQty(p,$('#rq').value);
@@ -1215,31 +1229,57 @@ function receiveBox(p,done,sid,boxScan){
   const showCost=()=>{const z=size(),v=c0==null?null:!perBox()?c0:p.boxCost?.[0]===c0&&p.boxCost[2]===z?p.boxCost[1]:c0*z;$('#rcost').value=v===null||isNaN(v)?'':(v/k/100).toFixed(2)};
   const lay=()=>{dlg.querySelectorAll('#rbox .bx').forEach(e=>{e.hidden=!box;const i=e.querySelector('input');box?i.dataset.f='':delete i.dataset.f});$('#rbox').className=box?'on':'';$('#rql').textContent=t(box?'extraPacks':'qtyIn')+unit;$('#rper').hidden=!box;if(!own)showCost()};
   lay();if(box&&boxScan===true)$('#rbx').value='1';
+  if(was){
+    const b=was.box||(box&&was.q?inBoxes(p,was.q):null);if(was.typed&&!was.box&&box&&was.typed.per==='pack'&&!hasBox(p)){box=false;lay()}
+    if(b){$('#rboxon')?.remove();if(!box){box=true;lay()}$('#rbx').value=b.n||'';$('#rsz').value=b.z;$('#rq').value=b.x||''}else $('#rq').value=was.q?plainQty(p,was.q):'';
+    if(was.typed){own=true;if(box)$('#rper').value=was.typed.per;$('#rcost').value=was.typed.v===null?'':(was.typed.v/k/100).toFixed(2);$('#rexp').value=was.exp||'';if(was.price)$('#rprice').value=(was.price/k/100).toFixed(2)}
+    if(was.free||was.short||was.disc){moreOn();$('#rfree').value=was.free?plainQty(p,was.free):'';$('#rbad').value=was.short?plainQty(p,was.short):'';if(was.disc){$('#rdk').value=was.disc.k;$('#rdisc').value=was.disc.k==='pct'?was.disc.v:(was.disc.v/100).toFixed(2)}if(was.short){$('#rwhy').value=was.why;$('#ract').value=was.act}}
+  }
   const first=$(box?'#rbx':'#rq');first.focus();first.select();
-  const packPrice=()=>$('#rprice')?cents($('#rprice').value):p.price;
+  const packPrice=()=>$('#rprice')?Math.round(cents($('#rprice').value)*k):p.price;
   const info=()=>{
     const c=cost(),q=qty(),a=packPrice(),o=[],best=cheapest(p);$('#err').textContent='';
     if(box&&q>0&&whole('#rbx',0)>0)o.push(`<b>${boxText({n:whole('#rbx',0),z:size(),x:whole('#rq',0)})} = ${q} ${t('packW')}</b>`);
     if(perBox()&&c>0)o.push(`${t('packCost')}: ${rs(c)}`);
-    if(c>0&&a>0&&c>a)o.push(`<b class="bad">${t('belowCost')}: ${rs(a/k)}</b>`);else if(c&&q>0)o.push(`${t('total')}: ${rs(sum(q))}`);
+    const x=extra(),last=done?buysOf(p).find(b=>b.sid!==undefined):null;let real=c;
+    if(done){
+      $('#rbadBox').hidden=!(x.short>0);
+      if(c>=0&&q>0&&x.free>=0&&x.short>=0&&x.short<=q){
+        const u=grnSplit({lines:[{pid:p.id,q,cost:c,...(perBox()?{sum:sum(q)}:{}),...x,act:$('#ract').value}]})[0];real=u.eff;
+        if(x.free||x.disc)o.push(`${t('realCost')} ${p.kg?'1 kg':t('one1')}: <b>${rs(real)}</b>`);
+      }
+      if(real>0&&a>=real)o.push(`${t('profitAt')} ${rs(a/k)}${per(p)}: <b class="min">${Math.round((a-real)/a*100)}%</b>`);
+      if(last&&real>0&&real!==last.cost){const d=Math.round(Math.abs(real-last.cost)/last.cost*1000)/10;if(d)o.push(`<b class="${real>last.cost?'bad':'min'}">${d}% ${t(real>last.cost?'upBy':'downBy')}</b> (${rs(last.cost/k)})`)}
+    }
+    if(real>0&&a>0&&real>a)o.push(`<b class="bad">${t('belowCost')}: ${rs(a/k)}</b>`);else if(c&&q>0)o.push(`${t('total')}: ${rs(sum(q))}`);
     if(sellsBox(p)&&c>0&&c*p.box>p.boxPrice)o.push(`<b class="bad">${t('boxBelow')}: ${rs(p.boxPrice)}</b>`);else if(sellsBox(p)&&a>0&&a!==p.price)o.push(`${t('boxStays')} ${rs(p.boxPrice)}`);
     if(best&&c>best.cost&&best.id!==sid)o.push(`${t('cheaper')}: ${esc(supName(best.id))} ${rs(best.cost/k)}`);
-    if(a>0&&a!==p.price&&stockOf(p)>0)o.push(a>p.price?`${t('packsHere')} (${stockOf(p)}): ${t('keepPrice')} ${pricesOf(p).map(rs).join(' / ')}`:`${t('onlyThese')} ${rs(a)}`);
+    if(a>0&&a!==p.price&&stockOf(p)>0&&twoPrices(p))o.push(a>p.price?`${t('packsHere')} (${stockOf(p)}): ${t('keepPrice')} ${pricesOf(p).map(rs).join(' / ')}`:`${t('onlyThese')} ${rs(a)}`);
     $('#info').innerHTML=o.join('<br>');
   };
+  if(done){
+    const l=buysOf(p);$('#rpast summary').textContent=l.length?`${t('oldBuys')} · ${t('lastTime')}: ${rs(l[0].cost/k)}${per(p)} (${supName(l[0].sid)})`:t('noBuys');if(!l.length)$('#rpast').style.pointerEvents='none';
+    $('#rmore').onclick=()=>{moreOn();$('#rfree').focus()};for(const id of ['#rfree','#rbad','#rdisc'])$(id).oninput=info;$('#rdk').onchange=$('#ract').onchange=info;
+  }
   $('#rq').oninput=$('#rbx').oninput=info;$('#rcost').oninput=()=>{own=true;info()};$('#rsz').oninput=()=>{if(!own)showCost();info()};if($('#rprice'))$('#rprice').oninput=info;if(done||boxScan===true)info();$('#rexp').oninput=()=>$('#err').textContent='';
   $('#rper').onchange=()=>{const v=cents($('#rcost').value),z=size();if(!own)showCost();else if(v>=0&&z)$('#rcost').value=((perBox()?v*z:v/z)/100).toFixed(2);info();$('#rcost').focus();$('#rcost').select()};
   if($('#rboxon'))$('#rboxon').onclick=()=>{const v=$('#rcost').value;box=true;$('#rboxon').remove();lay();if(own){$('#rper').value='pack';$('#rcost').value=v}info();$('#rbx').focus()};
   $('#ok').onclick=()=>{
     if(box&&!size()){$('#rsz').focus();return err('badBoxSize')}
     const q=qty(),e=$('#rexp'),c=cost(),n=box?whole('#rbx',0):0;
-    if(!(q>0&&q<1e8)){$(box&&whole('#rq',0)>=0?'#rbx':'#rq').focus();return err('badQtyIn')}
+    const x=extra();if(done&&!(x.free>=0&&x.free<1e8)){$('#rfree').focus();return err('badFree')}
+    if(!(q>0&&q<1e8)&&!(done&&q===0&&x.free>0)){$(box&&whole('#rq',0)>=0?'#rbx':'#rq').focus();return err('badQtyIn')}
     if(e.validity.badInput||e.value&&!/^20\d\d-/.test(e.value)){e.focus();return err('badDate')}
     if(e.value&&e.value<isoDay()){e.focus();return err('oldDate')}
     if(c!=null&&!(c>=0&&c<1e9)){$('#rcost').focus();return err('badAmount')}
     const price=packPrice();if(!(price>0&&price<1e9)){$('#rprice').focus();return err('badAmount')}
     const bx=n>0?{box:{n,z:size(),x:whole('#rq',0)}}:{},bc=perBox()&&c>0?{boxCost:[c,typed(),size()]}:{};
-    if(done){if(!(c>0)){$('#rcost').focus();return err('needCost')}return done({q,exp:e.value||null,cost:c,...(price!==p.price?{price}:{}),...bx,...bc,...(perBox()?{sum:sum(q)}:{})})}
+    if(done){
+      if(!(c>0)&&q){$('#rcost').focus();return err('needCost')}
+      if(!(x.short>=0&&x.short<=q)){$('#rbad').focus();return err('badBad')}
+      const all=perBox()?sum(q):Math.round((c||0)*q/unitOf(p));if(x.disc&&!(x.disc.v>0&&(x.disc.k==='pct'?x.disc.v<100:x.disc.v<all))){$('#rdisc').focus();return err('badDisc')}
+      return done({q,exp:e.value||null,cost:c||0,typed:{v:typed(),per:perBox()?'box':'pack'},...(x.free?{free:x.free}:{}),...(x.short?{short:x.short,why:$('#rwhy').value,act:$('#ract').value}:{}),...(x.disc?{disc:x.disc}:{}),...(price!==p.price?{price}:{}),...bx,...bc,...(perBox()?{sum:sum(q)}:{})});
+    }
     if(c!=null)p.cost=c;keepBox(p,{...bx,...bc});
     const mine=deliver(p,price),b=addBatch(p,q,e.value,c??0);if(mine)b.price=mine;log(p,'receive',q,{...(e.value?{exp:e.value}:{}),...bx});
     saveStock(`${t('saved')}: ${p[lang]||p.en} +${qtyText({p,q})}`);
@@ -1373,7 +1413,7 @@ const isCust=()=>view==='customers';
 const custOf=s=>db.customers.find(c=>c.id===s.cid);
 const partOf=(s,how)=>s.pays.filter(p=>p.how===how).reduce((n,p)=>n+p.amt,0);
 const custLedger=c=>[{at:c.at,k:'openBal',amt:c.open},...db.sales.filter(s=>s.cid===c.id).map(s=>({at:s.at,k:{sale:'log_sale',return:'returned2',credit:'payment'}[s.type],ref:s.id,amt:s.type==='sale'?partOf(s,'credit'):s.type==='return'?-partOf(s,'credit'):-s.total,s}))].filter(x=>x.amt);
-const supLedger=s=>[{at:s.at,k:'openBal',amt:s.open},...db.sbills.filter(b=>b.sid===s.id&&!b.void).map(b=>({at:b.at,k:'supBill',ref:b.no,amt:b.total,due:b.due,b})),...db.srets.filter(r=>r.sid===s.id).map(r=>({at:r.at,k:'returned2',ref:r.what,amt:-r.amt})),...db.spays.filter(p=>p.sid===s.id).map(p=>({at:p.at,k:'payment',ref:[t('how_'+p.how),p.ref,p.chq&&showDay(p.chq)].filter(Boolean).join(' '),amt:-p.amt}))].filter(x=>x.amt).sort((a,b)=>a.at.localeCompare(b.at));
+const supLedger=s=>[{at:s.at,k:'openBal',amt:s.open},...db.sbills.filter(b=>b.sid===s.id&&!b.void).map(b=>({at:b.at,k:'supBill',ref:b.no,amt:b.total,due:b.due,b})),...db.srets.filter(r=>r.sid===s.id).map(r=>({at:r.at,k:r.grn?'claim':'returned2',ref:r.what,amt:-r.amt})),...db.spays.filter(p=>p.sid===s.id).map(p=>({at:p.at,k:'payment',ref:[t('how_'+p.how),p.ref,p.chq&&showDay(p.chq)].filter(Boolean).join(' '),amt:-p.amt}))].filter(x=>x.amt).sort((a,b)=>a.at.localeCompare(b.at));
 const sumAmt=l=>l.reduce((n,x)=>n+x.amt,0);
 const supOwes=s=>sumAmt(supLedger(s));
 // payments settle the oldest bill first; what is left is still unpaid
@@ -1391,7 +1431,7 @@ const daysText=n=>`${n} ${t(n===1?'day':'days')}`;
 const dueBadge=due=>{const d=daysLeft({exp:due});return `<span class="bdg ${d<0?'r':d<=7?'a':''}">${d<0?`${t('lateBy')} ${daysText(-d)}`:d===0?t('dueToday'):`${t('payIn')} ${daysText(d)}`}<br><small>${showDay(due)}</small></span>`};
 function drawPeople(){
   const c=isCust(),all=c?db.customers:db.suppliers;
-  $('#atitle').textContent=t(view);$('#aback').textContent=backText();$('#aadd').textContent='+ '+t(c?'addCustomer':'addSupplier');$('#aadd').hidden=!on(c?'credit':'suppliers');$('#abill').hidden=c||!on('suppliers');$('#abill').textContent=t(db.draft?'openDraft':'newBill');
+  $('#atitle').textContent=t(view);$('#aback').textContent=backText();$('#aadd').textContent='+ '+t(c?'addCustomer':'addSupplier');$('#aadd').hidden=!on(c?'credit':'suppliers');$('#abill').hidden=c||!on('suppliers');$('#abill').textContent=draftsOf().length?`${t('openDraft')} (${draftsOf().length})`:t('newBill');
   $('#asum').textContent=`${t(c?'custOwe':'youOwe')}: ${rs(all.reduce((n,x)=>n+Math.max(0,owedBy(x)),0))}`;
   $('#asearch').placeholder=t('nameOrPhone');$('#asearch').setAttribute('aria-label',t('nameOrPhone'));$('#ahint').textContent=t('shint');
   $('#atabs').innerHTML=[['all',all.length],['owing',all.filter(x=>owedBy(x)>0).length],['late',all.filter(c?isLate:isDue).length]].map(([k,n])=>`<button data-atab="${k}" aria-pressed="${k===atab}">${t((c?'ctab_':'stab_')+k)} (${n})</button>`).join('');
@@ -1406,10 +1446,12 @@ function accountBox(x){
   const c=isCust(),o=owedBy(x),l=c?custLedger(x):supLedger(x),show40=l.slice(-40).reverse();
   show(`<h3>${esc(x.n)}</h3>${x.phone?`<p>${esc(x.phone)}</p>`:''}<div class="big"><span>${t(o<0?'theyOwe':c?'owes':'youOwe1')}</span><span class="num">${rs(Math.abs(o))}</span></div>${c?`<p>${t('limit')}: ${rs(x.limit)} · ${t('canStill')}: ${rs(x.off?0:Math.max(0,x.limit-x.owes))}</p>`:''}
   <div id="rows">${show40.map((r,i)=>`<button data-open="${i}" ${r.s||r.b?'':'disabled'}><span><b>${t(r.k)}</b>${r.ref?' · '+esc(r.ref):''}<br><small>${showDay(isoDay(new Date(r.at)))}</small></span><b class="num ${r.k!=='payment'?'':c?'min':'mout'}">${r.amt<0?'- ':''}${rs(Math.abs(r.amt))}</b></button>`).join('')||`<p>${t('noHistory')}</p>`}</div>
+  ${c?'':db.sbills.filter(b=>b.sid===x.id&&!b.void&&b.lines.some(l=>l.wait)).map(b=>`<button class="todo" data-wait="${b.id}"><span><b>${t('waitRep')}</b> · ${b.lines.filter(l=>l.wait).map(l=>`${name(l.p)} × ${qtyText({p:l.p,q:l.wait})}`).join(', ')}</span></button>`).join('')}
   <div class="menu two">${c||!on('suppliers')?'':`<button data-do="bill">${t('newBill')}</button>`}<button data-do="pay" ${o>0?'':'disabled'}>${t(c?'takePay':'payThem')}</button><button data-do="state">${t('statement')}</button><button data-do="edit">${t('edit')}</button></div><div class="err" id="err" role="alert"></div><div class="foot"><button data-close id="next">${t('close')}</button></div>`);
   const go={bill:()=>newBill(x),pay:()=>c?payCredit(x):paySupplier(x),state:()=>statementBox(x),edit:()=>personBox(x)};
   const d=[...dlg.querySelectorAll('[data-do]')];d.forEach(e=>e.onclick=()=>go[e.dataset.do]());
   dlg.querySelectorAll('[data-open]').forEach(e=>e.onclick=()=>{const r=show40[e.dataset.open];r.s?billBox(r.s):supBillBox(r.b);backTo(()=>accountBox(x))});
+  dlg.querySelectorAll('[data-wait]').forEach(e=>e.onclick=()=>{supBillBox(db.sbills.find(b=>b.id===+e.dataset.wait));backTo(()=>accountBox(x))});
   d.find(e=>!e.disabled).focus();
   dlg.onkeydown=e=>{const k={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[e.key],a=d.filter(e=>!e.disabled),i=a.indexOf(document.activeElement);if(k&&i>=0){e.preventDefault();a[(i+k+a.length)%a.length].focus()}};
 }
@@ -1441,63 +1483,117 @@ function personBox(x){
   };
 }
 // ---- supplier bills: one bill adds the goods to the stock and the amount to what the shop owes ----
-const lineCost=l=>l.sum??Math.round(l.cost*l.q/(byId(l.pid).kg?1000:1));
-function newBill(s){
-  if(s&&db.draft&&!db.draft.lines.length&&!db.draft.no)db.draft=null; // nothing typed yet
-  if(!db.draft){const a=s||db.suppliers.find(x=>!x.off);if(!a)return personBox();db.draft={sid:s?s.id:0,no:'',due:s?.days!=null?inDays(s.days):'',total:null,lines:[]};save()}
-  draftBox(s&&db.draft.sid!==s.id?'finishDraft':'');
+const lineGross=l=>l.sum??Math.round(l.cost*l.q/(byId(l.pid).kg?1000:1)),lineOff=l=>!l.disc?0:l.disc.k==='pct'?Math.round(lineGross(l)*l.disc.v/100):l.disc.v,lineCost=l=>lineGross(l)-lineOff(l);
+const billOff=(d,sum)=>!d.disc?0:d.disc.k==='pct'?Math.round(sum*d.disc.v/100):d.disc.v;
+const grnNo=b=>'GRN'+String(b.id).padStart(5,'0');
+// what each line really costs: the bill discount is shared by value, free goods bring the cost of one down,
+// and damaged or missing goods the supplier takes off are not paid for
+function grnSplit(d){
+  const sum=d.lines.reduce((n,l)=>n+lineCost(l),0),off=Math.min(sum,billOff(d,sum));let run=0,done=0;
+  return d.lines.map(l=>{
+    const v=lineCost(l);run+=v;const share=(sum?Math.round(run*off/sum):0)-done;done+=share;
+    const pay=v-share,short=l.short||0,claim=short&&l.act==='off'?Math.round(pay*short/l.q):0,n=l.q+(l.free||0)-(l.act==='off'?short:0);
+    return {pay,claim,good:l.q-short+(l.free||0),eff:n?Math.round((pay-claim)*unitOf(byId(l.pid))/n):0};
+  });
 }
-function draftBox(msg=''){
-  const d=db.draft;d.lines=d.lines.filter(l=>byId(l.pid)?.kg===l.kg);
-  const sum=d.lines.reduce((n,l)=>n+lineCost(l),0),sups=db.suppliers.filter(s=>!s.off||s.id===d.sid).sort((a,b)=>a.n.localeCompare(b.n));
-  show(`<h3>${t('newBill')}</h3><p>${t('billHelp')}</p><div class="form"><div class="wide"><label for="bs">${t('supplier')}</label><select id="bs" data-f><option value="0">${t('chooseOne')}</option>${sups.map(s=>`<option value="${s.id}" ${s.id===d.sid?'selected':''}>${esc(s.n)}</option>`).join('')}</select></div><div><label for="bno">${t('billNo')}</label><input id="bno" data-f autocomplete="off" maxlength="20" value="${esc(d.no)}"></div><div><label for="bdue">${t('payBy')}</label><input id="bdue" data-f type="date" value="${d.due}"></div></div>
-  <div id="rows">${d.lines.map((l,i)=>{const p=byId(l.pid);return `<div class="line"><div><b>${p.pic} ${name(p)}</b><br><small>${l.box?`${boxText(l.box)} = ${l.q} · ${rs(l.cost)} ${t('perPack')}`:`${qtyText({p,q:l.q})} × ${rs(l.cost/(p.g100?10:1))}${per(p)}`}${l.exp?` · ${t('expDate2')} ${showDay(l.exp)}`:''}${l.price?` · ${t('packPrice2')} ${rs(l.price)}`:''}</small></div><b class="num">${rs(lineCost(l))}</b><button data-rm="${i}" aria-label="${t('removeIt')}: ${name(p)}">✕</button></div>`}).join('')||`<p>${t('noLines')}</p>`}</div>
-  <button id="badd" class="wideBtn">+ ${t('addItem')}</button><label for="btot">${t('billTotal')}</label><input id="btot" autocomplete="off" inputmode="decimal" value="${((d.total??sum)/100).toFixed(2)}"><p id="info" class="info"></p><div class="err" id="err" role="alert"></div><div class="foot"><button data-close>${t('later')}</button><button id="bdel">${t('dropBill')}</button><button class="primary" id="ok">${t('save')}</button></div>`);
-  dlg.classList.add('wideBox');
-  if(msg)err(msg);
-  const info=()=>{const v=d.total??sum;$('#info').textContent=d.lines.length&&v!==sum?`${t('itemsSum')}: ${rs(sum)} · ${t('difference')}: ${rs(Math.abs(v-sum))}`:''};info();
-  $('#bs').onchange=()=>{d.sid=+$('#bs').value;const s=db.suppliers.find(s=>s.id===d.sid);if(s?.days!=null&&!d.due){d.due=inDays(s.days);$('#bdue').value=d.due}$('#err').textContent='';save()};
+const pastTable=p=>{const k=p.g100?10:1;return table([t('when'),t('supplier'),t('g_cost')],buysOf(p).slice(0,8).map(x=>[showDay(x.day),esc(supName(x.sid)),rs(x.cost/k)+per(p)]))};
+const isEmpty=d=>!d||!d.lines.length&&!d.no,draftsOf=()=>[db.draft,...db.drafts].filter(d=>!isEmpty(d));
+// several GRNs can wait unfinished; db.draft is the one that is open
+function openDraft(d){if(db.draft!==d&&!isEmpty(db.draft))db.drafts.push(db.draft);db.drafts=db.drafts.filter(x=>x!==d);db.draft=d;save();draftBox()}
+function startDraft(s){const a=s||db.suppliers.find(x=>!x.off);if(!a)return personBox();openDraft({sid:s?s.id:0,no:'',day:isoDay(),due:s?.days!=null?inDays(s.days):'',total:null,lines:[],at:new Date().toISOString()})}
+function newBill(s){
+  const l=draftsOf();if(!l.length)return startDraft(s);
+  if(s){const d=l.find(d=>d.sid===s.id);return d?openDraft(d):startDraft(s)}
+  show(`<h3>${t('openDraft')}</h3><p>${t('draftsHelp')}</p><div id="rows" class="fix few">${l.map((d,i)=>`<button data-dr="${i}"><span><b>${d.sid?esc(supName(d.sid)):t('chooseOne')}</b> · ${esc(d.no)||t('noBillYet')}<br><small>${d.day?showDay(d.day)+' · ':''}${d.lines.length} ${t(d.lines.length===1?'item1':'items')}</small></span><b class="num">${rs(d.total??(n=>n-Math.min(n,billOff(d,n)))(d.lines.reduce((n,x)=>n+lineCost(x),0)))}</b></button>`).join('')}</div><div class="err" id="err" role="alert"></div><div class="foot"><button data-close>${t('close')}</button><button class="primary" id="ok">+ ${t('startNew')}</button></div>`);
+  dlg.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>openDraft(l[b.dataset.dr]));$('[data-dr]').focus();$('#ok').onclick=()=>startDraft();
+}
+function draftBox(){
+  const d=db.draft;d.lines=d.lines.filter(l=>byId(l.pid)?.kg===l.kg);d.day??=isoDay();
+  const got=pid=>d.lines.filter(l=>l.pid===pid).reduce((n,l)=>n+l.q-(l.short||0),0),sups=db.suppliers.filter(s=>!s.off||s.id===d.sid).sort((a,b)=>a.n.localeCompare(b.n)),sp=grnSplit(d),sum=d.lines.reduce((n,l)=>n+lineCost(l),0);
+  const order=d.order,kept=!order&&db.pos[d.sid],left=order?Object.entries(order.items).filter(([id])=>byId(+id)&&!d.lines.some(l=>l.pid===+id)):[];
+  show(`<h3>${t('newBill')}</h3><div class="form four"><div class="wide"><label for="bs">${t('supplier')}</label><select id="bs" data-f><option value="0">${t('chooseOne')}</option>${sups.map(s=>`<option value="${s.id}" ${s.id===d.sid?'selected':''}>${esc(s.n)}</option>`).join('')}</select></div><div><label for="bno">${t('billNo')}</label><input id="bno" data-f autocomplete="off" maxlength="20" value="${esc(d.no)}"></div><div><label for="bday">${t('billDay')}</label><input id="bday" data-f type="date" max="${isoDay()}" value="${d.day}"></div><div><label for="bdue">${t('payBy')}</label><input id="bdue" data-f type="date" value="${d.due}"></div></div>
+  <button id="badd" class="wideBtn">+ ${t('addItem')}</button>
+  ${d.lines.length?`<div class="grow gh"><span>${t('g_item')}</span><span>${t('g_qty')}</span><span>${t('g_cost')}</span><span>${t('g_disc')}</span><span>${t('g_sell')}</span><span>${t('g_total')}</span><span></span><span></span></div>`:''}
+  <div id="glines">${d.lines.map((l,i)=>{const p=byId(l.pid),k=p.g100?10:1,sell=l.price||p.price,x=sp[i],o=order?.items[l.pid],q=n=>qtyText({p,q:n});return `<div class="grow"><div><b>${p.pic} ${name(p)}</b><small>${[l.exp&&`${t('expDate2')} ${showDay(l.exp)}`,o&&got(l.pid)===o&&`${t('ordered')} ${q(o)} ✓`].filter(Boolean).join(' · ')}</small>${o&&got(l.pid)!==o?`<small class="bad">${t('ordered')} ${q(o)}, ${t('log_receive')} ${q(got(l.pid))}</small>`:''}${l.free?`<small class="min">+ ${q(l.free)} ${t('freeTag')}</small>`:''}${l.short?`<small class="bad">${q(l.short)} ${t(l.why)} · ${t(l.act==='off'?'actOff':'actRep')}</small>`:''}</div>
+  <span class="num gq">${l.box?`${boxText(l.box)}<small>= ${l.q} ${t('packW')}</small>`:q(l.q)}</span><span class="num gc">${rs(l.cost/k)}<small>${x.eff!==l.cost&&x.eff?`→ ${rs(x.eff/k)}`:per(p)}</small></span><span class="num gd">${l.disc?l.disc.k==='pct'?l.disc.v+'%':rs(l.disc.v):'-'}</span><span class="num gs">${rs(sell/k)}<small class="${x.eff>sell?'bad':'min'}">${x.eff?Math.round((sell-x.eff)/sell*100)+'%':''}</small></span><b class="num gt">${rs(lineCost(l))}</b><button data-ed="${i}" aria-label="${t('editLine')}: ${name(p)}">✎</button><button data-rm="${i}" aria-label="${t('removeIt')}: ${name(p)}">✕</button></div>`}).join('')||`<p>${t('noLines')}</p>`}</div>
+  <div class="gend"><div>${kept?`<button id="buse" class="wideBtn">${t('useOrder')} ${showDay(isoDay(new Date(kept.at)))} (${Object.keys(kept.items).length} ${t('items')})</button>`:''}${left.length?`<b>${t('notHere')}</b>${left.map(([id,q])=>`<div class="ord"><span>${byId(+id).pic} ${name(byId(+id))} · <b class="num">${qtyText({p:byId(+id),q})}</b></span><button data-ord="${id}">${t('receiveIt')}</button></div>`).join('')}`:''}</div>
+  <div class="gsum"><div class="form"><div><label for="bdisc">${t('billDisc')}</label><div class="rcost"><input id="bdisc" data-f autocomplete="off" inputmode="decimal" maxlength="10" value="${d.disc?d.disc.k==='pct'?d.disc.v:(d.disc.v/100).toFixed(2):''}"><select id="bdk" aria-label="${t('billDisc')}"><option value="pct">%</option><option value="rs" ${d.disc?.k==='rs'?'selected':''}>Rs.</option></select></div></div><div><label for="btot">${t('billTotal')}</label><input id="btot" autocomplete="off" inputmode="decimal"></div></div><div id="info"></div></div></div>
+  <div class="err" id="err" role="alert"></div><div class="foot"><button data-close>${t('later')}</button><button id="bdel">${t('dropBill')}</button><button class="primary" id="ok">${t('save')}</button></div>`);
+  dlg.classList.add('grnBox');
+  const net=()=>sum-Math.min(sum,billOff(d,sum)),total=()=>d.total??net(),claims=()=>grnSplit(d).reduce((n,x)=>n+x.claim,0);
+  const info=()=>{const v=total(),c=claims(),row=(k,x,cls='')=>`<div class="row"><span>${t(k)}</span><span class="num ${cls}">${x}</span></div>`;$('#info').innerHTML=!d.lines.length?'':(d.disc||v!==net()?row('itemsSum',rs(sum)):'')+(v!==net()?row('difference',rs(Math.abs(v-net())),'bad'):'')+(c?row('claims','− '+rs(c)):'')+`<div class="big"><span>${t('willOwe')}</span><span class="num">${rs(v-c)}</span></div>`};
+  const fill=()=>{$('#btot').value=(total()/100).toFixed(2);info()};fill();
+  const dueNow=()=>{const s=db.suppliers.find(s=>s.id===d.sid);if(!d.dueSet&&s?.days!=null&&/^20\d\d-/.test(d.day)){d.due=addDays(d.day,s.days);$('#bdue').value=d.due}};
+  $('#bs').onchange=()=>{d.sid=+$('#bs').value;delete d.order;dueNow();save();draftBox();$('#bno').focus()};
   $('#bno').oninput=()=>{d.no=$('#bno').value.trim();$('#err').textContent='';save()};
-  $('#bdue').oninput=()=>{d.due=$('#bdue').value;$('#err').textContent='';save()};
+  $('#bday').oninput=()=>{d.day=$('#bday').value;dueNow();$('#err').textContent='';save()};
+  $('#bdue').oninput=()=>{d.due=$('#bdue').value;d.dueSet=true;$('#err').textContent='';save()};
   $('#bdue').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();$('#badd').focus()}};
+  const disc=()=>{const v=$('#bdisc').value.trim(),k=$('#bdk').value,n=v?k==='pct'?number(v):cents(v):0;return n?{v:n,k}:null},discOk=x=>!x||x.v>0&&(x.k==='pct'?x.v<100:x.v<sum);
+  $('#bdisc').oninput=$('#bdk').onchange=()=>{const x=disc();$('#err').textContent='';if(!discOk(x))return;d.disc=x;d.total=null;fill();save()};
   $('#btot').oninput=()=>{const v=$('#btot').value.trim();d.total=v===''?null:cents(v);$('#err').textContent='';info();save()};
-  const addLine=(p,boxScan)=>{receiveBox(p,l=>{d.lines.push({pid:p.id,kg:p.kg,...l});d.total=null;save();draftBox()},d.sid,boxScan);backTo(()=>draftBox())};
-  const scan=c=>{const p=byScan(c);if(p)addLine(p,p.code!==c);else $('#err').textContent=t('newCode')+' '+c};
-  $('#badd').onclick=()=>{pickItem(addLine);dlg.onscan=scan;backTo(()=>draftBox())};dlg.onscan=scan;
+  const addLine=(p,boxScan,was,at)=>{receiveBox(p,l=>{const x={pid:p.id,kg:p.kg,...l};at===undefined?d.lines.push(x):d.lines[at]=x;d.total=null;save();draftBox()},d.sid,boxScan,was);backTo(()=>draftBox())};
+  const scan=c=>{const p=byScan(c),o=p&&order?.items[p.id];if(p)addLine(p,p.code!==c,o&&!d.lines.some(l=>l.pid===p.id)?{q:o}:undefined);else $('#err').textContent=t('newCode')+' '+c};
+  $('#badd').onclick=()=>{pickItem(p=>addLine(p));dlg.onscan=scan;backTo(()=>draftBox())};dlg.onscan=scan;
+  dlg.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{const l=d.lines[+b.dataset.ed];addLine(byId(l.pid),false,{typed:{v:l.cost,per:'pack'},...l},+b.dataset.ed)});
   dlg.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{d.lines.splice(+b.dataset.rm,1);d.total=null;save();draftBox()});
+  dlg.querySelectorAll('[data-ord]').forEach(b=>b.onclick=()=>addLine(byId(+b.dataset.ord),false,{q:order.items[b.dataset.ord]}));
+  if(kept)$('#buse').onclick=()=>{d.order=kept;save();draftBox()};
   $('#bdel').onclick=()=>ask(t('dropBill')+'?',`<p>${t('dropMsg')}</p>`,()=>{db.draft=null;draw()},()=>draftBox(),t('dropBill'),t('cancel'));
   (!d.sid?$('#bs'):!d.no?$('#bno'):$('#badd')).focus();
   $('#ok').onclick=()=>{
-    const s=db.suppliers.find(s=>s.id===d.sid),total=d.total??sum;
+    const s=db.suppliers.find(s=>s.id===d.sid),v=total();
     if(!s){$('#bs').focus();return err('needSupplier')}
     if(!d.no){$('#bno').focus();return err('needBillNo')}
     if(db.sbills.some(b=>b.sid===s.id&&!b.void&&b.no.toLowerCase()===d.no.toLowerCase())){$('#bno').focus();return err('usedBill')}
+    if($('#bday').validity.badInput||!/^20\d\d-/.test(d.day)||d.day>isoDay()){$('#bday').focus();return err('badDate')}
     if($('#bdue').validity.badInput||d.due&&!/^20\d\d-/.test(d.due)){$('#bdue').focus();return err('badDate')}
     if(!d.lines.length){$('#badd').focus();return err('noLines')}
     if(d.lines.some(l=>l.exp&&l.exp<isoDay()))return err('oldDate');
-    if(!(total>0&&total<1e10)){$('#btot').focus();return err('badAmount')}
-    const b={id:db.no.sbill++,sid:s.id,no:d.no,due:d.due||null,total,at:new Date().toISOString(),by:boss,lines:d.lines.map(l=>{
-      const p=byId(l.pid),own=deliver(p,l.price),x=addBatch(p,l.q,l.exp,l.cost);if(own)x.price=own;x.sid=s.id;p.cost=l.cost;p.sup||=s.id;(p.sups??={})[s.id]={cost:l.cost,at:x.at};keepBox(p,l);log(p,'receive',l.q,{ref:d.no,...(l.box?{box:l.box}:{})});
-      return {...snap({p,q:l.q}),cost:l.cost,sum:lineCost(l),exp:l.exp||null,batch:x.id,...(l.box?{box:l.box}:{})};
+    if(!discOk(disc())){$('#bdisc').focus();return err('badDisc')}
+    if(!(v>0&&v<1e10)){$('#btot').focus();return err('badAmount')}
+    const c=claims();if(c>v){$('#btot').focus();return err('badAmount')}
+    const id=db.no.sbill++,at=new Date().toISOString(),x=grnSplit(d);
+    const b={id,sid:s.id,no:d.no,day:d.day,due:d.due||null,total:v,at,by:boss,grn:true,...(d.disc?{disc:d.disc}:{}),lines:d.lines.map((l,i)=>{
+      const p=byId(l.pid),{good,eff,claim}=x[i],own=deliver(p,l.price);if(l.price&&!twoPrices(p)){setPrice(p,l.price);if(p.mrp!=null&&p.mrp<l.price)p.mrp=l.price}
+      const y=good?addBatch(p,good,l.exp,eff):null;if(y){y.sid=s.id;if(own)y.price=own;if(!l.q)y.free=true}
+      p.sup||=s.id;if(eff){p.cost=eff;(p.sups??={})[s.id]={cost:eff,list:l.cost,at}}keepBox(p,l);
+      if(good)log(p,'receive',good,{ref:d.no,...(l.box&&!l.free&&!l.short?{box:l.box}:{})});
+      if(claim)db.srets.push({id:db.no.sret++,sid:s.id,grn:id,amt:claim,what:`${p.en} ${qtyText({p,q:l.short})}`,at,by:boss});
+      return {...snap({p,q:l.q}),cost:l.cost,sum:lineCost(l),eff,exp:l.exp||null,batch:y?.id??null,...(l.box?{box:l.box}:{}),...(l.free?{free:l.free}:{}),...(l.disc?{disc:l.disc}:{}),...(l.short?{short:l.short,why:l.why,act:l.act,claim}:{}),...(l.short&&l.act==='rep'?{wait:l.short}:{})};
     })};
-    db.sbills.push(b);db.draft=null;draw();note(`${t('saved')}: ${s.n} · ${b.no}`);accountBox(s);
+    if(order){const miss=Object.entries(order.items).filter(([id,q])=>byId(+id)&&got(+id)<q).map(([id,q])=>({p:snap({p:byId(+id),q:0}).p,q:q-got(+id)}));if(miss.length)b.miss=miss;if(db.pos[s.id]?.at===order.at)delete db.pos[s.id]}
+    db.sbills.push(b);db.draft=null;draw();note(`${t('saved')}: ${grnNo(b)}`);supBillBox(b,true);backTo(()=>accountBox(s));
   };
 }
-function supBillBox(b){
-  const s=db.suppliers.find(s=>s.id===b.sid);
-  show(`<h3>${t('supBill')} · ${esc(b.no)}</h3><p>${esc(s.n)} · ${showDay(isoDay(new Date(b.at)))} · ${uname(b.by)}${b.due?`<br>${t('payBy')}: ${showDay(b.due)}`:''}</p><div id="rows">${b.lines.map(l=>`<div class="line"><div><b>${name(l.p)}</b><br><small>${l.box?`${boxText(l.box)} = ${l.q} · ${rs(l.cost)} ${t('perPack')}`:`${qtyText(l)} × ${rs(l.cost/(l.p.g100?10:1))}${per(l.p)}`}${l.exp?` · ${t('expDate2')} ${showDay(l.exp)}`:''}</small></div><b class="num">${rs(l.sum)}</b><span></span></div>`).join('')||`<p>${t('sampleBill')}</p>`}</div><div class="big"><span>${t('total')}</span><span class="num">${rs(b.total)}</span></div><div class="err" id="err" role="alert"></div><div class="foot"><button data-close id="next">${t('close')}</button><button id="void" ${on('suppliers')?'':'hidden'}>${t('cancelBill')}</button></div>`);
-  $('#next').focus();
+const claimOf=b=>b.lines.reduce((n,l)=>n+(l.claim||0),0);
+function supBillBox(b,fresh){
+  const s=db.suppliers.find(s=>s.id===b.sid),c=claimOf(b),q=(l,n)=>qtyText({p:l.p,q:n});
+  show(`<h3>${fresh?'✓ '+t('grnSaved')+' · ':''}${grnNo(b)}</h3><p>${esc(s.n)} · ${t('billNo')} ${esc(b.no)} · ${showDay(b.day||isoDay(new Date(b.at)))} · ${uname(b.by)}${b.due?`<br>${t('payBy')}: ${showDay(b.due)}`:''}</p><div id="rows">${b.lines.map((l,i)=>{const k=l.p.g100?10:1;return `<div class="line"><div><b>${name(l.p)}</b><br><small>${l.box?`${boxText(l.box)} = ${l.q} · ${rs(l.cost)} ${t('perPack')}`:`${q(l,l.q)} × ${rs(l.cost/k)}${per(l.p)}`}${l.disc?` · ${t('discount')} ${l.disc.k==='pct'?l.disc.v+'%':rs(l.disc.v)}`:''}${l.exp?` · ${t('expDate2')} ${showDay(l.exp)}`:''}</small>${l.free?`<br><small class="min">+ ${q(l,l.free)} ${t('freeTag')}</small>`:''}${l.eff&&l.eff!==l.cost?`<br><small>${t('realCost')} ${l.p.kg?'1 kg':t('one1')}: <b>${rs(l.eff)}</b></small>`:''}${l.short?`<br><small class="bad">${q(l,l.short)} ${t(l.why)}${l.claim?` · − ${rs(l.claim)}`:''}${l.wait?` · ${t('waitRep')}`:l.act==='rep'?` · ${t('repCame')} ✓`:''}</small>`:''}</div><b class="num">${rs(l.sum)}</b>${l.wait&&!b.void?`<button data-rep="${i}">${t('repCame')}</button>`:'<span></span>'}</div>`}).join('')||`<p>${t('sampleBill')}</p>`}</div>${b.miss?`<p class="bad">${t('notCame')}: ${b.miss.map(l=>`${name(l.p)} × ${q(l,l.q)}`).join(', ')}</p>`:''}${b.disc?`<div class="row"><span>${t('billDisc')}</span><span class="num">${b.disc.k==='pct'?b.disc.v+'%':rs(b.disc.v)}</span></div>`:''}${c?`<div class="row"><span>${t('billTotal')}</span><span class="num">${rs(b.total)}</span></div><div class="row"><span>${t('claims')}</span><span class="num">− ${rs(c)}</span></div>`:''}<div class="big"><span>${t('total')}</span><span class="num">${rs(b.total-c)}</span></div><div class="err" id="err" role="alert"></div><div class="foot"><button data-close id="next">${t('close')}</button><button id="void" ${on('suppliers')?'':'hidden'}>${t('cancelBill')}</button><button data-do="paper">${t('printGrn')}</button><button data-do="pay" class="primary" ${supOwes(s)>0&&!b.void?'':'disabled'}>${t('payNow')}</button></div>`);
+  dlg.classList.add('wideBox');$('#next').focus();
+  $('[data-do=paper]').onclick=()=>grnPaper(b);$('[data-do=pay]').onclick=()=>paySupplier(s,b.total-c);
+  dlg.querySelectorAll('[data-rep]').forEach(e=>e.onclick=()=>replaceBox(b,b.lines[+e.dataset.rep]));
   $('#void').onclick=()=>{
-    const a=b.lines.map(l=>db.batches.find(x=>x.id===l.batch));
-    if(a.some(x=>!x||x.left!==x.q))return err('billUsed');
-    if(supOwes(s)<b.total)return err('billPaid');
-    ask(t('cancelBill')+'?',`<p>${t('cancelBillMsg')}</p>`,()=>{a.forEach(x=>{x.left=0;log(byId(x.pid),'cancel',-x.q,{ref:b.no})});b.void=true;draw();note(t('billCancelled'))},()=>accountBox(s),t('cancelBill'),t('no'));
+    const a=b.lines.flatMap(l=>[l.batch,l.rep]).filter(x=>x!=null).map(id=>db.batches.find(x=>x.id===id));
+    if(b.sample||a.some(x=>!x||x.left!==x.q))return err('billUsed');
+    if(supOwes(s)<b.total-c)return err('billPaid');
+    ask(t('cancelBill')+'?',`<p>${t('cancelBillMsg')}</p>`,()=>{a.forEach(x=>{x.left=0;log(byId(x.pid),'cancel',-x.q,{ref:b.no})});b.void=true;b.lines.forEach(l=>delete l.wait);db.srets=db.srets.filter(r=>r.grn!==b.id);draw();note(t('billCancelled'))},()=>accountBox(s),t('cancelBill'),t('no'));
   };
 }
-function paySupplier(s){
+function replaceBox(b,l){ // the supplier brought good packs in place of damaged or missing ones
+  const p=byId(l.p.id),back=()=>{supBillBox(b);backTo(()=>accountBox(db.suppliers.find(s=>s.id===b.sid)))};if(!p)return;
+  show(`<h3>${t('repCame')}</h3><p>${p.pic} <b>${name(p)}</b> · ${qtyText({p,q:l.wait})}</p><div ${on('expiry')?'':'hidden'}><label for="rexp">${t('expDate')}</label><input id="rexp" type="date" min="${isoDay()}" value="${l.exp||''}"></div>${foot(t('save'))}`);backTo(back);(on('expiry')?$('#rexp'):$('#ok')).focus();
+  $('#ok').onclick=()=>{const e=$('#rexp');if(e.validity.badInput||e.value&&!/^20\d\d-/.test(e.value))return err('badDate');if(e.value&&e.value<isoDay())return err('oldDate');const x=addBatch(p,l.wait,e.value,l.eff);x.sid=b.sid;l.rep=x.id;log(p,'receive',l.wait,{ref:b.no});delete l.wait;draw();note(t('saved'));back()};
+}
+function grnPaper(b){
+  const s=db.suppliers.find(s=>s.id===b.sid),m=c=>(c/100).toFixed(2),c=claimOf(b),q=(l,n)=>qtyText({p:l.p,q:n}),sum=b.lines.reduce((n,l)=>n+l.sum,0),off=b.disc?Math.min(sum,billOff(b,sum)):0;
+  show(`<h3 class="noprint">${grnNo(b)}</h3><div id="receipt" class="report"><div class="c">${shopHead()}<br>${t('proto')}<br><b>${t('supBill')}</b>${b.void?`<br><b>${t('billCancelled')}</b>`:''}</div><hr>${pair('GRN',grnNo(b))}${pair(t('supplier'),esc(s.n))}${pair(t('billNo'),esc(b.no))}${pair(t('billDay'),showDay(b.day||isoDay(new Date(b.at))))}${pair(t('log_receive'),when(b))}${b.due?pair(t('payBy'),showDay(b.due)):''}<hr>${b.lines.map(l=>`${name(l.p)}${pair(`&nbsp;${q(l,l.q)} × ${m(l.cost/(l.p.g100?10:1))}${per(l.p)}${l.disc?` - ${l.disc.k==='pct'?l.disc.v+'%':m(l.disc.v)}`:''}`,m(l.sum))}${l.free?pair(`&nbsp;+ ${t('freeTag')}`,q(l,l.free)):''}${l.short?pair(`&nbsp;${t(l.why)}`,`${q(l,l.short)}${l.claim?' (-'+m(l.claim)+')':''}`):''}${l.exp?pair(`&nbsp;${t('expDate2')}`,showDay(l.exp)):''}`).join('')}<hr>${off?pair(t('billDisc'),'-'+m(off)):''}${pair(t('billTotal'),rs(b.total))}${c?pair(t('claims'),'-'+m(c)):''}<b>${pair(t('total'),rs(b.total-c))}</b>${b.miss?`<hr>${t('notCame')}${b.miss.map(l=>pair('&nbsp;'+name(l.p),q(l,l.q))).join('')}`:''}<hr><br>${pair(t('recvBy'),uname(b.by))}<br>${pair(t('checkBy'),'................')}<br>${pair(t('supplierSign'),'................')}</div><div class="err" id="err" role="alert"></div><div class="foot noprint"><button data-close id="next">${t('close')}</button>${hosted?'':`<button class="primary" id="print">${t('printIt')}</button>`}</div>`);
+  if($('#print'))$('#print').onclick=()=>print();($('#print')||$('#next')).focus();backTo(()=>{supBillBox(b);backTo(()=>accountBox(s))});
+}
+function paySupplier(s,amt){
   const o=supOwes(s);
   show(`<h3>${t('payThem')}</h3><p>${esc(s.n)} · ${t('youOwe1')}: <b>${rs(o)}</b></p><label for="val">${t('amount')}</label><input id="val" data-f inputmode="decimal" autocomplete="off"><label for="how">${t('howPaid2')}</label><select id="how" data-f>${['drawer','own','bank','cheque'].map(h=>`<option value="${h}" ${h==='drawer'&&!db.shift?'disabled':''}>${t('how_'+h)}${h==='drawer'&&!db.shift?` (${t('needOpen')})`:''}</option>`).join('')}</select><label for="ref">${t('payRef')}</label><input id="ref" data-f autocomplete="off" maxlength="30"><div id="chqBox" hidden><label for="chq">${t('chequeDate')}</label><input id="chq" type="date"></div>${foot(t('save'))}`);
-  $('#val').focus();backTo(()=>accountBox(s));
+  if(amt)$('#val').value=(Math.min(amt,o)/100).toFixed(2);$('#val').focus();$('#val').select();backTo(()=>accountBox(s));
   $('#how').onchange=()=>{const q=$('#how').value==='cheque';$('#chqBox').hidden=!q;q?$('#chq').dataset.f='':delete $('#chq').dataset.f;$('#err').textContent=''};
   $('#val').oninput=$('#ref').oninput=()=>$('#err').textContent='';
   $('#ok').onclick=()=>{
@@ -1538,11 +1634,17 @@ function loadPeople(){
     db.sales.forEach(s=>{if(s.who===c.n)s.cid=c.id});
     c.open=0;c.open=c.owes-sumAmt(custLedger(c));
   });
-  if(db.suppliers)return;
+  db.drafts??=[];db.pos??={};
+  if(db.suppliers)return sampleBuys();
   Object.assign(db,{suppliers:[],sbills:[],spays:[],srets:[],draft:null});
   [['Supplier A',30],['Supplier B',14],['Supplier C',null]].forEach(([n,days])=>db.suppliers.push({id:db.no.sup++,n,phone:'',days,open:0,at:ago(60),off:false}));
   [[1,'A-101',32,-2,1850000],[1,'A-117',10,20,2430000],[2,'B-2044',9,5,960000]].forEach(([sid,no,d,due,total])=>db.sbills.push({id:db.no.sbill++,sid,no,due:inDays(due),total,at:ago(d),by:'m1',lines:[],sample:true}));
   db.spays.push({id:db.no.spay++,sid:1,amt:1000000,how:'bank',ref:'',chq:null,at:ago(8),by:'m1'});
+  sampleBuys();
+}
+function sampleBuys(){ // items on the sample bills, so old purchase prices can be shown. Their goods are not added to the stock again
+  const items={'A-101':[[101,50,9200],[102,25,18000],[103,20,20000],[104,72,7500]],'A-117':[[101,100,9500],[102,50,18400],[104,70,8000]],'B-2044':[[17,60,10000],[105,64,5625]]};
+  db.sbills.forEach(b=>{const l=b.sample&&!b.lines.length&&items[b.no];if(l&&l.every(([id])=>byId(id)))b.lines=l.map(([id,q,cost])=>({...snap({p:byId(id),q}),cost,sum:cost*q,exp:null,batch:null}))});
 }
 // ---- reports (owner or manager) ----
 // Everything here is worked out from the sales, returns, stock changes and day closings. Nothing is stored twice.
@@ -1554,7 +1656,7 @@ const spanDays=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5)+1;
 // what the sold goods cost the shop; null when no cost price is known
 function costOf(p,q,from=[]){
   let c=0,left=q;const now=byId(p.id)?.cost||p.cost;
-  for(const [id,n] of from){const u=db.batches.find(b=>b.id===id)?.cost||now;if(!u)return null;c+=u*n;left-=n}
+  for(const [id,n] of from){const b=db.batches.find(b=>b.id===id),u=b?.free?0:b?.cost||now;if(!u&&!b?.free)return null;c+=u*n;left-=n}
   if(left&&!now)return null;
   return Math.round((c+left*(now||0))/unitOf(p));
 }
@@ -1649,8 +1751,9 @@ function kindRows(R){
 }
 const soldText=x=>[x.pcs||!x.kg?String(x.pcs):'',x.kg?(x.kg/1000).toFixed(3)+' kg':''].filter(Boolean).join(' + ');
 const notSold=R=>P.filter(p=>live(p)&&stockOf(p)>0&&!((R.items.get(p.id)?.q||0)>0)).map(p=>({p,q:stockOf(p),v:stockCost(p)})).sort((a,b)=>b.v-a.v);
-const stockCost=p=>Math.round(batchesOf(p).reduce((n,b)=>n+(b.cost||p.cost||0)*b.left,0)/unitOf(p));
-const nowMoney=()=>({cost:P.reduce((n,p)=>n+stockCost(p),0),sell:P.reduce((n,p)=>n+(twoPrices(p)&&stockOf(p)>0?batchesOf(p).reduce((a,b)=>a+b.left*batchPrice(p,b),0)-(db.over[p.id]||0)*p.price:Math.round(Math.max(0,stockOf(p))*p.price/unitOf(p))),0),exp:soon().reduce((n,b)=>{const p=byId(b.pid);return n+Math.round((b.cost||p.cost||0)*b.left/unitOf(p))},0),cust:db.customers.reduce((n,c)=>n+c.owes,0),late:db.customers.filter(isLate).reduce((n,c)=>n+c.owes,0),sup:db.suppliers.reduce((n,s)=>n+Math.max(0,supOwes(s)),0)});
+const bcost=(p,b)=>b.free?0:b.cost||p.cost||0; // free goods cost nothing
+const stockCost=p=>Math.round(batchesOf(p).reduce((n,b)=>n+bcost(p,b)*b.left,0)/unitOf(p));
+const nowMoney=()=>({cost:P.reduce((n,p)=>n+stockCost(p),0),sell:P.reduce((n,p)=>n+(twoPrices(p)&&stockOf(p)>0?batchesOf(p).reduce((a,b)=>a+b.left*batchPrice(p,b),0)-(db.over[p.id]||0)*p.price:Math.round(Math.max(0,stockOf(p))*p.price/unitOf(p))),0),exp:soon().reduce((n,b)=>{const p=byId(b.pid);return n+Math.round(bcost(p,b)*b.left/unitOf(p))},0),cust:db.customers.reduce((n,c)=>n+c.owes,0),late:db.customers.filter(isLate).reduce((n,c)=>n+c.owes,0),sup:db.suppliers.reduce((n,s)=>n+Math.max(0,supOwes(s)),0)});
 const lossGroups=R=>{const g={};R.losses.forEach(x=>g[x.k]=(g[x.k]||0)+x.cost);return Object.entries(g).sort((a,b)=>b[1]-a[1])};
 const catGroups=R=>CATS.slice(2).map(c=>[c,R.list.filter(i=>i.p.cat===c).reduce((n,i)=>[n[0]+i.amt,n[1]+i.profit],[0,0])]).filter(x=>x[1][0]).sort((a,b)=>b[1][0]-a[1][0]);
 const rtabs=()=>['sum','items','loss',...(['stock','customers','suppliers'].some(shown)||noteOn()?['now']:[])];
@@ -1772,13 +1875,14 @@ function chosenOrder(){
   const pick=l.filter(x=>orderQty(x)>0);if(!pick.length){toast(t('nothingOrder'));return null}
   const by=new Map();pick.forEach(x=>{const k=shown('suppliers')?orderSup(x.p):-1;by.set(k,[...(by.get(k)||[]),x])});return [...by].sort((a,b)=>(a[0]||1e9)-(b[0]||1e9));
 }
+const keepOrder=g=>{if(!on('suppliers'))return;g.forEach(([id,l])=>{if(id>0)db.pos[id]={at:new Date().toISOString(),items:Object.fromEntries(l.map(x=>[x.p.id,orderQty(x)]))}});save()}; // a GRN can compare with it
 function orderPaper(){
-  const g=chosenOrder();if(!g)return;
-  show(`<h3 class="noprint">${t('orders')}</h3><div id="receipt" class="report"><div class="c">${shopHead()}<br>${t('proto')}<br><b>${t('orders')}</b><br>${showDay(isoDay())}</div>${g.map(([id,l])=>`<hr>${id<0?'':`<b>${esc(supName(id))}</b>${pair(esc(db.suppliers.find(s=>s.id===id)?.phone||''),'')}`}${l.map(x=>pair(name(x.p),`<b>${byBox(x.p)?boxText(inBoxes(x.p,orderQty(x)))+' = ':''}${qtyText({p:x.p,q:orderQty(x)})}</b>`)).join('')}`).join('')}</div><div class="err" id="err" role="alert"></div><div class="foot noprint"><button data-close id="next">${t('close')}</button>${hosted?'':`<button class="primary" id="print">${t('printIt')}</button>`}</div>`);
+  const g=chosenOrder();if(!g)return;keepOrder(g);
+  show(`<h3 class="noprint">${t('orders')}</h3>${on('suppliers')?`<p class="noprint">${t('orderKept')}</p>`:''}<div id="receipt" class="report"><div class="c">${shopHead()}<br>${t('proto')}<br><b>${t('orders')}</b><br>${showDay(isoDay())}</div>${g.map(([id,l])=>`<hr>${id<0?'':`<b>${esc(supName(id))}</b>${pair(esc(db.suppliers.find(s=>s.id===id)?.phone||''),'')}`}${l.map(x=>pair(name(x.p),`<b>${byBox(x.p)?boxText(inBoxes(x.p,orderQty(x)))+' = ':''}${qtyText({p:x.p,q:orderQty(x)})}</b>`)).join('')}`).join('')}</div><div class="err" id="err" role="alert"></div><div class="foot noprint"><button data-close id="next">${t('close')}</button>${hosted?'':`<button class="primary" id="print">${t('printIt')}</button>`}</div>`);
   if($('#print'))$('#print').onclick=()=>print();($('#print')||$('#next')).focus();
 }
 function orderFile(){
-  const g=chosenOrder(),n=c=>(c/100).toFixed(2);if(!g)return null;
+  const g=chosenOrder(),n=c=>(c/100).toFixed(2);if(!g)return null;keepOrder(g);
   return {name:`order-${isoDay()}.csv`,text:csv([[t('supplier'),t('itemNo'),t('barcode'),t('item'),t('qty'),t('unit'),...(on('boxes')?[t('boxesIn'),t('boxSize')]:[]),t('estCost')+' (Rs.)'],...g.flatMap(([id,l])=>l.map(x=>[id<0?'':supName(id),x.p.short,x.p.code||'',x.p[lang]||x.p.en,plainQty(x.p,orderQty(x)),x.p.kg?'kg':'',...(on('boxes')?byBox(x.p)?[orderQty(x)/x.p.box,x.p.box]:['','']:[]),n(orderCost([x]))]))])};
 }
 function orderScan(c){
@@ -1975,7 +2079,7 @@ function drawSettings(){
   if(ttab==='shop')h=`<div class="set2"><div class="card setForm">${f('shop.en','shopEn',s.en,40,T.en.shop)}${f('shop.si','shopSi',s.si,40,T.si.shop)}${f('shop.addr','address',s.addr,80)}${f('shop.phone','shopPhone',s.phone,40)}${f('shop.reg','regNo',s.reg,40)}<p class="hint">${t('autoSave')}</p></div><div class="card"><h3>${t('preview')}</h3><div id="preview"></div></div></div>`;
   if(ttab==='feat'){
     const same=k=>ALLF.every(f=>on(f)===PRESETS[k].includes(f));
-    h=`<div class="card"><h3>${t('quickSet')}</h3><p class="hint" style="margin:0 0 10px">${t('quickHelp')}</p><div class="presets">${Object.keys(PRESETS).map(k=>`<button data-preset="${k}" aria-pressed="${same(k)}">${t('pre_'+k)}<small>${t('pred_'+k)}</small></button>`).join('')}</div></div><p class="hint" style="margin:12px 0">${t('featHelp')}</p><div class="set2">${[0,2].map(i=>`<div style="display:grid;gap:12px">${FEATS.slice(i,i+2).map(([g,l])=>card(g,l.map(k=>`<label class="feat"><span><b>${t('f_'+k)}</b><small>${t('fd_'+k)}</small>${NEEDS[k]&&!on(NEEDS[k])?`<small class="need">${t('needsOther')}: ${t('f_'+NEEDS[k])}</small>`:''}</span><input type="checkbox" role="switch" class="sw" data-feat="${k}" ${on(k)?'checked':''}></label>${k==='cnote'&&on(k)?`<div class="frule">${pick('rules.refund','refundRule',['choose','note'].map(x=>[x,t('rr_'+x)]),r.refund)}</div>`:''}`).join(''))).join('')}</div>`).join('')}</div><p class="hint" style="margin:12px 0"><b>${t('alwaysOn')}:</b> ${t('alwaysList')}</p>`;
+    h=`<div class="card"><h3>${t('quickSet')}</h3><p class="hint" style="margin:0 0 10px">${t('quickHelp')}</p><div class="presets">${Object.keys(PRESETS).map(k=>`<button data-preset="${k}" aria-pressed="${same(k)}">${t('pre_'+k)}<small>${t('pred_'+k)}</small></button>`).join('')}</div></div><p class="hint" style="margin:12px 0">${t('featHelp')}</p><div class="set2">${[0,2].map(i=>`<div style="display:grid;gap:12px">${FEATS.slice(i,i+2).map(([g,l])=>card(g,l.map(k=>`<label class="feat"><span><b>${t('f_'+k)}</b><small>${t('fd_'+k)}</small>${NEEDS[k]&&!on(NEEDS[k])?`<small class="need">${t('needsOther')}: ${t('f_'+NEEDS[k])}</small>`:''}</span><input type="checkbox" role="switch" class="sw" data-feat="${k}" ${on(k)?'checked':''}></label>${k==='cnote'&&on(k)?`<div class="frule">${pick('rules.refund','refundRule',['choose','note'].map(x=>[x,t('rr_'+x)]),r.refund)}${r.refund==='note'?`<p class="hint">${t('rrHelp')}</p>`:''}</div>`:''}`).join(''))).join('')}</div>`).join('')}</div><p class="hint" style="margin:12px 0"><b>${t('alwaysOn')}:</b> ${t('alwaysList')}</p>`;
   }
   if(ttab==='paper')h=`<div class="set2"><div class="card setForm">${area('paper.en','footEn',p.en)}${area('paper.si','footSi',p.si)}${pick('paper.lang','paperLang',[['screen',t('sameAsScreen')],['en','English'],['si','සිංහල']],p.lang)}${pick('paper.width','paperWidth',[[80,'80 mm'],[58,'58 mm']],p.width)}${pick('paper.addr','showAddr',yes,p.addr?1:'')}${pick('paper.cashier','showCashier',yes,p.cashier?1:'')}<p class="hint">${t('autoSave')}</p></div><div class="card"><h3>${t('preview')}</h3><div id="preview"></div></div></div>`;
   if(ttab==='staff')h=`<div class="card"><button class="primary" id="tadd">+ ${t('addStaff')}</button>${users.map(u=>`<div class="staff ${u.off?'off':''}"><span><b>${uname(u.id)}</b>${u.off?` <span class="tag">${t('notWorking')}</span>`:''}<br><small>${t('role_'+u.role)}</small></span><button data-staff="${u.id}">${t('edit')}</button></div>`).join('')}</div>`;
@@ -2013,6 +2117,7 @@ function drawPreview(){
 $('#settings').addEventListener('input',e=>{
   const k=e.target.dataset.set;if(!k)return;const [a,b]=k.split('.'),v=e.target.value;
   db[a][b]=b==='width'?+v:a==='paper'&&(b==='addr'||b==='cashier')?!!v:e.target.tagName==='SELECT'?v:v.trim();
+  if(a==='rules'){save();drawSettings();$('[data-set="rules.refund"]').focus({preventScroll:true});return note(t('saved'))}
   setPaper();$('#shopName').textContent=shopName();drawPreview();save();
 });
 $('#settings').addEventListener('change',e=>{
