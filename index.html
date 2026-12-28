@@ -122,6 +122,7 @@ dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);b
 @media(max-width:1000px){.adm #sideBtn{display:block;padding:0 14px;font-size:20px}#side{display:none;position:fixed;inset:0 auto 0 0;width:min(290px,84vw);z-index:6}.sideOpen #side{display:flex}.sideOpen #shade{display:block;position:fixed;inset:0;background:#000a;z-index:5}.adm .cgo{display:block;margin-left:auto}.dgrid{grid-template-columns:minmax(0,1fr)}#dash .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){#dash .kpis{gap:8px}#dash .kpi{padding:10px}#dash .kpi b{font-size:19px}#dash .kpi small{font-size:12px}}
 @media print{#side,#shade{display:none!important}}
+.bar{display:block;width:42.375mm;height:14mm;margin:6px auto;shape-rendering:crispEdges}.nno{font-size:17px}.nrow{align-items:center;gap:8px}.nrow span:first-child{flex:1}.nrow button{min-height:34px;padding:2px 10px}.soft{color:var(--soft)}.frule{padding:0 0 12px}.frule label{display:block;font-size:15px}.frule select{width:100%;height:46px}
 .pick{height:46px;border:2px solid var(--brand);border-radius:10px;padding:0 12px;background:#fff;max-width:100%}
 .tabsG{display:flex;gap:6px;flex-wrap:wrap}.tabsG button{padding:8px 11px}.tabsG [aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
 .feat{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.feat:last-child{border-bottom:0}.feat small{color:var(--soft);display:block}.feat .need{color:var(--ink);font-weight:600}
@@ -163,8 +164,8 @@ dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);b
     <h2><span data-t="bill"></span><span id="count"></span></h2>
     <div id="lines"></div>
     <div class="tot">
-      <div class="row" id="discRow"><span id="discName"></span><span class="num" id="discAmt"></span></div>
-      <div class="big"><span data-t="total"></span><span class="num" id="total"></span></div>
+      <div class="row" id="discRow"><span id="discName"></span><span class="num" id="discAmt"></span></div><div id="noteRows"></div>
+      <div class="big"><span id="totName"></span><span class="num" id="total"></span></div>
       <div class="acts"><button id="hold" data-t="hold"></button><button id="disc" data-t="discount"></button><button id="clear" data-t="clear"></button></div>
       <button class="primary" id="pay" data-t="pay"></button>
     </div>
@@ -273,13 +274,16 @@ Object.assign(T.en,{"f_sellbox":"Selling by the box","fd_sellbox":"Sell a whole 
 Object.assign(T.si,{"f_sellbox":"පෙට්ටි වශයෙන් විකිණීම","fd_sellbox":"සම්පූර්ණ පෙට්ටියක් එයටම වෙන් වූ මිලකට විකුණන්න.","boxPriceOpt":"පෙට්ටියක මිල (අවශ්‍ය නම්)","boxOf":"පැකට් # පෙට්ටිය","asBox":"පෙට්ටිය","toBox":"පෙට්ටියකට මාරු කරන්න","toPack":"පැකට්ටුවකට මාරු කරන්න","noBoxFor":"මෙම භාණ්ඩයට පෙට්ටි මිලක් නැත. භාණ්ඩ තුළ එය එක් කරන්න.","noBoxPrice":"සම්පූර්ණ පෙට්ටියකට විකුණුම් මිලක් තවම නැත. එක් පැකට්ටුවක් ස්කෑන් කරන්න.","needBoxSize":"පළමුව පෙට්ටියක පැකට් ගණන ලියන්න.","boxTooLow":"මෙය එක් පැකට්ටුවක මිලට වඩා වැඩි නැත. සම්පූර්ණ පෙට්ටියේ මිල ලියන්න.","boxOverMrp":"පෙට්ටියේ මිල එහි පැකට්වල උපරිම සිල්ලර මිලට වඩා වැඩිය.","onePackIs":"පෙට්ටියක එක් පැකට්ටුවක්","boxLess":"තනි පැකට්වලට වඩා අඩුයි","boxMore":"පෙට්ටිය තනි පැකට්වලට වඩා මිල වැඩිය","boxBelow":"පෙට්ටියේ මිල ගත් මිලට වඩා අඩුය","boxStays":"පෙට්ටියක විකුණුම් මිල වෙනස් නොවේ","wholeOnly":"පෙට්ටියක් සම්පූර්ණයෙන් පමණක් ආපසු ගත හැක."});
 Object.assign(T.en,{"top5":"Top 5 items","noSalesYet":"No sales yet today, so this is yesterday.","sideHint":"Menu (F8)","altHint":"Alt + key opens a screen","lowItems":"items","allEnough":"Enough stock"});
 Object.assign(T.si,{"top5":"වැඩියෙන්ම විකිණුණු භාණ්ඩ 5","noSalesYet":"අද තවම විකුණුම් නැත. මේ ඊයේ විස්තර.","sideHint":"මෙනුව (F8)","altHint":"Alt + යතුර: තිරය විවෘත කරයි","lowItems":"භාණ්ඩ","allEnough":"තොග ප්‍රමාණවත්"});
-const FEATS=[['g_sell',['weight','discount','hold','groups']],['g_pay',['card','qr','credit']],['g_goods',['stock','expiry','prices','boxes','sellbox','suppliers','orders']],['g_money',['expenses','notes']]],ALLF=FEATS.flatMap(x=>x[1]);
+Object.assign(T.en,{"cnote": "Credit note", "cnotes": "Credit notes", "f_cnote": "Credit notes", "fd_cnote": "For a returned item, give a note with a barcode in place of cash. The customer uses it on the next bill.", "refundRule": "When an item is returned", "rr_choose": "The cashier chooses cash or a credit note", "rr_note": "Credit note only. A manager can approve cash for damaged or expired items", "giveNote": "Give credit note", "noteNoL": "Credit note number", "noteHint": "Scan the note, or type its number", "noteBad": "Type the full number, for example CN00001-12345.", "noteUnknown": "This credit note was not found.", "noteUsed": "This credit note is already used.", "noteTwice": "This credit note is already on the bill.", "noteEnough": "The bill is already covered.", "noteCovers": "The credit note covers this bill. There is nothing more to pay.", "toPay": "To pay", "noteLeft": "Left on the note", "noteValue": "Value of this note", "noteUse": "Use it on your next bill. What is left stays on this note. It cannot be changed for cash.", "noteSpent": "Used", "notesOpen": "Unused credit notes", "noNotes": "No credit notes yet.", "noteFind": "Note number or customer", "offNotes": "Unused credit notes given to customers", "offNotes2": "They still work until they are used.", "takeOff": "Take off the bill"});
+Object.assign(T.si,{"cnote": "බැර සටහන", "cnotes": "බැර සටහන්", "f_cnote": "බැර සටහන් (Credit notes)", "fd_cnote": "ආපසු දුන් භාණ්ඩයකට මුදල් වෙනුවට බාර්කෝඩ් සහිත සටහනක් දෙන්න. පාරිභෝගිකයා එය ඊළඟ බිලට භාවිත කරයි.", "refundRule": "භාණ්ඩයක් ආපසු දුන් විට", "rr_choose": "අයකැමි මුදල් හෝ බැර සටහන තෝරයි", "rr_note": "බැර සටහන පමණයි. හානි වූ හෝ කල් ඉකුත් වූ භාණ්ඩවලට කළමනාකරුට මුදල් අනුමත කළ හැක", "giveNote": "බැර සටහන දෙන්න", "noteNoL": "බැර සටහන් අංකය", "noteHint": "සටහන ස්කෑන් කරන්න, නැත්නම් අංකය ලියන්න", "noteBad": "සම්පූර්ණ අංකය ලියන්න. උදා: CN00001-12345", "noteUnknown": "මෙම බැර සටහන හමු නොවීය.", "noteUsed": "මෙම බැර සටහන දැනටමත් භාවිත කර ඇත.", "noteTwice": "මෙම බැර සටහන දැනටමත් බිලේ ඇත.", "noteEnough": "බිල දැනටමත් පියවී ඇත.", "noteCovers": "බැර සටහනෙන් මුළු බිල පියවේ. තව ගෙවීමට නැත.", "toPay": "ගෙවිය යුතු", "noteLeft": "සටහනේ ඉතිරිය", "noteValue": "සටහනේ වටිනාකම", "noteUse": "ඊළඟ බිලට භාවිත කරන්න. ඉතිරිය මෙම සටහනේම පවතී. මුදලට මාරු කළ නොහැක.", "noteSpent": "භාවිත කර ඇත", "notesOpen": "භාවිත නොකළ බැර සටහන්", "noNotes": "තවම බැර සටහන් නැත.", "noteFind": "සටහන් අංකය හෝ පාරිභෝගිකයා", "offNotes": "පාරිභෝගිකයන්ට දුන්, භාවිත නොකළ බැර සටහන්", "offNotes2": "භාවිත කරන තුරු ඒවා වලංගුයි.", "takeOff": "බිලෙන් ඉවත් කරන්න"});
+const FEATS=[['g_sell',['weight','discount','hold','groups']],['g_pay',['card','qr','credit','cnote']],['g_goods',['stock','expiry','prices','boxes','sellbox','suppliers','orders']],['g_money',['expenses','notes']]],ALLF=FEATS.flatMap(x=>x[1]);
 const NEEDS={expiry:'stock',prices:'stock',boxes:'stock',sellbox:'boxes',suppliers:'stock',orders:'stock'},SIMPLE=['weight','discount','hold'],PRESETS={simple:SIMPLE,standard:[...SIMPLE,'card','qr','credit','stock','expiry','notes','groups','prices','boxes'],full:ALLF};
 const isOn=(f,k)=>!!f[k]&&(!NEEDS[k]||isOn(f,NEEDS[k])),on=k=>isOn(db.feat,k);
 const oweUs=()=>db.customers.reduce((n,c)=>n+Math.max(0,c.owes),0),weOwe=()=>db.suppliers.reduce((n,s)=>n+Math.max(0,supOwes(s)),0);
 // a screen stays open while money is still owed, so old credit can always be settled
 const shown=k=>({stock:()=>on('stock'),orders:()=>on('orders'),expenses:()=>on('expenses'),customers:()=>on('credit')||oweUs()>0,suppliers:()=>on('suppliers')||weOwe()>0}[k]||(()=>true))();
-const payWays=()=>['cash','card','qr','credit'].filter(h=>h==='cash'||on(h)),payRows=o=>Object.entries(o).filter(([k,v])=>k==='cash'||on(k)||v);
+const noteOn=()=>on('cnote')||noteOpen()>0; // notes already given can always be used
+const payWays=()=>['cash','card','qr','credit','cnote'].filter(h=>h==='cash'||(h==='cnote'?noteOn():on(h))),payRows=o=>Object.entries(o).filter(([k,v])=>k==='cash'||on(k)||v);
 const gone=p=>p.kg&&!on('weight'),live=p=>!p.off&&!gone(p); // items sold by weight are hidden when that feature is off
 const cats=()=>CATS.filter(c=>c!=='kg'||on('weight'));
 const ean=s=>{let n=0;[...s].forEach((d,i)=>n+=d*(i%2?3:1));return s+(10-n%10)%10};
@@ -421,6 +425,9 @@ function take(s){ // a scanned barcode, a short code, or a typed name
   if(!p&&on('weight')&&/^21\d{11}$/.test(s)&&ean(s.slice(0,12))===s){ // scale label: 21 + item number(5) + grams(5) + check
     g=+s.slice(7,12);p=g&&P.find(p=>p.kg&&+p.short===+s.slice(2,7));
   }
+  if(!p&&noteOn()&&readNote(s)){
+    $('#search').value='';const e=addNote(s);draw();e?toast(t(e)):note(`${noteId(readNote(s))}: ${rs(noteOf(readNote(s).id).left)}`);return toSearch();
+  }
   if(!p&&!/^\d+$/.test(s))p=matches(s)[sel];
   $('#search').value='';sel=0;nav=false;arm(false);grid();
   if(p)add(p,g);else if(byScan(s))addBox(byScan(s));else{toast(t('notFound')+(/^\d+$/.test(s)?' '+s:''));toSearch()}
@@ -495,7 +502,8 @@ function draw(){
   if(last)$('.line.new')?.scrollIntoView({block:'nearest'});
   $('#count').textContent=lines.length?`${lines.length} ${t(lines.length===1?'item1':'items')}`:'';
   $('#discRow').style.display=pct?'':'none';$('#discName').textContent=`${t('discount')} ${pct}%`;$('#discAmt').textContent='− '+rs(discount());
-  $('#total').textContent=rs(total());arm(false);save();
+  const nu=noteUse();$('#noteRows').innerHTML=nu.length?`<div class="row"><span>${t('total')}</span><span class="num">${rs(total())}</span></div>`+nu.map(x=>`<div class="row nrow"><span>${t('cnote')} ${noteId(x.n)}${x.n.left>x.amt?` <small>(${rs(x.n.left)})</small>`:''}</span><span class="num min">− ${rs(x.amt)}</span><button data-nrm="${x.n.id}" aria-label="${t('takeOff')}: ${noteId(x.n)}">✕</button></div>`).join(''):'';$('#totName').textContent=t(nu.length?'toPay':'total');
+  $('#total').textContent=rs(toPay());arm(false);save();
   ['hold','disc','clear','pay'].forEach(i=>$('#'+i).disabled=!lines.length);
 }
 const dlg=$('#dlg');
@@ -569,15 +577,20 @@ function ask(title,html,yes,no,yesText=t('yes'),noText=t('no')){
 }
 function payBox(how='cash'){
   if(!lines.length)return;
-  const due=total()-paid();let body='';
-  if(how==='cash'){
+  if(!pays.length)pays=noteUse().filter(x=>x.amt).map(({n,amt})=>({how:'cnote',amt,note:n.id}));
+  const due=total()-paid(),full=!due&&pays.length>0;let body='';if(full)how='cash';
+  if(full)body=`<p>${t('noteCovers')}</p>`;
+  else if(how==='cnote')body=`<label for="val">${t('noteNoL')}</label><input id="val" autocomplete="off" maxlength="20" placeholder="CN00001-12345"><p>${t('noteHint')}</p>`;
+  else if(how==='cash'){
     const notes=[...new Set([100000,200000,500000].map(n=>Math.ceil(due/n)*n))].filter(n=>n>due);
     body=`<label for="val">${t('given')}</label><input id="val" inputmode="decimal" autocomplete="off"><div class="keys"><button data-cash="${due}">${t('exact')}</button>${notes.map(n=>`<button data-cash="${n}">${(n/100).toLocaleString()}</button>`).join('')}</div>${keys()}<div class="row"><span>${t('change')}</span><span class="change num" id="chg">${rs(0)}</span></div>`;
   }else if(how==='credit')body=`<label for="cfind">${t('customer')}</label><input id="cfind" autocomplete="off" placeholder="${t('nameOrPhone')}"><div id="rows" class="fix few"></div><p id="bal" class="rowsBal"></p>`;
   else body=`<p>${t(how==='card'?'cardMsg':'qrMsg')}</p><label for="val">${t('amount')}</label><input id="val" inputmode="decimal" autocomplete="off" value="${(due/100).toFixed(2)}">`;
-  show(`<h3>${t(pays.length?'stillDue':'payTitle')}: <span class="num">${rs(due)}</span></h3>${pays.map(p=>`<div class="row"><span>✓ ${t(p.how)}</span><span class="num">${rs(p.amt)}</span></div>`).join('')}<div class="tabs" style="grid-template-columns:repeat(${payWays().length},1fr)" ${payWays().length>1?'':'hidden'}>${payWays().map(h=>`<button data-how="${h}" aria-pressed="${h===how}">${t(h)}</button>`).join('')}</div>${body}${payWays().length>1?`<p class="hint">${t('payHint')}</p>`:''}${foot(t('finish'))}`);
-  if(how==='credit'){if(!touch)$('#cfind').focus()}else{$('#val').focus();$('#val').select()}
-  if(how==='cash')$('#val').oninput=()=>{const g=cents($('#val').value);$('#chg').textContent=rs(g>due?g-due:0)};
+  show(`<h3>${t(pays.length?'stillDue':'payTitle')}: <span class="num">${rs(due)}</span></h3>${pays.map(p=>`<div class="row"><span>✓ ${t(p.how)}${p.note?' '+noteId({id:p.note}):''}</span><span class="num">${rs(p.amt)}</span></div>`).join('')}<div class="tabs" style="grid-template-columns:repeat(${payWays().length},1fr)" ${payWays().length>1&&!full?'':'hidden'}>${payWays().map(h=>`<button data-how="${h}" aria-pressed="${h===how}">${t(h)}</button>`).join('')}</div>${body}${payWays().length>1&&!full?`<p class="hint">${t('payHint')}</p>`:''}${foot(t('finish'))}`);
+  if(full)$('#ok').focus();else if(how==='credit'){if(!touch)$('#cfind').focus()}else{$('#val').focus();$('#val').select()}
+  const putNote=(s,loose)=>{const e=addNote(s,loose);if(e)return err(e);draw();payBox()};
+  dlg.onscan=c=>readNote(c)&&noteOn()?putNote(c):err('finishFirst');
+  if(how==='cash'&&!full)$('#val').oninput=()=>{const g=cents($('#val').value);$('#chg').textContent=rs(g>due?g-due:0)};
   let who=null; // nobody is chosen until the cashier types, moves or taps
   if(how==='credit'){
     let i=-1,items=[];const f=$('#cfind');
@@ -593,12 +606,16 @@ function payBox(how='cash'){
     $('#rows').onclick=e=>{const b=e.target.closest('[data-who]');if(b)pick(items[+b.dataset.who])};
     list();
   }
-  if(pays.length){ // money already taken must be given back before leaving
+  if(pays.length&&pays.every(p=>p.how==='cnote')){ // nothing was taken from the customer yet
+    const b=dlg.querySelector('[data-close]');delete b.dataset.close;b.onclick=()=>{pays=[];dlg.close()};dlg.oncancel=()=>{pays=[]};
+  }else if(pays.length){ // money already taken must be given back before leaving
     const undo=()=>ask(t('undoQ'),`<p>${pays.map(p=>`${t(p.how)} ${rs(p.amt)}`).join('<br>')}</p>`,()=>{pays=[];draw();toSearch()},()=>payBox(how),t('undoYes'),t('undoNo'));
     const b=dlg.querySelector('[data-close]');delete b.dataset.close;b.onclick=undo;
     dlg.oncancel=e=>{e.preventDefault();undo()};
   }
   $('#ok').onclick=()=>{
+    if(full)return finish();
+    if(how==='cnote')return putNote($('#val').value,true);
     if(how==='credit'){
       const c=who;if(!c){$('#cfind').focus();return err('chooseCust')}if(c.owes+due>c.limit)return err('over');
       c.owes+=due;pays.push({how,amt:due});return finish(c);
@@ -608,7 +625,7 @@ function payBox(how='cash'){
     if(got>=1e9)return err('badCash');
     if(how!=='cash'&&got>due)return err('tooMuch');
     if(how==='cash'&&got<due&&payWays().length<2)return err('short');
-    if(got<due)return ask(t('partQ'),`<p style="font-size:20px;color:var(--ink)">${t(how)}: <b>${rs(got)}</b><br>${t('stillDue')}: <b>${rs(due-got)}</b></p>`,()=>{pays.push({how,amt:got});payBox(how==='cash'?payWays()[1]:'cash')},()=>payBox(how),t('partYes'),t('partNo'));
+    if(got<due)return ask(t('partQ'),`<p style="font-size:20px;color:var(--ink)">${t(how)}: <b>${rs(got)}</b><br>${t('stillDue')}: <b>${rs(due-got)}</b></p>`,()=>{pays.push({how,amt:got});payBox(how==='cash'?payWays().find(h=>h!=='cash'):'cash')},()=>payBox(how),t('partYes'),t('partNo'));
     pays.push({how,amt:due,...(how==='cash'?{given:got}:{})});finish();
   };
 }
@@ -628,10 +645,11 @@ function receipt(s,copy,sample){ // printed in the language chosen in Settings
 }
 function receiptText(s,copy,sample){
   const m=c=>(c/100).toFixed(2),off=s.lines.length?sumLines(s.lines)-s.total:0,cash=s.pays.find(p=>p.given!==undefined);
-  return `<div id="receipt" ${copy?'':'data-done'}><div class="c">${shopHead(db.paper.addr)}<br>${t('proto')}<br>${t({sale:'retail',return:'returned',credit:'creditPay'}[s.type])}${copy&&!sample?`<br><b>${t('copy')}</b>`:''}</div><hr>${pair(t('receipt'),s.id)}${s.ref?pair(t('forBill'),s.ref):''}${pair(when(s),'')}${db.paper.cashier?pair(t('cashier'),uname(s.by)):''}${s.okBy&&s.okBy!==s.by?pair(t('okByWho'),uname(s.okBy)):''}<hr>
+  return `<div id="receipt" ${copy?'':'data-done'}><div class="c">${shopHead(db.paper.addr)}<br>${t('proto')}<br>${t({sale:'retail',return:noteIn(s)?'cnote':'returned',credit:'creditPay'}[s.type])}${copy&&!sample?`<br><b>${t('copy')}</b>`:''}</div><hr>${pair(t('receipt'),s.id)}${s.ref?pair(t('forBill'),s.ref):''}${pair(when(s),'')}${db.paper.cashier?pair(t('cashier'),uname(s.by)):''}${s.okBy&&s.okBy!==s.by?pair(t('okByWho'),uname(s.okBy)):''}<hr>
   ${s.lines.map(l=>`${lineName(l)}${pair(`&nbsp;${qtyText(l)} × ${m(unitPrice(l.p))}${per(l.p)}`,m(lineAmt(l)))}`).join('')}${s.lines.length?'<hr>':''}
-  ${off?pair(`${t('discount')} ${s.pct}%`,'-'+m(off)):''}<b>${pair(t({sale:'total',return:'refund',credit:'paidNow'}[s.type]),rs(s.total))}</b>${s.pays.map(p=>pair(t(s.type==='return'&&p.how==='credit'?'offCredit':p.how),rs(p.given??p.amt))).join('')}${cash?pair(t('change'),rs(cash.given-cash.amt)):''}${s.who?pair(t('customer'),esc(s.who)):''}${s.left!==undefined?pair(t('stillOwes'),rs(s.left)):''}${s.reason?pair(t('reason'),t(s.reason)):''}<hr><div class="c">${esc(thanks()).replace(/\n/g,'<br>')}</div></div>`;
+  ${off?pair(`${t('discount')} ${s.pct}%`,'-'+m(off)):''}<b>${pair(t({sale:'total',return:'refund',credit:'paidNow'}[s.type]),rs(s.total))}</b>${s.pays.map(p=>pair(t(s.type==='return'&&p.how==='credit'?'offCredit':p.how)+(p.note?' '+noteId({id:p.note}):''),rs(p.given??p.amt))+(s.type==='sale'&&p.note?pair(t('noteLeft'),rs(p.left)):'')).join('')}${cash?pair(t('change'),rs(cash.given-cash.amt)):''}${s.who?pair(t('customer'),esc(s.who)):''}${s.left!==undefined?pair(t('stillOwes'),rs(s.left)):''}${s.reason?pair(t('reason'),t(s.reason)):''}${noteIn(s)?notePart(noteOf(s.pays.find(p=>p.note).note),copy):''}<hr><div class="c">${esc(thanks()).replace(/\n/g,'<br>')}</div></div>`;
 }
+const notePart=(n,copy)=>`<hr><div class="c"><b>${t('cnote')}</b><br><b class="nno">${noteNo(n)}</b></div>${pair(t('noteValue'),rs(n.amt))}${copy&&n.left<n.amt?`<b>${pair(t('noteLeft'),rs(n.left))}</b>`:''}<div class="c">${n.left?barcode(noteBar(n))+t('noteUse'):`<b>${t('noteSpent')}</b>`}</div>`;
 const printBtn=()=>hosted?'':`<button id="print">${t('print')}</button>`;
 function doneBox(s,title,change=null){
   show(`<h3 class="noprint">✓ ${title}</h3>${change===null?'':`<div class="row noprint"><span>${t('change')}</span><span class="change num">${rs(change)}</span></div>`}${receipt(s)}<div class="foot noprint">${printBtn()}<button class="primary" data-close id="next">${t('next')}</button></div>`);
@@ -639,24 +657,58 @@ function doneBox(s,title,change=null){
 }
 function finish(who){
   const cash=pays.find(p=>p.given!==undefined),change=cash?cash.given-cash.amt:null;
+  pays.forEach(p=>{if(p.note){const n=noteOf(p.note);n.left-=p.amt;p.left=n.left}});
   const s=record('sale',{lines:lines.map(l=>{const from=takeStock(l.p,l.q,l.z?l.p.price:priceOf(l));return {...snap(l),from,cost:costOf(l.p,l.q,from)}}),pct,total:total(),pays,...(who?{who:who.n,cid:who.id}:{})});
+  s.pays.forEach(p=>{if(p.note)noteOf(p.note).used.push(s.id)});
   if(on('stock'))s.lines.forEach(l=>log(l.p,'sale',-l.q,{ref:s.id,...soldBox(l)}));
   lastChange=change;clearBill();draw();doneBox(s,t('done'),change);
 }
-function clearBill(){lines=[];pays=[];pct=0;last=edit=null;nav=false;pos=-1}
-function hold(){if(!lines.length||!on('hold'))return;held.push({lines,pct,at:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})});clearBill();lastChange=null;draw();toSearch()}
+// ---- credit notes: a returned item becomes a note that pays for a later bill ----
+let bn=[]; // the notes put on the open bill
+const noteOpen=()=>db.cnotes.reduce((n,x)=>n+x.left,0);
+const noteId=n=>'CN'+String(n.id).padStart(5,'0'),noteNo=n=>noteId(n)+'-'+n.code; // five random digits, so nobody can guess the number of another note
+const noteBar=n=>ean('29'+String(n.id%1e5).padStart(5,'0')+n.code);
+const noteOf=id=>db.cnotes.find(n=>n.id===id);
+function readNote(s,loose){ // the barcode, or the number as printed: CN00001-12345
+  s=s.trim();const d=s.replace(/\D/g,'');
+  if(/^29\d{11}$/.test(s))return ean(s.slice(0,12))===s?{id:+d.slice(2,7),code:d.slice(7,12)}:null;
+  if(/^cn[\s-]*\d{1,5}[\s-]*\d{5}$/i.test(s)||loose&&/^\d{1,5}[\s-]*\d{5}$/.test(s))return {id:+d.slice(0,-5),code:d.slice(-5)};
+  return null;
+}
+const noteUse=()=>{let due=total();return bn.map(noteOf).filter(n=>n&&n.left>0).map(n=>{const amt=Math.min(n.left,due);due-=amt;return {n,amt}})};
+const toPay=()=>total()-noteUse().reduce((n,x)=>n+x.amt,0);
+function addNote(s,loose){ // returns what is wrong, or nothing
+  const r=readNote(s,loose);if(!r)return 'noteBad';
+  const n=noteOf(r.id);if(!n||n.code!==r.code)return 'noteUnknown';
+  if(n.left<=0)return 'noteUsed';if(bn.includes(n.id))return 'noteTwice';
+  if(lines.length&&(pays.length?total()-paid():toPay())<=0)return 'noteEnough';
+  bn.push(n.id);if(pays.length)pays.push({how:'cnote',amt:Math.min(n.left,total()-paid()),note:n.id});
+}
+function newNote(amt,more){const n={id:db.no.cnote++,code:String(crypto.getRandomValues(new Uint32Array(1))[0]%1e5).padStart(5,'0'),amt,left:amt,at:new Date().toISOString(),by:user.id,used:[],...more};db.cnotes.push(n);return n}
+const noteIn=s=>s.type==='return'&&s.pays.some(p=>p.note);
+function cnotesBox(){
+  picker(t('cnotes'),t('noteFind'),q=>[...db.cnotes].reverse().filter(n=>!q||noteId(n).toLowerCase().includes(q)||(n.who||'').toLowerCase().includes(q)),n=>`<span><b>${noteId(n)}</b><br><small>${when(n)} · ${rs(n.amt)}${n.who?' · '+esc(n.who):''}</small></span><b class="num ${n.left?'':'soft'}">${n.left?rs(n.left):t('noteSpent')}</b>`,n=>need('returns',()=>billBox(db.sales.find(s=>s.id===n.ref))),t('noNotes'));
+}
+// an EAN-13 barcode drawn as lines; three printer dots for each thin line, so a normal receipt printer keeps it sharp
+function barcode(c){
+  const L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],R=L.map(x=>x.replace(/./g,b=>1-b)),G=R.map(x=>[...x].reverse().join('')),odd=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'][c[0]],d=[...c].map(Number);
+  const m='101'+d.slice(1,7).map((x,i)=>(odd[i]==='L'?L:G)[x]).join('')+'01010'+d.slice(7).map(x=>R[x]).join('')+'101';
+  return `<svg class="bar" viewBox="0 0 113 40" preserveAspectRatio="none" role="img" aria-label="${c}"><path d="${[...m].map((b,i)=>b==='1'?`M${i+11} 0h1v40h-1z`:'').join('')}"/></svg>`;
+}
+function clearBill(){lines=[];pays=[];bn=[];pct=0;last=edit=null;nav=false;pos=-1}
+function hold(){if(!lines.length||!on('hold'))return;held.push({lines,pct,notes:bn,at:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})});clearBill();lastChange=null;draw();toSearch()}
 function heldBox(){
   const amount=h=>{const s=h.lines.reduce((a,l)=>a+lineAmt(l),0);return s-Math.round(s*h.pct/100)};
   show(`<h3>${t('held')}</h3>${held.map((h,i)=>`<div class="line"><span><b>${h.at}</b> · ${h.lines.length} ${t(h.lines.length===1?'item1':'items')} · ${rs(amount(h))}</span><button data-held="${i}">${t('open')}</button></div>`).join('')||`<p>${t('noHeld')}</p>`}<div class="err" id="err"></div><div class="foot"><button data-close>${t('close')}</button></div>`);
 }
-function clearBox(){show(`<h3>${t('clearQ')}</h3><p>${t('clearP')}</p>${foot(t('yesClear'))}`);$('#ok').onclick=()=>{lines=[];pct=0;last=null;dlg.close();draw()}}
+function clearBox(){show(`<h3>${t('clearQ')}</h3><p>${t('clearP')}</p>${foot(t('yesClear'))}`);$('#ok').onclick=()=>{lines=[];bn=[];pct=0;last=null;dlg.close();draw()}}
 
 dlg.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if('close' in d)dlg.close();
   if(d.how)payBox(d.how);
   if(d.key||d.cash){const v=$('#val');if(d.cash)v.value=(d.cash/100).toFixed(2);else v.value=d.key==='⌫'?v.value.slice(0,-1):v.value+d.key;v.dispatchEvent(new Event('input'));v.focus()}
-  if(d.held){if(lines.length)return err('busy');const h=held.splice(+d.held,1)[0];lines=h.lines;pct=h.pct;dlg.close();draw()}
+  if(d.held){if(lines.length)return err('busy');const h=held.splice(+d.held,1)[0];lines=h.lines;pct=h.pct;bn=[...new Set([...bn,...(h.notes||[])])];dlg.close();draw()}
 });
 dlg.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.dataset.f!==undefined){e.preventDefault();const f=[...dlg.querySelectorAll('[data-f]')],n=f[f.indexOf(e.target)+1]||$('#ok');n.focus();if(n.select)n.select();return}
@@ -682,6 +734,7 @@ document.querySelector('main').addEventListener('click',e=>{
     if(d.inc){last=lines[d.inc];last.q+=step(last);draw();fewPacks(last)}
     if(d.dec){const l=lines[d.dec];if(l.q>step(l)){l.q-=step(l);last=l;draw()}}
     if(d.unit)return swapUnit(+d.unit);
+    if(d.nrm){bn=bn.filter(x=>x!==+d.nrm);draw()}
     if(d.del)remove(+d.del);
     toSearch();
     if(d.edit&&touch){$('#qty').focus();$('#qty').select()}
@@ -789,7 +842,7 @@ function daySummary(sh){
   const all=db.sales.filter(s=>s.shift===sh.id),of=k=>all.filter(s=>s.type===k),sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
   const by=(k,how)=>sum(of(k),s=>sum(s.pays.filter(p=>p.how===how),p=>p.amt)),moves=d=>sum(sh.moves.filter(m=>m.dir===d),m=>m.amt);
   const d={sales:of('sale').length,gross:sum(of('sale'),s=>sumLines(s.lines)),net:sum(of('sale'),s=>s.total),returns:of('return').length,refunds:sum(of('return'),s=>s.total),collected:sum(of('credit'),s=>s.total),
-    pay:Object.fromEntries(['cash','card','qr','credit'].map(h=>[h,by('sale',h)-by('return',h)])),cashSales:by('sale','cash'),cashRefunds:by('return','cash'),cashCredit:by('credit','cash'),in:moves('in'),out:moves('out'),
+    pay:Object.fromEntries(['cash','card','qr','credit','cnote'].map(h=>[h,by('sale',h)-by('return',h)])),cashSales:by('sale','cash'),cashRefunds:by('return','cash'),cashCredit:by('credit','cash'),in:moves('in'),out:moves('out'),
     users:users.map(u=>[u.id,sum(of('sale').filter(s=>s.by===u.id),s=>s.total)]).filter(x=>x[1])};
   d.expected=sh.float+d.cashSales+d.cashCredit+d.in-d.out-d.cashRefunds;return d;
 }
@@ -797,7 +850,7 @@ function dayReport(sh){
   const d=daySummary(sh),diff=sh.counted-d.expected,neg=c=>c?'- '+rs(c):rs(0),h=k=>`<hr><b>${t(k)}</b>`;
   return `<div id="receipt" class="report"><div class="c">${shopHead(false)}<br>${t('proto')}<br>${t('dayReport')} #${sh.id}</div><hr>${pair(t('started'),when(sh))}${sh.closed?pair(t('ended'),when({at:sh.closed})):''}
   ${h('sales')}${pair(`${t('bills')} (${d.sales})`,rs(d.gross))}${on('discount')||d.gross!==d.net?pair(t('discount'),neg(d.gross-d.net)):''}${pair(`${t('returns')} (${d.returns})`,neg(d.refunds))}<b>${pair(t('netSales'),rs(d.net-d.refunds))}</b>
-  ${h('howPaid')}${payRows(d.pay).map(([k,v])=>pair(t(k),rs(v))).join('')}${on('credit')||d.collected?pair(t('collected'),rs(d.collected)):''}
+  ${h('howPaid')}${payRows(d.pay).map(([k,v])=>pair(t(k),rs(v))).join('')}${on('credit')||d.collected?pair(t('collected'),rs(d.collected)):''}${noteOpen()?pair(t('notesOpen'),rs(noteOpen())):''}
   ${h('byCashier')}${d.users.map(([u,v])=>pair(uname(u),rs(v))).join('')||pair('-','')}
   ${h('drawer')}${pair(t('opening'),rs(sh.float))}${pair(t('cashSales'),rs(d.cashSales))}${on('credit')||d.cashCredit?pair(t('cashCredit'),rs(d.cashCredit)):''}${pair(t('cashIn'),rs(d.in))}${pair(t('cashOut'),neg(d.out))}${pair(t('cashRefunds'),neg(d.cashRefunds))}${sh.moves.map(m=>pair(`&nbsp;· ${esc(m.note)}`,(m.dir==='in'?'+':'-')+(m.amt/100).toFixed(2))).join('')}<hr>${pair(t('expected'),rs(d.expected))}${pair(t('counted'),rs(sh.counted))}<b>${pair(t(diff<0?'missing':diff>0?'extra':'matches'),rs(Math.abs(diff)))}</b>${sh.counts>1?pair(t('timesCounted'),sh.counts):''}${sh.notes?h('notesCounted')+sh.notes.map(([n,k])=>pair(`${n.toLocaleString()} × ${k}`,rs(n*k*100))).join(''):''}</div>`;
 }
@@ -844,8 +897,8 @@ const returnsOf=s=>db.sales.filter(r=>r.ref===s.id);
 const goneQ=s=>s.lines.map((l,i)=>returnsOf(s).reduce((n,r)=>n+r.lines.filter(x=>x.i===i).reduce((a,x)=>a+x.q,0),0));
 const canReturn=s=>s.type==='sale'&&goneQ(s).some((q,i)=>q<s.lines[i].q);
 function billsBox(ret){
-  picker(t(ret?'returnPick':'findBill'),t('findHint'),q=>[...db.sales].reverse().filter(s=>!ret||canReturn(s)).filter(s=>!q||s.id.toLowerCase().includes(q)||(s.total/100).toFixed(2).includes(q)||(s.who||'').toLowerCase().includes(q)),
-    s=>`<span><b>${s.id}</b><br><small>${when(s)} · ${uname(s.by)}${returnsOf(s).length?` · ${t('hasReturn')}`:''}</small></span><b class="num">${s.type==='return'?'- ':''}${rs(s.total)}</b>`,ret?returnBox:billBox,t('noBills'));
+  picker(t(ret?'returnPick':'findBill'),t('findHint'),q=>[...db.sales].reverse().filter(s=>!ret||canReturn(s)).filter(s=>!q||s.id.toLowerCase().includes(q)||(s.total/100).toFixed(2).includes(q)||(s.who||'').toLowerCase().includes(q)||s.pays.some(p=>p.note&&noteId({id:p.note}).toLowerCase().includes(q))),
+    s=>`<span><b>${s.id}</b><br><small>${when(s)} · ${uname(s.by)}${returnsOf(s).length?` · ${t('hasReturn')}`:''}</small></span><b class="num">${s.type==='return'?'- ':''}${rs(s.total)}</b>`,ret?returnBox:s=>noteIn(s)?need('returns',()=>billBox(s)):billBox(s),t('noBills')); // the number of a note is money, so its copy needs permission
 }
 function billBox(s){
   show(`<h3 class="noprint">${s.id}</h3>${receipt(s,true)}<div class="err" id="err" role="alert"></div><div class="foot noprint"><button data-close>${t('close')}</button>${canReturn(s)&&db.shift?`<button id="ret">${t('returnItems')}</button>`:''}${hosted?'':`<button class="primary" id="print">${t('printCopy')}</button>`}</div>`);
@@ -856,26 +909,34 @@ function returnBox(s){
   const gone=goneQ(s),left=s.lines.map((l,i)=>l.q-gone[i]),val=q=>{const a=sumLines(s.lines.map((l,i)=>({p:l.p,q:q[i]})));return a-Math.round(a*s.pct/100)};
   const cust=custOf(s),sumPay=(a,h)=>a.reduce((n,x)=>n+x.pays.filter(p=>p.how===h).reduce((k,p)=>k+p.amt,0),0);
   const creditCap=cust?Math.max(0,Math.min(sumPay([s],'credit')-sumPay(returnsOf(s),'credit'),cust.owes)):0; // credit is taken off what the customer owes
-  const hows=[...(creditCap?['credit']:[]),...(s.pays[0].how==='card'?['card','cash']:['cash','card']).filter(h=>h==='cash'||on('card')||s.pays.some(p=>p.how==='card'))];
+  const noteCap=Math.max(0,sumPay([s],'cnote')-sumPay(returnsOf(s),'cnote')),noteRule=on('cnote')&&db.rules.refund==='note'; // what was paid by a note goes back to a note, never to cash
+  const hows=[...(creditCap?['credit']:[]),...(noteRule?['cnote']:[]),...(s.pays[0].how==='card'?['card','cash']:['cash','card']).filter(h=>h==='cash'||on('card')||s.pays.some(p=>p.how==='card')),...(on('cnote')&&!noteRule?['cnote']:[])];
   show(`<h3>${t('returnItems')} · ${s.id}</h3><p>${t('returnMsg')}</p>${s.lines.map((l,i)=>`<div class="line"><div><b>${lineName(l)}</b><br><small>${t('canReturn')}: ${qtyText({p:l.p,q:left[i]})}${inBox(l)?`<br>${t('wholeOnly')}`:''}</small></div><div class="ret"><input data-ret="${i}" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="${t('returnItems')} ${name(l.p)}" ${left[i]?'':'disabled'}>${l.p.kg?'kg':inBox(l)?t('boxW'):''}<button data-all="${i}" ${left[i]?'':'disabled'}>${t('all')}</button></div></div>`).join('')}
-  <label for="how">${t('refundBy')}</label><select id="how">${hows.map(h=>`<option value="${h}">${t(h==='credit'?'offCredit':h)}</option>`).join('')}</select><label for="why">${t('reason')}</label><select id="why">${['damaged','expiredItem','wrongItem','changedMind'].map(r=>`<option value="${r}">${t(r)}</option>`).join('')}</select><label for="back">${t('putBack')}</label><select id="back"><option value="">${t('backNo')}</option><option value="1">${t('backYes')}</option></select>${pinField('pin','returns')}
+  <label for="how">${t('refundBy')}</label><select id="how">${hows.map(h=>`<option value="${h}">${t(h==='credit'?'offCredit':h)}</option>`).join('')}</select><label for="why">${t('reason')}</label><select id="why">${['damaged','expiredItem','wrongItem','changedMind'].map(r=>`<option value="${r}">${t(r)}</option>`).join('')}</select><label for="back">${t('putBack')}</label><select id="back"><option value="">${t('backNo')}</option><option value="1">${t('backYes')}</option></select><div id="pinBox"><label for="pin">${t('mpin')}</label><input id="pin" class="pin" autocomplete="off" inputmode="numeric"></div>
   <div class="big" style="margin:12px 0 0"><span>${t('refund')}</span><span class="num" id="ref"></span></div><p id="split"></p>${foot(t('giveRefund'))}`);
-  const inputs=[...dlg.querySelectorAll('[data-ret]')];let now,amt=0,parts=[];
+  const inputs=[...dlg.querySelectorAll('[data-ret]')];let now,amt=0,parts=[],boss2=false; // boss2 = cash is given although the shop's rule is a credit note
   const calc=()=>{
     now=inputs.map((e,i)=>{const v=e.value.trim();if(!v)return 0;const q=s.lines[i].p.kg?Math.round(number(v)*1000):/^\d+$/.test(v)?+v*step(s.lines[i]):NaN;return q>=0&&q<=left[i]?q:NaN});
     const ok=now.every(q=>!isNaN(q));amt=ok?val(gone.map((q,i)=>q+now[i]))-val(gone):0;
-    const how=$('#how').value,credit=how==='credit'?Math.min(amt,creditCap):Math.max(0,amt-(s.total-returnsOf(s).reduce((n,r)=>n+r.total,0)-creditCap));
-    parts=[{how:'credit',amt:credit},{how:how==='credit'?'cash':how,amt:amt-credit}].filter(p=>p.amt>0);
-    $('#ref').textContent=rs(amt);$('#split').textContent=parts.length>1?parts.map(p=>`${t(p.how==='credit'?'offCredit':p.how)}: ${rs(p.amt)}`).join(' · '):'';$('#err').textContent='';return ok;
+    const how=$('#how').value,free=Math.max(0,s.total-returnsOf(s).reduce((n,r)=>n+r.total,0)-creditCap-noteCap); // free = what may be given as money
+    let credit=0,cn=0,money=0;
+    if(how==='credit'){credit=Math.min(amt,creditCap);const rest=amt-credit;money=noteRule?0:Math.min(rest,free);cn=rest-money}
+    else if(how==='cnote'){cn=Math.min(amt,free+noteCap);credit=amt-cn}
+    else{money=Math.min(amt,free);cn=Math.min(amt-money,noteCap);credit=amt-money-cn}
+    parts=[{how:'credit',amt:credit},{how:'cnote',amt:cn},{how:how==='card'?'card':'cash',amt:money}].filter(p=>p.amt>0);
+    boss2=noteRule&&money>0&&user.role==='cashier';$('#pinBox').hidden=can(user,'returns')&&!boss2;$('#ok').textContent=t(cn&&!money&&!credit?'giveNote':'giveRefund');
+    $('#ref').textContent=rs(amt);$('#split').textContent=parts.length>1||parts[0]&&parts[0].how!==how?parts.map(p=>`${t(p.how==='credit'?'offCredit':p.how)}: ${rs(p.amt)}`).join(' · '):'';$('#err').textContent='';return ok;
   };
-  inputs.forEach(e=>e.oninput=calc);$('#how').onchange=calc;$('#why').onchange=()=>$('#back').value=['wrongItem','changedMind'].includes($('#why').value)?'1':'';calc();inputs.find(e=>!e.disabled).focus();
+  inputs.forEach(e=>e.oninput=calc);$('#how').onchange=calc;$('#why').onchange=()=>{const keep=['wrongItem','changedMind'].includes($('#why').value);$('#back').value=keep?'1':'';if(noteRule){for(const o of $('#how').options)if(['cash','card'].includes(o.value))o.disabled=keep;if(keep&&['cash','card'].includes($('#how').value))$('#how').value='cnote'}calc()};calc();inputs.find(e=>!e.disabled).focus();
   dlg.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const i=+b.dataset.all;inputs[i].value=s.lines[i].p.kg?(left[i]/1000).toFixed(3):left[i]/step(s.lines[i]);calc();inputs[i].focus()});
   $('#ok').onclick=()=>{
     if(!calc())return err('tooMany');
     if(!now.some(q=>q))return err('noneChosen');
-    const okBy=approver(u=>can(u,'returns'),$('#pin')?.value.trim());if(!okBy){$('#pin').focus();return err('badPin')}
+    const okBy=approver(u=>can(u,'returns')&&(!boss2||u.role!=='cashier'),$('#pin').value.trim());if(!okBy){$('#pin').focus();return err('badPin')}
     const c=parts.find(p=>p.how==='credit');if(c)cust.owes-=c.amt;
+    const cp=parts.find(p=>p.how==='cnote'),made=cp&&newNote(cp.amt,s.who?{who:s.who}:{});if(cp)cp.note=made.id;
     const r=record('return',{ref:s.id,lines:s.lines.map((l,i)=>({p:l.p,q:now[i],i})).filter(l=>l.q),pct:s.pct,total:amt,pays:parts,reason:$('#why').value,okBy:okBy.id,...(s.who?{who:s.who,cid:s.cid}:{})});
+    if(made)made.ref=r.id;
     r.lines.forEach(l=>{const p=byId(l.p.id);if(!p||p.kg!==l.p.kg)return;if($('#back').value){putBack(p,l.q,s.lines[l.i].from);if(on('stock'))log(p,'back',l.q,{ref:r.id,...soldBox(l)})}else log(p,'thrown',0,{ref:r.id,reason:r.reason,lost:l.q,cost:Math.round((p.cost||0)*l.q/(p.kg?1000:1))})});save();
     doneBox(r,t('returnDone'));
   };
@@ -890,14 +951,14 @@ function payCredit(c){
 }
 // ---- menu (F8) ----
 function menuBox(){
-  const jobs=[['findBill',()=>billsBox()],['returnItems',()=>billsBox(true)],['creditPay',creditBox],['cashMove',()=>need('cashMove',cashBox)],['lock',lock],['endDay',()=>need('endDay',endBox)],['products',()=>openView('products')],['stock',()=>openView('stock')],['customers',()=>openView('customers')],['suppliers',()=>openView('suppliers')],['reports',()=>openView('reports')],['settings',()=>openView('settings')],['reset',resetBox],['dash',goDash],['orders',()=>openView('orders')],['expenses',()=>openView('expenses')]],order=[0,1,2,3,4,5,6,7,8,9,14,15,10,11,12,13],alerts={stock:P.filter(isLow).length+soon().length+toCount().length,customers:db.customers.filter(isLate).length,suppliers:db.suppliers.filter(isDue).length};
-  show(`<h3>${t('menu')}</h3><div class="menu">${order.map(i=>[jobs[i][0],i]).filter(([k,i])=>k==='dash'?isAdmin():k==='creditPay'?shown('customers'):i<6||k==='reset'||!isAdmin()&&shown(k)&&can(user,k)).map(([k,i])=>`<button data-job="${i}"><span class="sc num">${i<10?(i+1)%10:{reports:'R',settings:'S',dash:'D',orders:'O',expenses:'E'}[k]||'·'}</span>${t(k)}${alerts[k]?` <span class="bdg a">${alerts[k]}</span>`:''}</button>`).join('')}</div><div class="err" id="err" role="alert"></div><div class="foot"><button data-close>${t('close')}</button></div>`);
+  const jobs=[['findBill',()=>billsBox()],['returnItems',()=>billsBox(true)],['creditPay',creditBox],['cashMove',()=>need('cashMove',cashBox)],['lock',lock],['endDay',()=>need('endDay',endBox)],['products',()=>openView('products')],['stock',()=>openView('stock')],['customers',()=>openView('customers')],['suppliers',()=>openView('suppliers')],['reports',()=>openView('reports')],['settings',()=>openView('settings')],['reset',resetBox],['dash',goDash],['orders',()=>openView('orders')],['expenses',()=>openView('expenses')],['cnotes',cnotesBox]],order=[0,1,2,16,3,4,5,6,7,8,9,14,15,10,11,12,13],alerts={stock:P.filter(isLow).length+soon().length+toCount().length,customers:db.customers.filter(isLate).length,suppliers:db.suppliers.filter(isDue).length};
+  show(`<h3>${t('menu')}</h3><div class="menu">${order.map(i=>[jobs[i][0],i]).filter(([k,i])=>k==='dash'?isAdmin():k==='creditPay'?shown('customers'):k==='cnotes'?on('cnote')||db.cnotes.length>0:i<6||k==='reset'||!isAdmin()&&shown(k)&&can(user,k)).map(([k,i])=>`<button data-job="${i}"><span class="sc num">${i<10?(i+1)%10:{reports:'R',settings:'S',dash:'D',orders:'O',expenses:'E',cnotes:'N'}[k]||'·'}</span>${t(k)}${alerts[k]?` <span class="bdg a">${alerts[k]}</span>`:''}</button>`).join('')}</div><div class="err" id="err" role="alert"></div><div class="foot"><button data-close>${t('close')}</button></div>`);
   const b=[...dlg.querySelectorAll('[data-job]')];b[0].focus();
   b.forEach(e=>e.onclick=()=>jobs[e.dataset.job][1]());const press=i=>b.find(e=>+e.dataset.job===i)?.click();
   dlg.onkeydown=e=>{
     const d={ArrowUp:-1,ArrowDown:1}[e.key];
     if(d){e.preventDefault();b[(b.indexOf(document.activeElement)+d+b.length)%b.length].focus()}
-    else if(['KeyR','KeyS','KeyD','KeyO','KeyE'].includes(e.code)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();press({KeyR:10,KeyS:11,KeyD:13,KeyO:14,KeyE:15}[e.code])}
+    else if(['KeyR','KeyS','KeyD','KeyO','KeyE','KeyN'].includes(e.code)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();press({KeyR:10,KeyS:11,KeyD:13,KeyO:14,KeyE:15,KeyN:16}[e.code])}
     else if(/^\d$/.test(e.key))setTimeout(()=>{if(run===e.key&&b[0].isConnected)press((+e.key+9)%10)},70); // wait: a scan also starts with a digit
   };
 }
@@ -1527,7 +1588,7 @@ function period(per=rper){
 // share a bill's discount over its lines so the lines always add up to the bill
 function shares(s){const g=sumLines(s.lines);let run=0,done=0;return s.lines.map(l=>{run+=lineAmt(l);const v=(g?Math.round(run*s.total/g):0)-done;done+=v;return v})}
 function report(from,to){
-  const old=pastData(),inside=x=>{const d=dayOf(x);return d>=from&&d<=to},all=[...old.sales,...db.sales].filter(inside),R={from,to,all,bills:0,gross:0,discount:0,returns:0,refunds:0,net:0,cost:0,noCost:new Set(),pay:{cash:0,card:0,qr:0,credit:0},users:{},items:new Map(),losses:[],cash:[]};
+  const old=pastData(),inside=x=>{const d=dayOf(x);return d>=from&&d<=to},all=[...old.sales,...db.sales].filter(inside),R={from,to,all,bills:0,gross:0,discount:0,returns:0,refunds:0,net:0,cost:0,noCost:new Set(),pay:{cash:0,card:0,qr:0,credit:0,cnote:0},users:{},items:new Map(),losses:[],cash:[]};
   for(const s of all){
     if(s.type==='credit')continue;
     const sg=s.type==='sale'?1:-1,part=shares(s),ref=s.ref&&db.sales.find(x=>x.id===s.ref);
@@ -1592,7 +1653,7 @@ const stockCost=p=>Math.round(batchesOf(p).reduce((n,b)=>n+(b.cost||p.cost||0)*b
 const nowMoney=()=>({cost:P.reduce((n,p)=>n+stockCost(p),0),sell:P.reduce((n,p)=>n+(twoPrices(p)&&stockOf(p)>0?batchesOf(p).reduce((a,b)=>a+b.left*batchPrice(p,b),0)-(db.over[p.id]||0)*p.price:Math.round(Math.max(0,stockOf(p))*p.price/unitOf(p))),0),exp:soon().reduce((n,b)=>{const p=byId(b.pid);return n+Math.round((b.cost||p.cost||0)*b.left/unitOf(p))},0),cust:db.customers.reduce((n,c)=>n+c.owes,0),late:db.customers.filter(isLate).reduce((n,c)=>n+c.owes,0),sup:db.suppliers.reduce((n,s)=>n+Math.max(0,supOwes(s)),0)});
 const lossGroups=R=>{const g={};R.losses.forEach(x=>g[x.k]=(g[x.k]||0)+x.cost);return Object.entries(g).sort((a,b)=>b[1]-a[1])};
 const catGroups=R=>CATS.slice(2).map(c=>[c,R.list.filter(i=>i.p.cat===c).reduce((n,i)=>[n[0]+i.amt,n[1]+i.profit],[0,0])]).filter(x=>x[1][0]).sort((a,b)=>b[1][0]-a[1][0]);
-const rtabs=()=>['sum','items','loss',...(['stock','customers','suppliers'].some(shown)?['now']:[])];
+const rtabs=()=>['sum','items','loss',...(['stock','customers','suppliers'].some(shown)||noteOn()?['now']:[])];
 const byExp=R=>{const g={};R.exps.forEach(x=>g[x.dir+x.cat]={k:x.cat,dir:x.dir,amt:(g[x.dir+x.cat]?.amt||0)+x.amt});return Object.values(g).sort((a,b)=>a.dir===b.dir?b.amt-a.amt:a.dir==='out'?-1:1)};
 function drawReports(){
   const [from,to]=period();
@@ -1620,7 +1681,7 @@ function drawReports(){
     h=`<div class="kpis">${tile('losses',lossy(R.loss),t('atCost'))}${tile('cashDiff',minus(d),`${R.cash.length} ${t('daysClosed')}`,d<0?'bad':'')}</div><div class="cards">${card('lossWhy',table(['',t('atCost')],lossGroups(R).map(([k,v])=>[t(k),lossy(v)]),[t('total'),lossy(R.loss)]))}${card('cashDays',table([t('when'),t('closedBy'),t('difference')],[...bad].reverse().map(x=>[showDay(dayOf(x)),uname(x.by),`<span class="${x.diff<0?'mout':'min'}">${t(x.diff<0?'missing':'extra')} ${rs(Math.abs(x.diff))}</span>`]),[t('total'),'',tint(d)]))}</div>${card('lossList',table([t('item'),t('when'),t('reason'),t('qty'),t('atCost')],[...R.losses].reverse().map(x=>[`${x.p.pic} ${name(x.p)}`,showDay(dayOf(x)),t(x.k),qtyText(x),lossy(x.cost)])))}`;
   }else{
     const m=nowMoney(),go=(v,n)=>!shown(v)?'':`<button data-rgo="${v}">${t(v)}${n?` <span class="bdg a">${n}</span>`:''}</button>`;
-    h=`<div class="kpis">${on('stock')?tile('stockValue',rs(m.cost),`${t('ifSold')}: ${rs(m.sell)}`):''}${on('expiry')?tile('tab_exp',rs(m.exp),t('atCost'),m.exp?'bad':''):''}${shown('customers')?tile('custOwe',rs(m.cust),`${t('ctab_late')}: ${rs(m.late)}`):''}${shown('suppliers')?tile('youOwe',rs(m.sup),`${t('stab_late')}: ${db.suppliers.filter(isDue).length}`):''}</div>${card('needsWork',`<div class="menu two">${go('stock',P.filter(isLow).length+soon().length)}${go('customers',db.customers.filter(isLate).length)}${go('suppliers',db.suppliers.filter(isDue).length)}${go('products',0)}</div>`)}`;
+    h=`<div class="kpis">${on('stock')?tile('stockValue',rs(m.cost),`${t('ifSold')}: ${rs(m.sell)}`):''}${on('expiry')?tile('tab_exp',rs(m.exp),t('atCost'),m.exp?'bad':''):''}${shown('customers')?tile('custOwe',rs(m.cust),`${t('ctab_late')}: ${rs(m.late)}`):''}${shown('suppliers')?tile('youOwe',rs(m.sup),`${t('stab_late')}: ${db.suppliers.filter(isDue).length}`):''}${noteOn()?tile('notesOpen',rs(noteOpen()),`${db.cnotes.filter(n=>n.left).length} ${t('cnotes')}`):''}</div>${card('needsWork',`<div class="menu two">${go('stock',P.filter(isLow).length+soon().length)}${go('customers',db.customers.filter(isLate).length)}${go('suppliers',db.suppliers.filter(isDue).length)}${go('products',0)}</div>`)}`;
   }
   $('#rbody').innerHTML=h;
 }
@@ -1888,7 +1949,8 @@ const freshPaper=()=>({en:'',si:'',addr:true,cashier:true,lang:'screen',width:80
 function loadSettings(){
   users.splice(0,users.length,...(db.users||JSON.parse(sampleUsers)));
   db.shop??={en:'',si:'',addr:'',phone:'',reg:''};db.paper??=freshPaper();db.rules??=freshRules();for(const k of ['orders','expenses'])db.rules.perms.manager[k]??=true;setPaper();
-  if(db.feat&&db.feat.sellbox===undefined)db.feat.sellbox=ALLF.every(k=>k==='sellbox'||db.feat[k]!==false); // an older saved choice stays as it was
+  if(db.feat&&db.feat.sellbox===undefined)db.feat.sellbox=ALLF.every(k=>k==='sellbox'||db.feat[k]!==false);
+  if(db.feat&&db.feat.cnote===undefined)db.feat.cnote=ALLF.every(k=>db.feat[k]!==false);db.rules.refund??='choose'; // an older saved choice stays as it was
   db.feat={...Object.fromEntries(ALLF.map(k=>[k,true])),...db.feat};db.recount??={};db.exp??=[];db.no.exp??=1;
   P.forEach(p=>{if(p.sup===undefined)p.sup=[101,102,103,104].includes(p.id)?1:[105,106].includes(p.id)?2:p.id<=23?{veg:3,dry:1,home:1,dairy:2,drinks:2}[p.cat]??null:null}); // sample suppliers
   P.forEach(p=>{if(p.sups===undefined){p.sups=p.sup&&p.cost?{[p.sup]:{cost:p.cost,at:null}}:{};const o={13:3,14:1,18:1,101:2,102:2}[p.id];if(o&&o!==p.sup&&p.cost)p.sups[o]={cost:Math.round(p.cost*(p.id===102?1.03:.95)/50)*50,at:null}}}); // a second sample supplier
@@ -1913,7 +1975,7 @@ function drawSettings(){
   if(ttab==='shop')h=`<div class="set2"><div class="card setForm">${f('shop.en','shopEn',s.en,40,T.en.shop)}${f('shop.si','shopSi',s.si,40,T.si.shop)}${f('shop.addr','address',s.addr,80)}${f('shop.phone','shopPhone',s.phone,40)}${f('shop.reg','regNo',s.reg,40)}<p class="hint">${t('autoSave')}</p></div><div class="card"><h3>${t('preview')}</h3><div id="preview"></div></div></div>`;
   if(ttab==='feat'){
     const same=k=>ALLF.every(f=>on(f)===PRESETS[k].includes(f));
-    h=`<div class="card"><h3>${t('quickSet')}</h3><p class="hint" style="margin:0 0 10px">${t('quickHelp')}</p><div class="presets">${Object.keys(PRESETS).map(k=>`<button data-preset="${k}" aria-pressed="${same(k)}">${t('pre_'+k)}<small>${t('pred_'+k)}</small></button>`).join('')}</div></div><p class="hint" style="margin:12px 0">${t('featHelp')}</p><div class="set2">${[0,2].map(i=>`<div style="display:grid;gap:12px">${FEATS.slice(i,i+2).map(([g,l])=>card(g,l.map(k=>`<label class="feat"><span><b>${t('f_'+k)}</b><small>${t('fd_'+k)}</small>${NEEDS[k]&&!on(NEEDS[k])?`<small class="need">${t('needsOther')}: ${t('f_'+NEEDS[k])}</small>`:''}</span><input type="checkbox" role="switch" class="sw" data-feat="${k}" ${on(k)?'checked':''}></label>`).join(''))).join('')}</div>`).join('')}</div><p class="hint" style="margin:12px 0"><b>${t('alwaysOn')}:</b> ${t('alwaysList')}</p>`;
+    h=`<div class="card"><h3>${t('quickSet')}</h3><p class="hint" style="margin:0 0 10px">${t('quickHelp')}</p><div class="presets">${Object.keys(PRESETS).map(k=>`<button data-preset="${k}" aria-pressed="${same(k)}">${t('pre_'+k)}<small>${t('pred_'+k)}</small></button>`).join('')}</div></div><p class="hint" style="margin:12px 0">${t('featHelp')}</p><div class="set2">${[0,2].map(i=>`<div style="display:grid;gap:12px">${FEATS.slice(i,i+2).map(([g,l])=>card(g,l.map(k=>`<label class="feat"><span><b>${t('f_'+k)}</b><small>${t('fd_'+k)}</small>${NEEDS[k]&&!on(NEEDS[k])?`<small class="need">${t('needsOther')}: ${t('f_'+NEEDS[k])}</small>`:''}</span><input type="checkbox" role="switch" class="sw" data-feat="${k}" ${on(k)?'checked':''}></label>${k==='cnote'&&on(k)?`<div class="frule">${pick('rules.refund','refundRule',['choose','note'].map(x=>[x,t('rr_'+x)]),r.refund)}</div>`:''}`).join(''))).join('')}</div>`).join('')}</div><p class="hint" style="margin:12px 0"><b>${t('alwaysOn')}:</b> ${t('alwaysList')}</p>`;
   }
   if(ttab==='paper')h=`<div class="set2"><div class="card setForm">${area('paper.en','footEn',p.en)}${area('paper.si','footSi',p.si)}${pick('paper.lang','paperLang',[['screen',t('sameAsScreen')],['en','English'],['si','සිංහල']],p.lang)}${pick('paper.width','paperWidth',[[80,'80 mm'],[58,'58 mm']],p.width)}${pick('paper.addr','showAddr',yes,p.addr?1:'')}${pick('paper.cashier','showCashier',yes,p.cashier?1:'')}<p class="hint">${t('autoSave')}</p></div><div class="card"><h3>${t('preview')}</h3><div id="preview"></div></div></div>`;
   if(ttab==='staff')h=`<div class="card"><button class="primary" id="tadd">+ ${t('addStaff')}</button>${users.map(u=>`<div class="staff ${u.off?'off':''}"><span><b>${uname(u.id)}</b>${u.off?` <span class="tag">${t('notWorking')}</span>`:''}<br><small>${t('role_'+u.role)}</small></span><button data-staff="${u.id}">${t('edit')}</button></div>`).join('')}</div>`;
@@ -1931,6 +1993,7 @@ function setFeats(change,key){
   if(!key){if(up.length)say.push(`<b>${t('willOn')}:</b> ${names(up)}`);if(down.length)say.push(`<b>${t('willOff')}:</b> ${names(down)}`)}
   else{const more=[...up,...down].filter(k=>k!==key);if(more.length)say.push(`<b>${t(up.length?'alsoOn':'alsoOff')}:</b> ${names(more)}`)}
   if(down.includes('credit')&&oweUs())say.push(`${t('offCredit2')} <b>${rs(oweUs())}</b>. ${t('offCredit3')}`);
+  if(down.includes('cnote')&&noteOpen())say.push(`${t('offNotes')}: <b>${rs(noteOpen())}</b>. ${t('offNotes2')}`);
   if(down.includes('suppliers')&&weOwe())say.push(`${t('offSup2')} <b>${rs(weOwe())}</b>. ${t('offSup3')}`);
   if(down.includes('weight')&&kg)say.push(`${t('offWeight')} <b>${kg}</b>`);
   if(down.includes('stock'))say.push(t('offStock'));
@@ -1999,7 +2062,7 @@ const fresh=()=>({no:{sale:1,return:1,credit:1,shift:1,loose:122,bar:1019},sales
 let db=fresh(),pays=[],user=null;
 const pack=a=>a.map(l=>l.z?[l.p.id,l.q,l.pr,l.z,l.pp??null]:l.pr!==undefined?[l.p.id,l.q,l.pr]:[l.p.id,l.q]),unpack=a=>a.map(([id,q,pr,z,pp])=>({p:P.find(p=>p.id===id),q,...(pr!=null?{pr}:{}),...(z?{z}:{}),...(pp!=null?{pp}:{})})).filter(l=>l.p);
 const samples=JSON.stringify(P);
-function loadProducts(){db.no.loose??=122;db.no.bar??=1013;P.splice(0,P.length,...(db.products||JSON.parse(samples)));if(!db.batches)sampleStock();if(!db.groups)addGroups();P.forEach(p=>{if(p.box===undefined){p.box=sampleBox[p.id]||null;p.boxCode=p.id===101?ean('200000009101'):''}if(p.boxPrice===undefined||p.boxPrice===null&&!db.boxPrices){const b=sampleBoxPrice[p.id];p.boxPrice=b&&p.box===sampleBox[p.id]&&b<=p.price*p.box&&b>(p.cost||0)*p.box?b:null}});db.boxPrices=true; // the sample prices are filled in once
+function loadProducts(){db.no.loose??=122;db.no.bar??=1013;db.cnotes??=[];db.no.cnote??=1;P.splice(0,P.length,...(db.products||JSON.parse(samples)));if(!db.batches)sampleStock();if(!db.groups)addGroups();P.forEach(p=>{if(p.box===undefined){p.box=sampleBox[p.id]||null;p.boxCode=p.id===101?ean('200000009101'):''}if(p.boxPrice===undefined||p.boxPrice===null&&!db.boxPrices){const b=sampleBoxPrice[p.id];p.boxPrice=b&&p.box===sampleBox[p.id]&&b<=p.price*p.box&&b>(p.cost||0)*p.box?b:null}});db.boxPrices=true; // the sample prices are filled in once
   loadPeople();db.pastDay??=isoDay();db.no.user??=1;loadSettings()}
 function addGroups(){ // also brings the sample groups to data saved by an older version
   db.groups=JSON.parse(JSON.stringify(sampleGroups));db.no.group=3;
@@ -2010,9 +2073,9 @@ function addGroups(){ // also brings the sample groups to data saved by an older
     const i=P.findIndex(x=>x.id===after);P.splice(i<0?P.length:i+1,0,p);sampleBatches(p);
   });
 }
-function save(){Object.assign(db,{products:P,users,lang,pct,open:pack(lines),held:held.map(h=>({...h,lines:pack(h.lines)}))});try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}}
+function save(){Object.assign(db,{products:P,users,lang,pct,open:pack(lines),openNotes:bn,held:held.map(h=>({...h,lines:pack(h.lines)}))});try{localStorage.setItem(KEY,JSON.stringify(db))}catch{}}
 try{db=JSON.parse(localStorage.getItem(KEY))||db}catch{}
-loadProducts();lang=db.lang;pct=db.pct;lines=unpack(db.open);held=db.held.map(h=>({...h,lines:unpack(h.lines)}));
+loadProducts();lang=db.lang;pct=db.pct;lines=unpack(db.open);held=db.held.map(h=>({...h,lines:unpack(h.lines)}));bn=db.openNotes||[];
 draw();gate();
 </script>
 </body>
