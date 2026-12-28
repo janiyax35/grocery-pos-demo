@@ -108,6 +108,20 @@ dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);b
 @media(max-width:800px){.prow{grid-template-columns:36px 52px minmax(0,1fr) auto;padding:8px}.prow .grip,.prow>[data-pedit]{display:none}.prow .mv{grid-column:3/-1;justify-content:flex-end}#owner,#stockView,#people,#reports,#settings,#dash,#orders,#expenses{padding:12px}.menu.screens button{min-height:60px;padding:8px 10px;gap:8px}.set2{grid-template-columns:minmax(0,1fr)}#reports h2{flex:1}.kpis,.cards{grid-template-columns:minmax(0,1fr)}.card{padding:12px;overflow-x:auto}.kpi b{font-size:23px}.rt{font-size:13px}.rt th{font-size:12px}.rt th,.rt td{padding:6px 2px}.bars{left:52px}.arow{grid-template-columns:minmax(0,1fr) auto}.arow .bdg{grid-row:2;grid-column:1;justify-self:start}.arow>span:empty{display:none}.arow>button{grid-column:2}.srow{grid-template-columns:36px 52px minmax(0,1fr) auto}.srow .bdg{grid-column:3;justify-self:start}.srow>.pr{grid-row:1;grid-column:4}.srow>button{grid-column:4}#pcats{flex-wrap:nowrap;overflow-x:auto}#pcats button{flex:none}.form{grid-template-columns:1fr 1fr;gap:0 8px}.hint,#cats .step{display:none}body{display:block;overflow:auto;height:auto;padding-bottom:210px}main{display:block}header{flex-wrap:wrap;padding:10px 12px}header .sp{display:none}.shop{height:auto;padding:12px}#grid{height:46vh;flex:none;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}#cats{flex-wrap:nowrap;overflow-x:auto}#cats button{flex:none}#search{font-size:16px}.bill{border-left:0}.empty{padding:20px}
 .tot{position:fixed;left:0;right:0;bottom:0;background:var(--card);padding:8px 12px 12px;z-index:2}.big{margin:0 0 6px}.big span:last-child{font-size:28px}.acts button{padding:4px}#pay{min-height:52px;font-size:20px}dialog{padding:16px}.keys{margin:6px 0;gap:6px}.rowsBal{min-height:46px}#toast{width:90vw}}
 @media print{@page{size:80mm auto;margin:3mm}body{display:block;height:auto;overflow:visible;background:#fff}header,main,#owner,#stockView,#people,#reports,#settings,#dash,#orders,#expenses,#toast,.noprint{display:none!important}dialog{position:static;padding:0;margin:0;width:auto;max-height:none;overflow:visible}#receipt{border:0;max-height:none;margin:0;padding:0;overflow:visible}}
+#shade,#sideBtn{display:none}.adm .ohead>[id$=back]{display:none}
+#side{background:var(--ink);color:#fff;padding:14px 10px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;min-height:0}
+#side .top{padding:2px 10px 10px;display:grid;gap:4px;justify-items:start;overflow-wrap:anywhere}#side .top b{font-size:18px}#side .top small{font-size:15px}
+[lang=si] #side button{font-size:14px}
+#side button{display:flex;align-items:center;gap:7px;width:100%;min-height:44px;padding:5px 10px;font-size:15px;background:transparent;border-color:transparent;color:#fff;text-align:left;line-height:1.2;flex:none}
+#side button:hover{border-color:#55635a}#side [aria-current]{background:var(--brand)}#side .pic{font-size:20px;width:26px;text-align:center;flex:none}#side .nm{flex:1;min-width:0}
+#side .bdg{color:var(--ink);padding:2px 8px}#side .key{font-size:12px;border:1px solid #55635a;border-radius:5px;padding:0 6px;color:#c4cfc8;font-weight:400}#side .tipKey{color:#c4cfc8;font-size:13px;padding:0 10px 6px}
+#side .sp{flex:1;min-height:8px}#side #dcounter{background:#fff;color:var(--brand)}#side #dcounter .key{color:var(--soft);border-color:var(--line)}
+#dday{color:var(--soft);font-weight:600}.kpi.go{text-align:left;font-weight:400;line-height:1.35;align-content:start}.kpi.go b{font-weight:700}.cgo{display:none}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}.dgrid>div{display:grid;gap:12px;min-width:0}.dgrid figure{margin:0}#dash .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}#dash .kpi{padding:11px 14px;align-content:start}#dash .kpi b{font-size:23px;overflow-wrap:anywhere}
+@media(min-width:1001px){body.adm{grid-template:minmax(0,1fr)/256px minmax(0,1fr)}.adm header{display:none}}
+@media(max-width:1000px){.adm #sideBtn{display:block;padding:0 14px;font-size:20px}#side{display:none;position:fixed;inset:0 auto 0 0;width:min(290px,84vw);z-index:6}.sideOpen #side{display:flex}.sideOpen #shade{display:block;position:fixed;inset:0;background:#000a;z-index:5}.adm .cgo{display:block;margin-left:auto}.dgrid{grid-template-columns:minmax(0,1fr)}#dash .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){#dash .kpis{gap:8px}#dash .kpi{padding:10px}#dash .kpi b{font-size:19px}#dash .kpi small{font-size:12px}}
+@media print{#side,#shade{display:none!important}}
 .pick{height:46px;border:2px solid var(--brand);border-radius:10px;padding:0 12px;background:#fff;max-width:100%}
 .tabsG{display:flex;gap:6px;flex-wrap:wrap}.tabsG button{padding:8px 11px}.tabsG [aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
 .feat{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}.feat:last-child{border-bottom:0}.feat small{color:var(--soft);display:block}.feat .need{color:var(--ink);font-weight:600}
@@ -126,12 +140,13 @@ dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);b
 </head>
 <body>
 <header>
-  <b id="shopName"></b><span class="tag" data-t="proto"></span><span class="sp"></span>
+  <button id="sideBtn">☰</button><b id="shopName"></b><span class="tag" data-t="proto"></span><span class="sp"></span>
   <span id="who"></span>
   <button id="menuBtn"></button>
   <button id="heldBtn"></button>
   <button id="lang"></button>
 </header>
+<nav id="side" hidden></nav><div id="shade"></div>
 <main>
   <section class="shop">
     <input id="search" autocomplete="off" spellcheck="false">
@@ -156,7 +171,7 @@ dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);b
   </section>
 </main>
 <section id="dash" hidden>
-  <div class="ohead"><h2 id="dtitle"></h2><span class="sp"></span><button id="dlock"></button><button id="dcounter" class="primary"></button></div>
+  <div class="ohead"><h2 id="dtitle"></h2><span class="sp"></span><b id="dday"></b></div>
   <div id="dbody"></div>
 </section>
 <section id="owner" hidden>
@@ -256,6 +271,8 @@ Object.assign(T.en,{"f_boxes":"Buying by the box","fd_boxes":"Enter deliveries a
 Object.assign(T.si,{"f_boxes":"පෙට්ටි වශයෙන් මිලදී ගැනීම","fd_boxes":"ලැබෙන භාණ්ඩ සහ ඇණවුම් පෙට්ටි වලින් ඇතුළත් කරන්න. උදා: පෙට්ටි 1 = පැකට් 24.","boxW":"පෙට්ටි","boxW1":"පෙට්ටිය","packW":"පැකට්","boxesIn":"පෙට්ටි ගණන","boxSize":"පෙට්ටියක පැකට් ගණන","extraPacks":"අමතර පැකට්","boxSizeOpt":"පෙට්ටියක පැකට් ගණන (අවශ්‍ය නම්)","boxCodeOpt":"පෙට්ටියේ බාර්කෝඩ් (අවශ්‍ය නම්)","buyBox":"පෙට්ටි වශයෙන් ගත්තාද? පෙට්ටි ගණන ලියන්න","perBox":"පෙට්ටි 1කට","perPack":"පැකට් 1කට","packCost":"එක් පැකට්ටුවක ගැනුම් මිල","badBoxSize":"පෙට්ටියක පැකට් ගණන 2 සිට 999 දක්වා පූර්ණ සංඛ්‍යාවක් විය යුතුය.","boxSell":"මෙය සම්පූර්ණ පෙට්ටියේ බාර්කෝඩ් එකයි. එක් පැකට්ටුවක් ස්කෑන් කරන්න.","unitSwap":"පෙට්ටි සහ පැකට් අතර මාරු කරන්න"});
 Object.assign(T.en,{"f_sellbox":"Selling by the box","fd_sellbox":"Sell a whole box at its own price.","boxPriceOpt":"Price of one box (optional)","boxOf":"box of #","asBox":"Box","toBox":"Change to box","toPack":"Change to pack","noBoxFor":"No box price for this item. Add it in Products.","noBoxPrice":"No selling price for a whole box yet. Scan one pack.","needBoxSize":"First enter the packs in one box.","boxTooLow":"This is not more than the price of one pack. Enter the price of the whole box.","boxOverMrp":"The box price is above the maximum retail price of its packs.","onePackIs":"In a box, one pack is","boxLess":"less than single packs","boxMore":"The box costs more than single packs","boxBelow":"The box price is below cost","boxStays":"Selling price of one box stays","wholeOnly":"A box can only come back whole."});
 Object.assign(T.si,{"f_sellbox":"පෙට්ටි වශයෙන් විකිණීම","fd_sellbox":"සම්පූර්ණ පෙට්ටියක් එයටම වෙන් වූ මිලකට විකුණන්න.","boxPriceOpt":"පෙට්ටියක මිල (අවශ්‍ය නම්)","boxOf":"පැකට් # පෙට්ටිය","asBox":"පෙට්ටිය","toBox":"පෙට්ටියකට මාරු කරන්න","toPack":"පැකට්ටුවකට මාරු කරන්න","noBoxFor":"මෙම භාණ්ඩයට පෙට්ටි මිලක් නැත. භාණ්ඩ තුළ එය එක් කරන්න.","noBoxPrice":"සම්පූර්ණ පෙට්ටියකට විකුණුම් මිලක් තවම නැත. එක් පැකට්ටුවක් ස්කෑන් කරන්න.","needBoxSize":"පළමුව පෙට්ටියක පැකට් ගණන ලියන්න.","boxTooLow":"මෙය එක් පැකට්ටුවක මිලට වඩා වැඩි නැත. සම්පූර්ණ පෙට්ටියේ මිල ලියන්න.","boxOverMrp":"පෙට්ටියේ මිල එහි පැකට්වල උපරිම සිල්ලර මිලට වඩා වැඩිය.","onePackIs":"පෙට්ටියක එක් පැකට්ටුවක්","boxLess":"තනි පැකට්වලට වඩා අඩුයි","boxMore":"පෙට්ටිය තනි පැකට්වලට වඩා මිල වැඩිය","boxBelow":"පෙට්ටියේ මිල ගත් මිලට වඩා අඩුය","boxStays":"පෙට්ටියක විකුණුම් මිල වෙනස් නොවේ","wholeOnly":"පෙට්ටියක් සම්පූර්ණයෙන් පමණක් ආපසු ගත හැක."});
+Object.assign(T.en,{"top5":"Top 5 items","noSalesYet":"No sales yet today, so this is yesterday.","sideHint":"Menu (F8)","altHint":"Alt + key opens a screen","lowItems":"items","allEnough":"Enough stock"});
+Object.assign(T.si,{"top5":"වැඩියෙන්ම විකිණුණු භාණ්ඩ 5","noSalesYet":"අද තවම විකුණුම් නැත. මේ ඊයේ විස්තර.","sideHint":"මෙනුව (F8)","altHint":"Alt + යතුර: තිරය විවෘත කරයි","lowItems":"භාණ්ඩ","allEnough":"තොග ප්‍රමාණවත්"});
 const FEATS=[['g_sell',['weight','discount','hold','groups']],['g_pay',['card','qr','credit']],['g_goods',['stock','expiry','prices','boxes','sellbox','suppliers','orders']],['g_money',['expenses','notes']]],ALLF=FEATS.flatMap(x=>x[1]);
 const NEEDS={expiry:'stock',prices:'stock',boxes:'stock',sellbox:'boxes',suppliers:'stock',orders:'stock'},SIMPLE=['weight','discount','hold'],PRESETS={simple:SIMPLE,standard:[...SIMPLE,'card','qr','credit','stock','expiry','notes','groups','prices','boxes'],full:ALLF};
 const isOn=(f,k)=>!!f[k]&&(!NEEDS[k]||isOn(f,NEEDS[k])),on=k=>isOn(db.feat,k);
@@ -465,7 +482,7 @@ function draw(){
   document.documentElement.lang=lang;armed=false;
   $('main').hidden=view!=='cashier';$('#owner').hidden=view!=='products';$('#stockView').hidden=view!=='stock';$('#people').hidden=!['customers','suppliers'].includes(view);$('#reports').hidden=view!=='reports';$('#settings').hidden=view!=='settings';$('#dash').hidden=view!=='dash';$('#orders').hidden=view!=='orders';$('#expenses').hidden=view!=='expenses';$('#menuBtn').hidden=view!=='cashier';$('#heldBtn').hidden=view!=='cashier'||!on('hold');
   $('#hold').hidden=!on('hold');$('#disc').hidden=!on('discount');$('.acts').style.gridTemplateColumns=`repeat(${1+on('hold')+on('discount')},1fr)`;$('[data-scan=expired]').hidden=!on('expiry');if(!cats().includes(cat))cat='all';
-  if(view==='products')drawProducts();if(view==='stock')drawStock();if(!$('#people').hidden)drawPeople();if(view==='reports')drawReports();if(view==='settings')drawSettings();if(view==='dash')drawDash();if(view==='orders')drawOrders();if(view==='expenses')drawExpenses();$('#shopName').textContent=shopName();
+  if(view==='products')drawProducts();if(view==='stock')drawStock();if(!$('#people').hidden)drawPeople();if(view==='reports')drawReports();if(view==='settings')drawSettings();if(view==='dash')drawDash();if(view==='orders')drawOrders();if(view==='expenses')drawExpenses();$('#shopName').textContent=shopName();drawSide();
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   $('#search').placeholder=t('search');$('#search').setAttribute('aria-label',t('search'));$('#lang').textContent=t('lang');
   $('#who').textContent=home==='dash'&&user?rawName(user.id):t('counter')+(user?' · '+rawName(user.id):'');$('#menuBtn').textContent=t('menu')+' (F8)';
@@ -714,6 +731,7 @@ document.addEventListener('keydown',e=>{
   }else if(e.key.length===1&&!e.ctrlKey&&!e.altKey&&!e.metaKey){if(gap>=50||e.repeat)beforeScan={el:document.activeElement,value:document.activeElement.value};run=!e.repeat&&gap<50?run+e.key:e.key;lastKey=e.timeStamp}
 },true);
 document.addEventListener('keydown',e=>{
+  if(e.key==='F8'&&document.body.classList.contains('adm')){e.preventDefault();if(!dlg.open)openSide();return}
   if(view==='dash')return dashKey(e);
   if(view!=='cashier'){
     if(e.key==='F2')e.preventDefault();
@@ -1548,10 +1566,10 @@ function buckets(R){
   return [...b.values()].sort((a,c)=>a.k<c.k?-1:1).map(x=>({...x,long:long(x.k),short:days===1?x.k:k2(x.k)}));
 }
 const k2=k=>k.length===7?k.slice(5)+'/'+k.slice(2,4):k.slice(8)+'/'+k.slice(5,7);
-function chart(R){
+function chart(R,note=''){
   const b=buckets(R),top=Math.max(...b.map(x=>x.v),1)/100,raw=top/3,pow=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(n=>n*pow).find(n=>n>=raw),max=Math.ceil(top/step-1e-9)*step,every=Math.ceil(b.length/(touch?5:12)),ticks=[];
   for(let v=0;v<=max+step/2;v+=step)ticks.push(v);
-  return `<figure class="card"><figcaption><b>${t(spanDays(R.from,R.to)===1?'byHour':b[0].k.length===7?'byMonth':'byDay')}</b> <small>(${t('rupees')})</small></figcaption><div class="chart" role="img" aria-label="${t('byDay')}: ${rs(R.net)}">${ticks.map(v=>`<span class="tick" style="bottom:${v/max*100}%"><i>${v.toLocaleString()}</i></span>`).join('')}<div class="bars">${b.map((x,i)=>`<div class="col" data-bar="${i}"><span style="height:${Math.max(0,x.v/100/max*100)}%"></span>${i%every?'':`<i>${x.short}</i>`}</div>`).join('')}</div><div class="tip" hidden></div></div>
+  return `<figure class="card"><figcaption><b>${t(spanDays(R.from,R.to)===1?'byHour':b[0].k.length===7?'byMonth':'byDay')}</b> <small>(${t('rupees')})</small></figcaption>${note}<div class="chart" role="img" aria-label="${t('byDay')}: ${rs(R.net)}">${ticks.map(v=>`<span class="tick" style="bottom:${v/max*100}%"><i>${v.toLocaleString()}</i></span>`).join('')}<div class="bars">${b.map((x,i)=>`<div class="col" data-bar="${i}"><span style="height:${Math.max(0,x.v/100/max*100)}%"></span>${i%every?'':`<i>${x.short}</i>`}</div>`).join('')}</div><div class="tip" hidden></div></div>
   <details><summary>${t('asTable')}</summary>${table([t('when'),t('bills'),t('netSales')],b.map(x=>[x.long,x.n,minus(x.v)]))}</details></figure>`;
 }
 // first column text, the rest numbers
@@ -1645,12 +1663,12 @@ $('#reports').addEventListener('keydown',e=>{
   else if(e.target.id==='rperiod'&&/^\d$/.test(e.key))e.preventDefault(); // a scan must not change the period
 });
 const tip=e=>{
-  const c=e.target.closest?.('.col'),box=$('#rbody .tip');if(!box)return;$('#rbody .col.on')?.classList.remove('on');
+  const at=e.currentTarget,c=e.target.closest?.('.col'),box=at.querySelector('.tip');if(!box)return;at.querySelector('.col.on')?.classList.remove('on');
   if(!c){box.hidden=true;return}
-  const x=buckets(report(...period()))[c.dataset.bar];c.classList.add('on');box.innerHTML=`<b>${rs(Math.abs(x.v))}</b><br>${x.long}<br>${t('bills')}: ${x.n}`;box.hidden=false;
+  const x=buckets(report(...(at.id==='dbody'?[dashDay,dashDay]:period())))[c.dataset.bar];c.classList.add('on');box.innerHTML=`<b>${rs(Math.abs(x.v))}</b><br>${x.long}<br>${t('bills')}: ${x.n}`;box.hidden=false;
   const w=c.parentNode.offsetWidth,m=c.offsetLeft+c.offsetWidth/2;box.style.left=Math.max(box.offsetWidth/2,Math.min(w-box.offsetWidth/2,m))+c.parentNode.offsetLeft+'px';
 };
-$('#rbody').addEventListener('pointerover',tip);$('#rbody').addEventListener('click',tip);$('#rbody').addEventListener('pointerleave',tip);
+for(const id of ['#rbody','#dbody'])for(const k of ['pointerover','click','pointerleave'])$(id).addEventListener(k,tip);
 // ---- order list: what to buy, worked out from recent sales, the stock and the lowest and highest levels ----
 let otab='need',oq={},ounit={}, // ounit = items ordered in packs although they come in boxes
   ofil={sup:'all',days:30,cover:7,from:'usual'}; // oq = amounts typed by hand
@@ -1787,37 +1805,80 @@ const isAdmin=()=>!!user&&user.role!=='cashier';
 const backText=()=>home==='dash'?'← '+t('dash'):t('back');
 function goDash(){if(dlg.open)dlg.close();home=view='dash';boss=user.id;draw();toSearch()}
 function goCounter(){home=view='cashier';draw();toSearch();gate()} // asks for the opening cash only if the counter is closed
-const SCREENS=[['products','🏷️','7'],['stock','📦','8'],['customers','👥','9'],['suppliers','🚚','0'],['orders','📝','O'],['expenses','💸','E'],['reports','📊','R'],['settings','⚙️','S']];
+const SCREENS=[['products','🏷️','7'],['stock','📦','8'],['orders','📝','O'],['customers','👥','9'],['suppliers','🚚','0'],['expenses','💸','E'],['reports','📊','R'],['settings','⚙️','S']];
+// the side menu of a manager or owner, on every screen except the counter
+const alerts=()=>({stock:P.filter(isLow).length+soon().length+toCount().length,customers:db.customers.filter(isLate).length,suppliers:db.suppliers.filter(isDue).length});
+const mine=k=>shown(k)&&can(user,k);
+function drawSide(){
+  const adm=isAdmin()&&home==='dash'&&view!=='cashier',c=document.body.classList,n=adm?alerts():{};c.toggle('adm',adm);c.remove('sideOpen');
+  $('#side').hidden=!adm;if(!adm)return;
+  const it=(attr,pic,text,key,k)=>`<button ${attr} ${k===view?'aria-current="page"':''}><span class="pic" aria-hidden="true">${pic}</span><span class="nm">${text}</span>${n[k]?`<span class="bdg a">${n[k]}</span>`:''}${key&&!touch?`<span class="key" aria-hidden="true">${key}</span>`:''}</button>`;
+  $('#side').setAttribute('aria-label',t('menu'));$('#sideBtn').setAttribute('aria-label',t('sideHint'));$('#sideBtn').title=t('sideHint');
+  $('#side').innerHTML=`<div class="top"><b>${esc(shopName())}</b><span class="tag">${t('proto')}</span><small>${uname(user.id)}</small></div>${touch?'':`<div class="tipKey">${t('altHint')}</div>`}${it('data-dgo="dash"','🏠',t('dash'),'D','dash')}${SCREENS.filter(x=>mine(x[0])).map(([k,pic,key])=>it(`data-dgo="${k}"`,pic,t(k),key,k)).join('')}<span class="sp"></span>${it('id="dcounter"','🛒',t(db.shift?'goCounter':'openCounter'),'C')}${it('id="dlock"','🔒',t('lock'),'L')}${it('id="slang"','🌐',t('lang'))}`;
+}
+function goTo(v,tab){
+  if(v===view)document.body.classList.remove('sideOpen');else if(v==='dash')goDash();else openView(v); // the open screen keeps what was typed in it
+  if(tab){stab=atab=tab;draw()}toSearch();
+}
+function openSide(){document.body.classList.add('sideOpen');$('#side [aria-current]')?.focus()}
+$('#sideBtn').onclick=openSide;$('#shade').onclick=()=>document.body.classList.remove('sideOpen');
+$('#side').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='dlock')lock();else if(b.id==='dcounter')goCounter();else if(b.id==='slang')$('#lang').click();else goTo(b.dataset.dgo);
+});
+$('#side').addEventListener('keydown',e=>{ // arrows move in the menu, Enter opens, Escape goes back to the screen
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  const b=[...$('#side').querySelectorAll('button')],d={ArrowUp:-1,ArrowDown:1}[e.key];
+  if(d){e.preventDefault();e.stopPropagation();b[(b.indexOf(document.activeElement)+d+b.length)%b.length].focus()}
+  else if(e.key==='Escape'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();document.body.classList.remove('sideOpen');view==='dash'?$('#dash button')?.focus():toSearch()}
+  else if(view!=='dash'&&e.key.length===1&&e.key!==' '){e.stopPropagation();sideKey(e)}
+});
+const keyBtn=e=>e.code==='KeyC'?$('#dcounter'):e.code==='KeyL'?$('#dlock'):e.code==='KeyD'?$('#side [data-dgo=dash]'):$(`#side [data-dgo="${(SCREENS.find(x=>x[2]===e.key||'Key'+x[2]===e.code||e.altKey&&'Digit'+x[2]===e.code)||[])[0]}"]`);
+// Alt and the key beside the name works on every admin screen, also while typing in a box
+document.addEventListener('keydown',e=>{
+  if(!e.altKey||e.ctrlKey||e.metaKey||e.repeat||!/^(Key|Digit)/.test(e.code)||!document.body.classList.contains('adm'))return;
+  const b=keyBtn(e);if(!b)return;e.preventDefault();e.stopPropagation();if(!dlg.open)b.click();
+},true);
+function sideKey(e){
+  const go=()=>keyBtn(e),at=view;
+  if(/^\d$/.test(e.key))setTimeout(()=>{if(run===e.key&&view===at&&!dlg.open)go()?.click()},70); // a scan also starts with a digit
+  else if(e.code.startsWith('Key')&&go()){e.preventDefault();go().click()}
+  else return false;
+  return true;
+}
+const tileGo=(v,tab,html)=>html.replace('<div class="card kpi"',`<button class="card kpi go" data-dgo="${v}" ${tab?`data-dtab="${tab}"`:''}`).replace(/<\/div>$/,'</button>');
+let dashDay=null; // the day shown in the chart and the top 5
 function drawDash(){
-  const d=isoDay(),y=addDays(d,-1),sh=db.shift,ok=k=>shown(k)&&can(user,k);
-  $('#dtitle').textContent=t('dash');$('#dlock').textContent=t('lock')+' (L)';$('#dcounter').textContent=t(sh?'goCounter':'openCounter')+' (C)';
-  let h='';
-  if(ok('reports')){
-    const R=report(d,d),B=report(y,y),sub=v=>`${t('p_yesterday')}: ${v}`;
-    h+=`<div class="kpis">${tile('salesToday',tint(R.net),sub(minus(B.net)))}${tile(on('expenses')?'profitToday2':'profitToday',tint(R.profit),sub(minus(B.profit)))}${tile('billsToday',R.bills,sub(B.bills))}${tile('cashNow',sh?rs(daySummary(sh).expected):'-',t(sh?'cashNowSub':'closedNow'))}</div>`;
+  const d=isoDay(),y=addDays(d,-1),sh=db.shift,m=nowMoney(),kp=[];let left='',right='';
+  $('#dtitle').textContent=t('dash');$('#dday').textContent=showDay(d);
+  if(mine('reports')){
+    const R=report(d,d),B=report(y,y),sub=v=>`${t('p_yesterday')}: ${v}`,X=R.all.some(s=>s.type!=='credit')?R:B,early=X===B?`<p class="hint">${t('noSalesYet')}</p>`:'';dashDay=X.from;
+    kp.push(tile('salesToday',tint(R.net),sub(minus(B.net))),tile(on('expenses')?'profitToday2':'profitToday',tint(R.profit),sub(minus(B.profit))),tile('billsToday',R.bills,sub(B.bills)),tile('cashNow',sh?rs(daySummary(sh).expected):'-',t(sh?'cashNowSub':'closedNow')));
+    left=chart(X,early);
+    right=card('top5',early+table([t('item'),t('sold'),t('netSales')],[...X.list].filter(x=>x.amt>0).sort((a,b)=>b.amt-a.amt).slice(0,5).map(x=>[`${x.p.pic} ${name(x.p)}`,qtyText({p:x.p,q:x.q}),tint(x.amt)])));
   }
-  h+=`<div class="card state ${sh?'on':''}"><b>${t('counter')}: ${t(sh?'openNow':'closedNow')}</b><span>${sh?`${t('openedBy')} ${uname(sh.by)} · ${when(sh)}${held.length?` · ${t('held')}: ${held.length}`:''}`:t('closedHelp')}</span></div>`;
-  const todo=[['stock','low','tab_low',P.filter(isLow).length],['stock','exp','tab_exp',soon().length],['stock','count','tab_count',toCount().length],['customers','late','ctab_late',db.customers.filter(isLate).length],['suppliers','late','stab_late',db.suppliers.filter(isDue).length]].filter(x=>x[3]&&ok(x[0]));
-  h+=`<div class="cards">${card('attention',todo.map(([v,tab,k,n])=>`<button class="todo" data-dgo="${v}" data-dtab="${tab}"><span><b>${t(v)}</b> · ${t(k)}</span><span class="bdg a">${n}</span></button>`).join('')||`<p>${t('allGood')}</p>`)}${card('needsWork',`<div class="menu two screens">${SCREENS.filter(x=>ok(x[0])).map(([k,pic,key])=>`<button data-dgo="${k}"><span class="pic">${pic}</span>${t(k)}<span class="sc num">${key}</span></button>`).join('')}</div>`)}</div>`;
-  $('#dbody').innerHTML=h+`<button id="dreset">${t('reset')}</button>`;
+  const low=P.filter(isLow).length;
+  if(mine('stock'))kp.push(tileGo('stock','',tile('stockValue',rs(m.cost),`${t('ifSold')}: ${rs(m.sell)}`)),tileGo('stock','low',tile('tab_low',low,t(low?'lowItems':'allEnough'),low?'mout':'')));
+  if(mine('customers'))kp.push(tileGo('customers','',tile('custOwe',tint(m.cust),`${t('ctab_late')}: ${rs(m.late)}`)));
+  if(mine('suppliers'))kp.push(tileGo('suppliers','',tile('youOwe',tint(-m.sup,rs(m.sup)),`${t('stab_late')}: ${db.suppliers.filter(isDue).length}`)));
+  const state=`<div class="card state ${sh?'on':''}"><b>${t('counter')}: ${t(sh?'openNow':'closedNow')}</b><span>${sh?`${t('openedBy')} ${uname(sh.by)} · ${when(sh)}${held.length?` · ${t('held')}: ${held.length}`:''}`:t('closedHelp')}</span><button class="primary cgo">${t(sh?'goCounter':'openCounter')}</button></div>`;
+  const todo=[['stock','low','tab_low',low],['stock','exp','tab_exp',soon().length],['stock','count','tab_count',toCount().length],['customers','late','ctab_late',db.customers.filter(isLate).length],['suppliers','late','stab_late',db.suppliers.filter(isDue).length]].filter(x=>x[3]&&mine(x[0]));
+  const att=card('attention',todo.map(([v,tab,k,n])=>`<button class="todo" data-dgo="${v}" data-dtab="${tab}"><span><b>${t(v)}</b> · ${t(k)}</span><span class="bdg a">${n}</span></button>`).join('')||`<p>${t('allGood')}</p>`);
+  $('#dbody').innerHTML=(kp.length?`<div class="kpis">${kp.join('')}</div>`:'')+(left?`<div class="dgrid"><div>${state}${left}</div><div>${att}${right}</div></div>`:state+att)+`<button id="dreset">${t('reset')}</button>`;
 }
 $('#dash').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.id==='dlock')lock();
-  if(b.id==='dcounter')goCounter();
+  if(b.classList.contains('cgo'))goCounter();
   if(b.id==='dreset')resetBox();
-  if(b.dataset.dgo){openView(b.dataset.dgo);if(b.dataset.dtab){stab=atab=b.dataset.dtab;draw()}}
+  if(b.dataset.dgo)goTo(b.dataset.dgo,b.dataset.dtab);
 });
 function dashKey(e){
   if(dlg.open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
   if(e.key==='F2')e.preventDefault();
-  const go=()=>e.code==='KeyC'?$('#dcounter'):e.code==='KeyL'?$('#dlock'):$(`.screens [data-dgo="${(SCREENS.find(x=>x[2]===e.key||'Key'+x[2]===e.code)||[])[0]}"]`);
-  if(/^\d$/.test(e.key))setTimeout(()=>{if(run===e.key&&view==='dash'&&!dlg.open)go()?.click()},70); // a scan also starts with a digit
-  else if(e.code.startsWith('Key')&&go()){e.preventDefault();go().click()}
-  else{
-    const d={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[e.key],b=[...$('#dash').querySelectorAll('button')];
-    if(d){e.preventDefault();b[(b.indexOf(document.activeElement)+d+b.length)%b.length].focus()}
-  }
+  if(sideKey(e))return;
+  const d={ArrowUp:-1,ArrowDown:1,ArrowRight:1}[e.key],b=[...$('#dash').querySelectorAll('button')];
+  if(d){e.preventDefault();b[(b.indexOf(document.activeElement)+d+b.length)%b.length].focus()}
+  else if(e.key==='ArrowLeft'){e.preventDefault();$('#side [aria-current]').focus()}
 }
 // ---- settings (owner only). Changes are saved as they are typed ----
 let ttab='shop';
