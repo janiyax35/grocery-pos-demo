@@ -115,7 +115,7 @@ dialog input,dialog select{width:100%;height:54px;border:2px solid var(--line);b
 .presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.presets button{text-align:left;padding:10px 12px;overflow-wrap:anywhere}.presets small{display:block;font-weight:400;color:inherit}.presets [aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
 .notes{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;gap:5px 32px;margin:8px 0}.notes label{display:grid;grid-template-columns:52px minmax(0,1fr) 132px;gap:10px;align-items:center;margin:0}.notes label b{text-align:right}.notes input{height:42px;font-size:19px;text-align:center;padding:0 4px}.notes i{font-style:normal;font-weight:400;color:var(--soft);text-align:right;white-space:nowrap}.notes label{border-bottom:1px solid var(--line);padding-bottom:5px}.notes i.has{color:var(--ink);font-weight:600}.notes~#val{text-align:right;font-weight:700;font-size:24px}
 .min{color:var(--brand)}.mout{color:var(--red)}.prow .pr.mout{color:var(--red)}
-.orow{grid-template-columns:44px 64px minmax(0,1fr) minmax(100px,auto) auto;cursor:default}.orow .oq{display:flex;align-items:center;gap:6px;width:138px}.oq input{width:96px;height:44px;border:2px solid var(--line);border-radius:10px;text-align:center;font-size:18px;font-weight:700;background:#fff}.oq input.wrong{border-color:var(--red)}.oq input:focus{border-color:var(--brand)}
+.orow{grid-template-columns:44px 64px minmax(0,1fr) minmax(100px,auto) auto;cursor:default}.orow .oq{display:flex;align-items:center;gap:6px;width:138px}.orow .oq{flex-wrap:wrap;width:190px}.oq button{min-width:80px;min-height:44px;padding:6px 8px}.oq small{flex-basis:100%;color:var(--soft);min-height:18px}#rbox.on{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;align-items:end}#rbox [hidden],.rcost [hidden]{display:none}.rcost{display:flex;gap:10px}.rcost input{flex:1;min-width:0}.rcost select{width:auto;flex:0 0 auto;font-size:16px;padding:0 8px}.inBox{text-align:right;margin:0;color:var(--soft)}.form #copy{margin:0;min-height:46px;padding:4px 8px}.oq input{width:96px;height:44px;border:2px solid var(--line);border-radius:10px;text-align:center;font-size:18px;font-weight:700;background:#fff}.oq input.wrong{border-color:var(--red)}.oq input:focus{border-color:var(--brand)}
 .item.grp{background:linear-gradient(#fff,#fff) padding-box;box-shadow:4px 4px 0 -1px var(--card),4px 4px 0 0 var(--line)}.item.grp.sel{box-shadow:0 0 0 2px var(--brand)}
 #kinds{height:min(56vh,560px);overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:10px}#kinds h4{position:sticky;top:0;z-index:1;margin:0;padding:6px 12px;font-size:15px;background:var(--bg)}#kinds h4 small{font-weight:400;color:var(--soft);margin-left:6px}#kinds p{padding:0 12px}#kinds button{display:grid;grid-template-columns:58px minmax(0,1fr) auto 170px;gap:12px;align-items:center;width:100%;min-height:42px;padding:5px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;scroll-margin-top:34px}#kinds .sc{position:static;text-align:center}#kinds .pr{color:var(--brand);font-weight:700;text-align:right}#kinds small{color:var(--soft);font-weight:400}#kinds .sel{background:var(--brand2);box-shadow:inset 4px 0 0 var(--brand)}
 .supRow{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}.supRow label{margin:0}.supRow small{font-weight:400;color:var(--soft)}.supRow input{text-align:right}
@@ -252,8 +252,10 @@ notesMsg:'එක් එක් නෝට්ටු සහ කාසි ගණන �
 Object.assign(T.en,{"kinds":"kinds","kind1":"kind","priceFrom":"from","groupFind":"Type a brand or size, or a number","groupHint":"↑ ↓: choose · ← →: other brand · Enter: add · Esc: go back","noBrand":"No brand","groups":"Groups","group":"Group","noGroup":"No group","newGroup":"+ New group","brandN":"Brand","sizeN":"Size","groupEn":"Group name in English","groupSi":"Group name in Sinhala","copySize":"Copy as another size","needGroup":"Type the group name.","sameName":"This name is already used. Type another size.","groupsHelp":"A group shows many brands and sizes as one button on the selling screen.","noGroups":"No groups yet.","addGroup":"Add group","editGroup":"Edit group","removeGroup":"Remove the group","removeGroupMsg":"The products stay. They are shown one by one again.","groupNext":"Next, open each product and choose this group.","f_groups":"Groups, brands and sizes","fd_groups":"One button for Biscuits, then choose the brand and size.","f_prices":"Old and new pack prices","fd_prices":"Asks which price is on the pack when both are in the shop.","offPrices":"Old packs will be sold at the new price.","whichPrice":"Which price is on the pack?","oldPacks":"Old packs","newPacks":"New packs","oldPack":"Old price","onlyPacks":"packs in the system at","packsHere":"Packs already here","keepPrice":"Keep","allNew":"All at the new price","packPrice":"Selling price on these packs","packPrice2":"Selling price","onlyThese":"Only these packs are sold at","countEach":"Count the packs for each price.","supCosts":"Suppliers and costs","supCostHelp":"Type the cost price from each supplier. Leave empty if they do not sell it. A supplier bill fills this in by itself.","lastBought":"Last bought","notBought":"Not bought yet","usualSup":"Usual supplier","cheapest":"Cheapest","cheaper":"Cheaper","buyFrom":"Buy from","from_usual":"From the usual supplier","from_cheap":"From the cheapest supplier","s_group":"By group","s_brand":"By brand","otherItems":"Other items"});
 Object.assign(T.si,{"kinds":"වර්ග","kind1":"වර්ගයක්","priceFrom":"අඩුම","groupFind":"වෙළඳ නාමය, ප්‍රමාණය හෝ අංකය ලියන්න","groupHint":"↑ ↓: තෝරන්න · ← →: වෙනත් වෙළඳ නාමයක් · Enter: එක් කරන්න · Esc: ආපසු","noBrand":"වෙළඳ නාමයක් නැත","groups":"කාණ්ඩ එකතු","group":"කාණ්ඩ එකතුව","noGroup":"එකතුවක් නැත","newGroup":"+ නව එකතුවක්","brandN":"වෙළඳ නාමය","sizeN":"ප්‍රමාණය","groupEn":"එකතුවේ නම ඉංග්‍රීසියෙන්","groupSi":"එකතුවේ නම සිංහලෙන්","copySize":"වෙනත් ප්‍රමාණයක් ලෙස පිටපත් කරන්න","needGroup":"එකතුවේ නම ලියන්න.","sameName":"මෙම නම දැනටමත් ඇත. වෙනත් ප්‍රමාණයක් ලියන්න.","groupsHelp":"වෙළඳ නාම සහ ප්‍රමාණ රැසක් විකුණුම් තිරයේ එක් බොත්තමක් ලෙස පෙන්වයි.","noGroups":"තවම එකතු නැත.","addGroup":"එකතුවක් සාදන්න","editGroup":"එකතුව වෙනස් කරන්න","removeGroup":"එකතුව ඉවත් කරන්න","removeGroupMsg":"භාණ්ඩ ඉතිරි වේ. ඒවා නැවත වෙන වෙනම පෙන්වයි.","groupNext":"ඊළඟට එක් එක් භාණ්ඩය විවෘත කර මෙම එකතුව තෝරන්න.","f_groups":"එකතු, වෙළඳ නාම සහ ප්‍රමාණ","fd_groups":"බිස්කට් සඳහා එක් බොත්තමක්, පසුව වෙළඳ නාමය සහ ප්‍රමාණය තෝරන්න.","f_prices":"පැරණි සහ නව පැකට් මිල","fd_prices":"දෙවර්ගයම කඩයේ ඇති විට පැකට්ටුවේ මිල කුමක්දැයි අසයි.","offPrices":"පැරණි පැකට් නව මිලට විකිණේ.","whichPrice":"පැකට්ටුවේ ඇති මිල කුමක්ද?","oldPacks":"පැරණි පැකට්","newPacks":"නව පැකට්","oldPack":"පැරණි මිල","onlyPacks":"පද්ධතියේ ඇති පැකට් ගණන,","packsHere":"දැනට කඩයේ ඇති පැකට්","keepPrice":"එලෙසම තබන්න:","allNew":"සියල්ල නව මිලට:","packPrice":"මෙම පැකට්වල විකුණුම් මිල","packPrice2":"විකුණුම් මිල","onlyThese":"මෙම පැකට් පමණක් විකිණෙන මිල:","countEach":"එක් එක් මිලට ඇති පැකට් ගණන් කරන්න.","supCosts":"සැපයුම්කරුවන් සහ ගැනුම් මිල","supCostHelp":"එක් එක් සැපයුම්කරුගේ ගැනුම් මිල ලියන්න. ඔවුන් විකුණන්නේ නැත්නම් හිස්ව තබන්න. සැපයුම් බිලකින් මෙය ඉබේම පිරේ.","lastBought":"අවසන් වරට ගත්තේ","notBought":"තවම ගෙන නැත","usualSup":"සාමාන්‍ය සැපයුම්කරු","cheapest":"අඩුම මිල","cheaper":"මිල අඩු","buyFrom":"මිලදී ගන්නේ","from_usual":"සාමාන්‍ය සැපයුම්කරුගෙන්","from_cheap":"මිල අඩුම සැපයුම්කරුගෙන්","s_group":"එකතුව අනුව","s_brand":"වෙළඳ නාමය අනුව","otherItems":"වෙනත් භාණ්ඩ"});
 // ---- features: the owner turns on only what this shop uses (Settings > Features). Off hides it everywhere; records are never deleted ----
-const FEATS=[['g_sell',['weight','discount','hold','groups']],['g_pay',['card','qr','credit']],['g_goods',['stock','expiry','prices','suppliers','orders']],['g_money',['expenses','notes']]],ALLF=FEATS.flatMap(x=>x[1]);
-const NEEDS={expiry:'stock',prices:'stock',suppliers:'stock',orders:'stock'},SIMPLE=['weight','discount','hold'],PRESETS={simple:SIMPLE,standard:[...SIMPLE,'card','qr','credit','stock','expiry','notes','groups','prices'],full:ALLF};
+Object.assign(T.en,{"f_boxes":"Buying by the box","fd_boxes":"Enter deliveries and orders in boxes, for example 1 box = 24 packs.","boxW":"boxes","boxW1":"box","packW":"packs","boxesIn":"Boxes","boxSize":"Packs in one box","extraPacks":"Extra packs","boxSizeOpt":"Packs in one box (optional)","boxCodeOpt":"Barcode on the box (optional)","buyBox":"Bought by the box? Enter boxes","perBox":"for 1 box","perPack":"for 1 pack","packCost":"Cost of one pack","badBoxSize":"Packs in one box must be a whole number from 2 to 999.","boxSell":"This barcode is for a whole box. Scan one pack.","unitSwap":"Change between boxes and packs"});
+Object.assign(T.si,{"f_boxes":"පෙට්ටි වශයෙන් මිලදී ගැනීම","fd_boxes":"ලැබෙන භාණ්ඩ සහ ඇණවුම් පෙට්ටි වලින් ඇතුළත් කරන්න. උදා: පෙට්ටි 1 = පැකට් 24.","boxW":"පෙට්ටි","boxW1":"පෙට්ටිය","packW":"පැකට්","boxesIn":"පෙට්ටි ගණන","boxSize":"පෙට්ටියක පැකට් ගණන","extraPacks":"අමතර පැකට්","boxSizeOpt":"පෙට්ටියක පැකට් ගණන (අවශ්‍ය නම්)","boxCodeOpt":"පෙට්ටියේ බාර්කෝඩ් (අවශ්‍ය නම්)","buyBox":"පෙට්ටි වශයෙන් ගත්තාද? පෙට්ටි ගණන ලියන්න","perBox":"පෙට්ටි 1කට","perPack":"පැකට් 1කට","packCost":"එක් පැකට්ටුවක ගැනුම් මිල","badBoxSize":"පෙට්ටියක පැකට් ගණන 2 සිට 999 දක්වා පූර්ණ සංඛ්‍යාවක් විය යුතුය.","boxSell":"මෙය සම්පූර්ණ පෙට්ටියේ බාර්කෝඩ් එකයි. එක් පැකට්ටුවක් ස්කෑන් කරන්න.","unitSwap":"පෙට්ටි සහ පැකට් අතර මාරු කරන්න"});
+const FEATS=[['g_sell',['weight','discount','hold','groups']],['g_pay',['card','qr','credit']],['g_goods',['stock','expiry','prices','boxes','suppliers','orders']],['g_money',['expenses','notes']]],ALLF=FEATS.flatMap(x=>x[1]);
+const NEEDS={expiry:'stock',prices:'stock',boxes:'stock',suppliers:'stock',orders:'stock'},SIMPLE=['weight','discount','hold'],PRESETS={simple:SIMPLE,standard:[...SIMPLE,'card','qr','credit','stock','expiry','notes','groups','prices','boxes'],full:ALLF};
 const isOn=(f,k)=>!!f[k]&&(!NEEDS[k]||!!f[NEEDS[k]]),on=k=>isOn(db.feat,k);
 const oweUs=()=>db.customers.reduce((n,c)=>n+Math.max(0,c.owes),0),weOwe=()=>db.suppliers.reduce((n,s)=>n+Math.max(0,supOwes(s)),0);
 // a screen stays open while money is still owed, so old credit can always be settled
@@ -275,6 +277,7 @@ const P=[
 let nextNo=1001;P.forEach(p=>p.short=String(p.code?nextNo++:100+p.id));
 // a group (Biscuits) holds separate products that differ in brand and size; every pack keeps its own barcode, price and stock
 const sampleGroups=[{id:1,en:'Biscuits',si:'බිස්කට්',pic:'🍪'},{id:2,en:'Water',si:'වතුර',pic:'💧'}],sampleKind={22:[1,'Parle','200 g'],23:[1,'Parle','50 g'],11:[1,'','200 g'],17:[2,'','1.5 L']};
+const sampleBox={22:24,23:48,17:12,18:12,101:24,102:24,103:12,104:30,105:24}; // packs in one box
 const moreItems=[[101,'Munchee Cream Cracker 100 g','මන්චී ක්‍රීම් ක්‍රැකර් 100 g','🍪','dry',12000,1,'Munchee','100 g',11],[102,'Munchee Cream Cracker 190 g','මන්චී ක්‍රීම් ක්‍රැකර් 190 g','🍪','dry',23000,1,'Munchee','190 g',101],[103,'Maliban Cream Cracker 190 g','මැලිබන් ක්‍රීම් ක්‍රැකර් 190 g','🍪','dry',26000,1,'Maliban','190 g',102],[104,'Maliban Marie 80 g','මැලිබන් මාරි 80 g','🍪','dry',10000,1,'Maliban','80 g',103],[105,'Water 500 ml','වතුර 500 ml','💧','drinks',7000,2,'Shop brand','500 ml',17],[106,'Water 5 L','වතුර 5 L','💧','drinks',28000,2,'Shop brand','5 L',105]].map(([id,en,si,pic,cat,price,gid,brand,size,after])=>[{id,en,si,pic,cat,price,cost:Math.round(price*.008)*100,kg:false,g100:false,code:code(id),gid,brand,size},after]);
 const isMore=p=>moreItems.some(([x])=>x.id===p.id);
 moreItems.forEach(([p,after])=>{p.short=String(nextNo++);P.splice(P.findIndex(x=>x.id===after)+1,0,p)});
@@ -345,7 +348,12 @@ function commit(then=toSearch,keep=false){
 const lineVal=l=>l.p.kg?(l.q/1000).toFixed(3):String(l.q);
 const groupOf=p=>on('groups')&&p.gid?db.groups.find(g=>g.id===p.gid):undefined;
 const words=(p,s)=>{const g=groupOf(p),h=[p.en,p.si,...(on('groups')?[p.brand,p.size,g?.en,g?.si]:[])].join(' ').toLowerCase();return s.toLowerCase().split(/\s+/).every(w=>h.includes(w))};
-const hit=(p,q)=>!q||words(p,q)||p.short.startsWith(q)||!!p.code&&p.code.includes(q); // one search rule for every list
+const hit=(p,q)=>!q||words(p,q)||p.short.startsWith(q)||!!p.code&&p.code.includes(q)||on('boxes')&&!!p.boxCode&&p.boxCode.includes(q); // one search rule for every list
+// buying by the box: the stock is always kept in packs, a box is only a way to type and show an amount
+const hasBox=p=>on('boxes')&&!p.kg&&p.box>1;
+const inBoxes=(p,q)=>({n:Math.floor(q/p.box),z:p.box,x:q%p.box}); // n boxes of z packs, and x extra packs
+const boxText=b=>`${b.n} ${t(b.n===1?'boxW1':'boxW')} × ${b.z}${b.x?` + ${b.x}`:''}`;
+const byScan=c=>P.find(p=>p.code===c)||(on('boxes')?P.find(p=>p.boxCode&&p.boxCode===c):undefined);
 const kindsText=n=>`${n} ${t(n===1?'kind1':'kinds')}`;
 const inGroup=g=>P.filter(p=>live(p)&&p.gid===g.id);
 const groupTile=g=>({id:'g'+g.id,group:g,en:g.en,si:g.si,pic:g.pic}); // one tile for the whole group
@@ -370,7 +378,7 @@ function take(s){ // a scanned barcode, a short code, or a typed name
   }
   if(!p&&!/^\d+$/.test(s))p=matches(s)[sel];
   $('#search').value='';sel=0;nav=false;arm(false);grid();
-  if(p)add(p,g);else{toast(t('notFound')+(/^\d+$/.test(s)?' '+s:''));toSearch()}
+  if(p)add(p,g);else if(byScan(s)){toast(t('boxSell'),2);toSearch()}else{toast(t('notFound')+(/^\d+$/.test(s)?' '+s:''));toSearch()}
 }
 function scanned(code){ // a real scanner, or a demo button
   const a=document.activeElement;
@@ -892,9 +900,9 @@ function productBox(p,bar='',from=null){ // from = the product this new one is c
   ${f('fen','nameEn',inp('fen',p?p.en:''))}${f('fsi','nameSi',inp('fsi',p?p.si:''))}
   ${f('fcat','category',sel('fcat',CATS.slice(2).map(c=>[c,t(c)]),src?src.cat:CATS.includes(pcat)&&!['all','kg'].includes(pcat)?pcat:'veg'))}${f('fsell','sellBy',sel('fsell',[['unit',t('byUnit')],...(on('weight')||p?.kg?[['kg',t('byKg')],['g100',t('by100')]]:[])],src?(src.g100?'g100':src.kg?'kg':'unit'):pcat==='kg'?'kg':'unit'))}${f('fno','itemNo',inp('fno',p?p.short:autoNo(bar),'numeric',5))}
   ${f('fprice','sellPrice',inp('fprice',p?m(p.price):'','decimal',12))}${f('fmrp','mrp',inp('fmrp',m(p?.mrp),'decimal',12))}${f('fcost','cost',inp('fcost',m(p?.cost),'decimal',12))}
-  ${f('fpic','picture',sel('fpic',pics.map(x=>[x,x]),src?src.pic:'🛒'))}${on('suppliers')?f('fsup','supplier',sel('fsup',[[0,t('noSup')],...db.suppliers.filter(s=>!s.off||s.id===src?.sup).map(s=>[s.id,esc(s.n)])],src?.sup||0)):''}${f('foff','selling',sel('foff',[['',t('onSale')],['1',t('stopSale')]],p?.off?'1':''))}
+  ${f('fpic','picture',sel('fpic',pics.map(x=>[x,x]),src?src.pic:'🛒'))}${on('suppliers')?f('fsup','supplier',sel('fsup',[[0,t('noSup')],...db.suppliers.filter(s=>!s.off||s.id===src?.sup).map(s=>[s.id,esc(s.n)])],src?.sup||0)):''}${f('foff','selling',sel('foff',[['',t('onSale')],['1',t('stopSale')]],p?.off?'1':''))}${on('boxes')?f('fbox','boxSizeOpt',inp('fbox',p?.box||'','numeric',3))+f('fboxcode','boxCodeOpt',inp('fboxcode',p?.boxCode||'','numeric',14)):''}${p&&gr?`<div><button id="copy" class="wideBtn">⧉ ${t('copySize')}</button></div>`:''}
   <div class="wide" id="keepBox" hidden><label for="fkeep" id="keepLabel"></label><select id="fkeep"></select></div></div>
-  <p id="info" class="info"></p><button id="swap" hidden></button>${p&&gr?`<button id="copy" class="wideBtn">⧉ ${t('copySize')}</button>`:''}${foot(t('save'))}`);
+  <p id="info" class="info"></p><button id="swap" hidden></button>${foot(t('save'))}`);
   dlg.classList.add('wideBox');
   let ownNo=!isNew,swap=null,own={fen:!isNew,fsi:!isNew};
   // the name is written from the group, brand and size until someone types a name
@@ -904,6 +912,7 @@ function productBox(p,bar='',from=null){ // from = the product this new one is c
   const info=()=>{
     $('#err').textContent='';swap=null;$('#swap').hidden=true;
     if(!ownNo)$('#fno').value=autoNo(val('fbar'));
+    if($('#fbox'))for(const id of ['fbox','fboxcode'])$('#'+id).parentNode.hidden=val('fsell')!=='unit';
     if(gr){newG();for(const [id,l] of [['fen','en'],['fsi','si']])if(!own[id])$('#'+id).value=autoName(l)}
     const a=money('fprice'),c=money('fcost'),o=[];
     if(p&&a&&a!==p.price)o.push(`${t('oldPrice')}: ${rs(unitPrice(p))}${per(p)}`);
@@ -919,13 +928,14 @@ function productBox(p,bar='',from=null){ // from = the product this new one is c
   dlg.querySelectorAll('.newG input').forEach(e=>{e.oninput=info;e.dataset.f='';});
   if($('#fgrp'))$('#fgrp').onchange=()=>{const g=db.groups.find(g=>g.id===+val('fgrp')),x=g&&inGroup(g)[0];if(isNew&&!from&&x){$('#fcat').value=x.cat;if(PICS.includes(g.pic))$('#fpic').value=g.pic}info();if(val('fgrp')==='new')$('#fgen').focus()};
   if($('#copy'))$('#copy').onclick=()=>productBox(null,'',p);
-  dlg.onscan=c=>{$('#fbar').value=c;info();(from&&!val('fsize')?$('#fsize'):val('fen')?$('#fprice'):$(gr?'#fgrp':'#fen')).focus()}; // scanning fills the barcode
+  dlg.onscan=c=>{if(document.activeElement.id==='fboxcode'){$('#fboxcode').value=c;return info()}$('#fbar').value=c;info();(from&&!val('fsize')?$('#fsize'):val('fen')?$('#fprice'):$(gr?'#fgrp':'#fen')).focus()}; // scanning fills the barcode
   info();(from?$('#fsize'):isNew&&!bar?$('#fbar'):isNew?$(gr?'#fgrp':'#fen'):$('#fprice')).focus();if(!isNew)$('#fprice').select();
   const bad=(id,k,extra='')=>{$('#err').textContent=t(k)+extra;$('#'+id).focus()};
   $('#ok').onclick=()=>{
     const en=val('fen')||val('fsi'),sell=val('fsell'),price=money('fprice'),mrp=money('fmrp'),cost=money('fcost'),code=val('fbar'),no=val('fno');
     if(code&&(!/^\d{6,14}$/.test(code)||[8,12,13].includes(code.length)&&!goodCode(code)))return bad('fbar','badBarcode');
-    const same=code&&P.find(x=>x!==p&&x.code===code);if(same)return bad('fbar','usedBarcode',' '+same[lang]);
+    const usedBy=(c,mine)=>c&&P.find(x=>x!==p&&x.code===c||(x!==p||mine)&&x.boxCode===c),same=usedBy(code);if(same)return bad('fbar','usedBarcode',' '+(same[lang]||same.en));
+    const packs=$('#fbox')&&sell==='unit'?val('fbox'):'',boxCode=$('#fbox')&&sell==='unit'?val('fboxcode'):'';
     if(gr&&val('fgrp')==='new'&&!val('fgen')&&!val('fgsi'))return bad('fgen','needGroup');
     if(!en)return bad('fen','needName');
     if(from&&P.some(x=>x.en.toLowerCase()===en.toLowerCase()))return bad('fsize','sameName');
@@ -934,6 +944,9 @@ function productBox(p,bar='',from=null){ // from = the product this new one is c
     if(mrp!==null&&price>mrp)return bad('fprice','aboveMrp');
     if(cost!==null&&!(cost>=0&&cost<1e9))return bad('fcost','badAmount');
     if(!/^[1-9]\d{2,4}$/.test(no)||+no<101)return bad('fno','badNo');
+    if((packs||boxCode)&&!(/^\d+$/.test(packs)&&+packs>=2))return bad('fbox','badBoxSize');
+    if(boxCode&&(!/^\d{6,14}$/.test(boxCode)||[8,12,13,14].includes(boxCode.length)&&!goodCode(boxCode)))return bad('fboxcode','badBarcode');
+    const sameBox=boxCode&&(boxCode===code?{en:en,[lang]:en}:usedBy(boxCode));if(sameBox)return bad('fboxcode','usedBarcode',' '+(sameBox[lang]||sameBox.en));
     const kg=sell!=='unit',owner=P.find(x=>x!==p&&x.short===no);
     if(p&&kg!==p.kg&&[lines,...held.map(h=>h.lines)].some(a=>a.some(l=>l.p===p)))return bad('fsell','inBill');
     if(p&&kg!==p.kg&&on('stock')&&stockOf(p)!==0)return bad('fsell','hasStock');
@@ -950,7 +963,7 @@ function productBox(p,bar='',from=null){ // from = the product this new one is c
       if(val('fgrp')==='new'){const n=val('fgen')||val('fgsi'),old=db.groups.find(g=>[g.en,g.si].some(y=>y.toLowerCase()===n.toLowerCase()));if(old)gid=old.id;else{gid=db.no.group++;db.groups.push({id:gid,en:n,si:val('fgsi')||n,pic:val('fpic')})}}
       Object.assign(x,{gid,brand:brandLike(val('fbrand'),p),size:val('fsize').replace(/\s+/g,' ')});
     }
-    Object.assign(x,{en,si:val('fsi')||en,pic:val('fpic'),cat:val('fcat'),price,kg,g100:sell==='g100',code,short:no,mrp,cost,off:!!val('foff'),sup:$('#fsup')?+val('fsup')||null:p?.sup??null});
+    Object.assign(x,{en,si:val('fsi')||en,pic:val('fpic'),cat:val('fcat'),price,kg,g100:sell==='g100',code,short:no,mrp,cost,off:!!val('foff'),sup:$('#fsup')?+val('fsup')||null:p?.sup??null,...($('#fbox')?{box:+packs||null,boxCode}:{})});
     if(!isNew&&oldP!==price){if(stay){x.price=oldP;keepOld(x);setPrice(x,price)}else db.batches.forEach(b=>{if(b.pid===x.id)delete b.price})}
     if(isNew){const near=from||x.gid&&P.filter(y=>y.gid===x.gid).pop();P.splice(near?P.indexOf(near)+1:P.length,0,x)} // next to its own kind
     P.forEach(p=>{const k=+p.short<1000?'loose':+p.short===db.no.bar?'bar':'';if(k&&+p.short>=db.no[k])db.no[k]=+p.short+1});
@@ -959,7 +972,7 @@ function productBox(p,bar='',from=null){ // from = the product this new one is c
   };
 }
 const goodCode=c=>{const a=[...c].map(Number),last=a.pop();return (10-a.reverse().reduce((n,d,i)=>n+d*(i%2?1:3),0)%10)%10===last}; // EAN-8, UPC-A, EAN-13
-function productScan(c){const p=P.find(p=>p.code===c);if(p){$('#psearch').value='';pcat='all';psel=plist().indexOf(p);draw();productBox(p)}else productBox(null,c)}
+function productScan(c){const p=byScan(c);if(p){$('#psearch').value='';pcat='all';psel=plist().indexOf(p);draw();productBox(p)}else productBox(null,c)}
 function groupsBox(){
   show(`<h3>${t('groups')}</h3><p>${t('groupsHelp')}</p><div id="rows">${db.groups.map(g=>`<button data-g="${g.id}"><span>${g.pic} <b>${name(g)}</b></span><span>${kindsText(P.filter(p=>p.gid===g.id).length)}</span></button>`).join('')||`<p>${t('noGroups')}</p>`}</div>${foot('+ '+t('addGroup'))}`);
   dlg.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>groupEdit(db.groups.find(g=>g.id===+b.dataset.g)));$('#ok').onclick=()=>groupEdit();($('[data-g]')||$('#ok')).focus();
@@ -1071,37 +1084,52 @@ const saveStock=m=>{dlg.close();draw();note(m)};
 function pickItem(pick){
     picker(t('receive'),t('psearch'),q=>P.filter(p=>live(p)&&hit(p,q)),p=>`<span>${p.pic} <b>${name(p)}</b> <small>${p.short}</small></span><span class="num">${qtyText({p,q:stockOf(p)})}</span>`,pick,t('noProducts'));
 }
-function receiveBox(p,done,sid){
+function receiveBox(p,done,sid,boxScan){
   if(!p){pickItem(p=>receiveBox(p));dlg.onscan=stockScan;return}
-  const k=p.g100?10:1,unit=p.kg?' (kg)':'',c0=p.sups?.[sid]?.cost??p.cost;
-  show(`<h3>${t('receive')}</h3><p>${p.pic} <b>${name(p)}</b> · ${t('inStock')}: ${qtyText({p,q:stockOf(p)})}</p><label for="rq">${t('qtyIn')}${unit}</label><input id="rq" data-f autocomplete="off" inputmode="${p.kg?'decimal':'numeric'}"><div ${on('expiry')?'':'hidden'}><label for="rexp">${t('expDate')}</label><input id="rexp" ${on('expiry')?'data-f':''} type="date" min="${isoDay()}"></div><label for="rcost">${t('costNow')}${per(p)}</label><input id="rcost" data-f autocomplete="off" inputmode="decimal" value="${c0==null?'':(c0/k/100).toFixed(2)}">${twoPrices(p)?`<label for="rprice">${t('packPrice')}</label><input id="rprice" data-f autocomplete="off" inputmode="decimal" value="${(p.price/100).toFixed(2)}">`:''}<p id="info" class="info"></p>${foot(t('save'))}`);
-  $('#rq').focus();
-  const cost=()=>{const v=$('#rcost').value.trim();return v===''?null:cents(v)*k};
+  const k=p.g100?10:1,unit=p.kg?' (kg)':'',c0=p.sups?.[sid]?.cost??p.cost,can=on('boxes')&&!p.kg;let box=hasBox(p),own=false; // own = the cost was typed here
+  show(`<h3>${t('receive')}</h3><p>${p.pic} <b>${name(p)}</b> · ${t('inStock')}: ${qtyText({p,q:stockOf(p)})}</p><div id="rbox"><div class="bx"><label for="rbx">${t('boxesIn')}</label><input id="rbx" autocomplete="off" inputmode="numeric" maxlength="5"></div><div class="bx"><label for="rsz">${t('boxSize')}</label><input id="rsz" autocomplete="off" inputmode="numeric" maxlength="3" value="${p.box||''}"></div><div><label for="rq" id="rql"></label><input id="rq" data-f autocomplete="off" inputmode="${p.kg?'decimal':'numeric'}"></div></div>${can&&!box?`<button id="rboxon" class="wideBtn">${t('buyBox')}</button>`:''}<div ${on('expiry')?'':'hidden'}><label for="rexp">${t('expDate')}</label><input id="rexp" ${on('expiry')?'data-f':''} type="date" min="${isoDay()}"></div><label for="rcost">${t('costNow')}${per(p)}</label><div class="rcost"><input id="rcost" data-f autocomplete="off" inputmode="decimal"><select id="rper" aria-label="${t('costNow')}"><option value="box">${t('perBox')}</option><option value="pack">${t('perPack')}</option></select></div>${twoPrices(p)?`<label for="rprice">${t('packPrice')}</label><input id="rprice" data-f autocomplete="off" inputmode="decimal" value="${(p.price/100).toFixed(2)}">`:''}<p id="info" class="info"></p>${foot(t('save'))}`);
+  const whole=(id,empty)=>{const v=$(id).value.trim();return v===''&&empty!==undefined?empty:/^\d+$/.test(v)?+v:NaN};
+  const size=()=>{const z=whole('#rsz');return z>=2&&z<1000?z:NaN},perBox=()=>box&&$('#rper').value==='box';
+  const qty=()=>box?whole('#rbx',0)*size()+whole('#rq',0):readQty(p,$('#rq').value);
+  const typed=()=>{const v=$('#rcost').value.trim();return v===''?null:cents(v)*k}; // for one box or one pack, as chosen
+  const cost=()=>{const v=typed();return v===null?null:perBox()?Math.round(v/size()):v};
+  const sum=q=>{const v=typed();return Math.round(perBox()?v*q/size():v*q/(p.kg?1000:1))}; // from the box cost, so the total is the same as on the bill
+  const showCost=()=>{const z=size(),v=c0==null?null:!perBox()?c0:p.boxCost?.[0]===c0&&p.boxCost[2]===z?p.boxCost[1]:c0*z;$('#rcost').value=v===null||isNaN(v)?'':(v/k/100).toFixed(2)};
+  const lay=()=>{dlg.querySelectorAll('#rbox .bx').forEach(e=>{e.hidden=!box;const i=e.querySelector('input');box?i.dataset.f='':delete i.dataset.f});$('#rbox').className=box?'on':'';$('#rql').textContent=t(box?'extraPacks':'qtyIn')+unit;$('#rper').hidden=!box;if(!own)showCost()};
+  lay();if(box&&boxScan===true)$('#rbx').value='1';
+  const first=$(box?'#rbx':'#rq');first.focus();first.select();
   const packPrice=()=>$('#rprice')?cents($('#rprice').value):p.price;
   const info=()=>{
-    const c=cost(),q=readQty(p,$('#rq').value),a=packPrice(),o=[],best=cheapest(p);$('#err').textContent='';
-    if(c>0&&a>0&&c>a)o.push(`<b class="bad">${t('belowCost')}: ${rs(a/k)}</b>`);else if(c&&q>0)o.push(`${t('total')}: ${rs(Math.round(c*q/(p.kg?1000:1)))}`);
+    const c=cost(),q=qty(),a=packPrice(),o=[],best=cheapest(p);$('#err').textContent='';
+    if(box&&q>0&&whole('#rbx',0)>0)o.push(`<b>${boxText({n:whole('#rbx',0),z:size(),x:whole('#rq',0)})} = ${q} ${t('packW')}</b>`);
+    if(perBox()&&c>0)o.push(`${t('packCost')}: ${rs(c)}`);
+    if(c>0&&a>0&&c>a)o.push(`<b class="bad">${t('belowCost')}: ${rs(a/k)}</b>`);else if(c&&q>0)o.push(`${t('total')}: ${rs(sum(q))}`);
     if(best&&c>best.cost&&best.id!==sid)o.push(`${t('cheaper')}: ${esc(supName(best.id))} ${rs(best.cost/k)}`);
     if(a>0&&a!==p.price&&stockOf(p)>0)o.push(a>p.price?`${t('packsHere')} (${stockOf(p)}): ${t('keepPrice')} ${pricesOf(p).map(rs).join(' / ')}`:`${t('onlyThese')} ${rs(a)}`);
     $('#info').innerHTML=o.join('<br>');
   };
-  $('#rq').oninput=$('#rcost').oninput=info;if($('#rprice'))$('#rprice').oninput=info;if(done)info();$('#rexp').oninput=()=>$('#err').textContent='';
+  $('#rq').oninput=$('#rbx').oninput=info;$('#rcost').oninput=()=>{own=true;info()};$('#rsz').oninput=()=>{if(!own)showCost();info()};if($('#rprice'))$('#rprice').oninput=info;if(done||boxScan===true)info();$('#rexp').oninput=()=>$('#err').textContent='';
+  $('#rper').onchange=()=>{const v=cents($('#rcost').value),z=size();if(!own)showCost();else if(v>=0&&z)$('#rcost').value=((perBox()?v*z:v/z)/100).toFixed(2);info();$('#rcost').focus();$('#rcost').select()};
+  if($('#rboxon'))$('#rboxon').onclick=()=>{const v=$('#rcost').value;box=true;$('#rboxon').remove();lay();if(own){$('#rper').value='pack';$('#rcost').value=v}info();$('#rbx').focus()};
   $('#ok').onclick=()=>{
-    const q=readQty(p,$('#rq').value),e=$('#rexp'),c=cost();
-    if(!(q>0&&q<1e8)){$('#rq').focus();return err('badQtyIn')}
+    if(box&&!size()){$('#rsz').focus();return err('badBoxSize')}
+    const q=qty(),e=$('#rexp'),c=cost(),n=box?whole('#rbx',0):0;
+    if(!(q>0&&q<1e8)){$(box&&whole('#rq',0)>=0?'#rbx':'#rq').focus();return err('badQtyIn')}
     if(e.validity.badInput||e.value&&!/^20\d\d-/.test(e.value)){e.focus();return err('badDate')}
     if(e.value&&e.value<isoDay()){e.focus();return err('oldDate')}
     if(c!=null&&!(c>=0&&c<1e9)){$('#rcost').focus();return err('badAmount')}
     const price=packPrice();if(!(price>0&&price<1e9)){$('#rprice').focus();return err('badAmount')}
-    if(done){if(!(c>0)){$('#rcost').focus();return err('needCost')}return done({q,exp:e.value||null,cost:c,...(price!==p.price?{price}:{})})}
-    if(c!=null)p.cost=c;
-    const own=deliver(p,price),b=addBatch(p,q,e.value,c??0);if(own)b.price=own;log(p,'receive',q,e.value?{exp:e.value}:{});
+    const bx=n>0?{box:{n,z:size(),x:whole('#rq',0)}}:{},bc=perBox()&&c>0?{boxCost:[c,typed(),size()]}:{};
+    if(done){if(!(c>0)){$('#rcost').focus();return err('needCost')}return done({q,exp:e.value||null,cost:c,...(price!==p.price?{price}:{}),...bx,...bc,...(perBox()?{sum:sum(q)}:{})})}
+    if(c!=null)p.cost=c;keepBox(p,{...bx,...bc});
+    const mine=deliver(p,price),b=addBatch(p,q,e.value,c??0);if(mine)b.price=mine;log(p,'receive',q,{...(e.value?{exp:e.value}:{}),...bx});
     saveStock(`${t('saved')}: ${p[lang]||p.en} +${qtyText({p,q})}`);
   };
 }
+const keepBox=(p,l)=>{if(l.box)p.box=l.box.z;if(l.boxCost)p.boxCost=l.boxCost}; // next time the same box is offered
 function stockBox(p){
   const b=batchesOf(p),n=stockOf(p);
-  show(`<h3>${p.pic} ${name(p)}</h3><div class="big"><span>${t('inStock')}</span><span class="num ${n<=0?'bad':''}">${qtyText({p,q:n})}</span></div>${n<0?`<p class="bad">${t('minusMsg')}</p>`:''}
+  show(`<h3>${p.pic} ${name(p)}</h3><div class="big"><span>${t('inStock')}</span><span class="num ${n<=0?'bad':''}">${qtyText({p,q:n})}</span></div>${hasBox(p)&&n>=p.box?`<p class="inBox num">${boxText(inBoxes(p,n))}</p>`:''}${n<0?`<p class="bad">${t('minusMsg')}</p>`:''}
   <div id="rows">${b.map(b=>`<div class="line"><div><b class="num">${qtyText({p,q:b.left})}</b>${oldPrices(p).length?` · ${rs(batchPrice(p,b))}${batchPrice(p,b)===p.price?'':` <span class="tag">${t('oldPack')}</span>`}`:''}<br><small>${t('receivedOn')} ${showDay(isoDay(new Date(b.at)))}</small></div>${!on('expiry')?'<span></span>':b.exp?badge(b):`<span class="bdg">${t('noDate')}</span>`}<button data-off="${b.id}">${t('writeOff')}</button></div>`).join('')}</div>
   <div class="menu two"><button data-do="recv">${t('receive')}</button><button data-do="count">${t('countStock')}</button><button data-do="low">${t(on('orders')?'levels':'lowLevel')}</button><button data-do="hist">${t('history')}</button>${on('suppliers')?`<button data-do="sups">${t('supCosts')}</button>`:''}</div><div class="err" id="err" role="alert"></div><div class="foot"><button data-close>${t('close')}</button></div>`);
   dlg.querySelectorAll('[data-off]').forEach(e=>e.onclick=()=>writeOffBox(db.batches.find(b=>b.id===+e.dataset.off)));
@@ -1180,12 +1208,12 @@ function supCostBox(p){
 }
 function historyBox(p){
   const l=db.log.filter(x=>x.pid===p.id).slice(-40).reverse();
-  show(`<h3>${t('history')}</h3><p>${p.pic} <b>${name(p)}</b></p><div id="rows">${l.map(x=>`<div class="line"><div><b>${t('log_'+x.type)}</b>${x.reason?' · '+t(x.reason):''}${x.ref?' · '+esc(x.ref):''}<br><small>${when(x)} · ${uname(x.by)}</small></div><b class="num ${x.q<0?'bad':''}">${x.q>0?'+':''}${x.q?qtyText({p,q:x.q}):''}</b></div>`).join('')||`<p>${t('noHistory')}</p>`}</div><div class="err" id="err" role="alert"></div><div class="foot"><button data-close id="next">${t('close')}</button></div>`);
+  show(`<h3>${t('history')}</h3><p>${p.pic} <b>${name(p)}</b></p><div id="rows">${l.map(x=>`<div class="line"><div><b>${t('log_'+x.type)}</b>${x.reason?' · '+t(x.reason):''}${x.ref?' · '+esc(x.ref):''}${x.box?' · '+boxText(x.box):''}<br><small>${when(x)} · ${uname(x.by)}</small></div><b class="num ${x.q<0?'bad':''}">${x.q>0?'+':''}${x.q?qtyText({p,q:x.q}):''}</b></div>`).join('')||`<p>${t('noHistory')}</p>`}</div><div class="err" id="err" role="alert"></div><div class="foot"><button data-close id="next">${t('close')}</button></div>`);
   $('#next').focus();
 }
 function stockScan(c){
-  const p=P.find(p=>p.code===c);
-  if(p)return receiveBox(p);
+  const p=byScan(c);
+  if(p)return receiveBox(p,undefined,undefined,p.code!==c);
   if(dlg.open&&$('#err'))$('#err').textContent=t('newCode')+' '+c;else toast(t('newCode')+' '+c);
 }
 function stepStock(d){const k=stabs();stab=k[(k.indexOf(stab)+d+k.length)%k.length];ssel=0;$('#ssearch').value='';drawStock()}
@@ -1294,7 +1322,7 @@ function personBox(x){
   };
 }
 // ---- supplier bills: one bill adds the goods to the stock and the amount to what the shop owes ----
-const lineCost=l=>Math.round(l.cost*l.q/(byId(l.pid).kg?1000:1));
+const lineCost=l=>l.sum??Math.round(l.cost*l.q/(byId(l.pid).kg?1000:1));
 function newBill(s){
   if(s&&db.draft&&!db.draft.lines.length&&!db.draft.no)db.draft=null; // nothing typed yet
   if(!db.draft){const a=s||db.suppliers.find(x=>!x.off);if(!a)return personBox();db.draft={sid:s?s.id:0,no:'',due:s?.days!=null?inDays(s.days):'',total:null,lines:[]};save()}
@@ -1304,7 +1332,7 @@ function draftBox(msg=''){
   const d=db.draft;d.lines=d.lines.filter(l=>byId(l.pid)?.kg===l.kg);
   const sum=d.lines.reduce((n,l)=>n+lineCost(l),0),sups=db.suppliers.filter(s=>!s.off||s.id===d.sid).sort((a,b)=>a.n.localeCompare(b.n));
   show(`<h3>${t('newBill')}</h3><p>${t('billHelp')}</p><div class="form"><div class="wide"><label for="bs">${t('supplier')}</label><select id="bs" data-f><option value="0">${t('chooseOne')}</option>${sups.map(s=>`<option value="${s.id}" ${s.id===d.sid?'selected':''}>${esc(s.n)}</option>`).join('')}</select></div><div><label for="bno">${t('billNo')}</label><input id="bno" data-f autocomplete="off" maxlength="20" value="${esc(d.no)}"></div><div><label for="bdue">${t('payBy')}</label><input id="bdue" data-f type="date" value="${d.due}"></div></div>
-  <div id="rows">${d.lines.map((l,i)=>{const p=byId(l.pid);return `<div class="line"><div><b>${p.pic} ${name(p)}</b><br><small>${qtyText({p,q:l.q})} × ${rs(l.cost/(p.g100?10:1))}${per(p)}${l.exp?` · ${t('expDate2')} ${showDay(l.exp)}`:''}${l.price?` · ${t('packPrice2')} ${rs(l.price)}`:''}</small></div><b class="num">${rs(lineCost(l))}</b><button data-rm="${i}" aria-label="${t('removeIt')}: ${name(p)}">✕</button></div>`}).join('')||`<p>${t('noLines')}</p>`}</div>
+  <div id="rows">${d.lines.map((l,i)=>{const p=byId(l.pid);return `<div class="line"><div><b>${p.pic} ${name(p)}</b><br><small>${l.box?`${boxText(l.box)} = ${l.q} · ${rs(l.cost)} ${t('perPack')}`:`${qtyText({p,q:l.q})} × ${rs(l.cost/(p.g100?10:1))}${per(p)}`}${l.exp?` · ${t('expDate2')} ${showDay(l.exp)}`:''}${l.price?` · ${t('packPrice2')} ${rs(l.price)}`:''}</small></div><b class="num">${rs(lineCost(l))}</b><button data-rm="${i}" aria-label="${t('removeIt')}: ${name(p)}">✕</button></div>`}).join('')||`<p>${t('noLines')}</p>`}</div>
   <button id="badd" class="wideBtn">+ ${t('addItem')}</button><label for="btot">${t('billTotal')}</label><input id="btot" autocomplete="off" inputmode="decimal" value="${((d.total??sum)/100).toFixed(2)}"><p id="info" class="info"></p><div class="err" id="err" role="alert"></div><div class="foot"><button data-close>${t('later')}</button><button id="bdel">${t('dropBill')}</button><button class="primary" id="ok">${t('save')}</button></div>`);
   dlg.classList.add('wideBox');
   if(msg)err(msg);
@@ -1314,8 +1342,8 @@ function draftBox(msg=''){
   $('#bdue').oninput=()=>{d.due=$('#bdue').value;$('#err').textContent='';save()};
   $('#bdue').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();$('#badd').focus()}};
   $('#btot').oninput=()=>{const v=$('#btot').value.trim();d.total=v===''?null:cents(v);$('#err').textContent='';info();save()};
-  const addLine=p=>{receiveBox(p,l=>{d.lines.push({pid:p.id,kg:p.kg,...l});d.total=null;save();draftBox()},d.sid);backTo(()=>draftBox())};
-  const scan=c=>{const p=P.find(p=>p.code===c);if(p)addLine(p);else $('#err').textContent=t('newCode')+' '+c};
+  const addLine=(p,boxScan)=>{receiveBox(p,l=>{d.lines.push({pid:p.id,kg:p.kg,...l});d.total=null;save();draftBox()},d.sid,boxScan);backTo(()=>draftBox())};
+  const scan=c=>{const p=byScan(c);if(p)addLine(p,p.code!==c);else $('#err').textContent=t('newCode')+' '+c};
   $('#badd').onclick=()=>{pickItem(addLine);dlg.onscan=scan;backTo(()=>draftBox())};dlg.onscan=scan;
   dlg.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{d.lines.splice(+b.dataset.rm,1);d.total=null;save();draftBox()});
   $('#bdel').onclick=()=>ask(t('dropBill')+'?',`<p>${t('dropMsg')}</p>`,()=>{db.draft=null;draw()},()=>draftBox(),t('dropBill'),t('cancel'));
@@ -1330,15 +1358,15 @@ function draftBox(msg=''){
     if(d.lines.some(l=>l.exp&&l.exp<isoDay()))return err('oldDate');
     if(!(total>0&&total<1e10)){$('#btot').focus();return err('badAmount')}
     const b={id:db.no.sbill++,sid:s.id,no:d.no,due:d.due||null,total,at:new Date().toISOString(),by:boss,lines:d.lines.map(l=>{
-      const p=byId(l.pid),own=deliver(p,l.price),x=addBatch(p,l.q,l.exp,l.cost);if(own)x.price=own;x.sid=s.id;p.cost=l.cost;p.sup||=s.id;(p.sups??={})[s.id]={cost:l.cost,at:x.at};log(p,'receive',l.q,{ref:d.no});
-      return {...snap({p,q:l.q}),cost:l.cost,sum:lineCost(l),exp:l.exp||null,batch:x.id};
+      const p=byId(l.pid),own=deliver(p,l.price),x=addBatch(p,l.q,l.exp,l.cost);if(own)x.price=own;x.sid=s.id;p.cost=l.cost;p.sup||=s.id;(p.sups??={})[s.id]={cost:l.cost,at:x.at};keepBox(p,l);log(p,'receive',l.q,{ref:d.no,...(l.box?{box:l.box}:{})});
+      return {...snap({p,q:l.q}),cost:l.cost,sum:lineCost(l),exp:l.exp||null,batch:x.id,...(l.box?{box:l.box}:{})};
     })};
     db.sbills.push(b);db.draft=null;draw();note(`${t('saved')}: ${s.n} · ${b.no}`);accountBox(s);
   };
 }
 function supBillBox(b){
   const s=db.suppliers.find(s=>s.id===b.sid);
-  show(`<h3>${t('supBill')} · ${esc(b.no)}</h3><p>${esc(s.n)} · ${showDay(isoDay(new Date(b.at)))} · ${uname(b.by)}${b.due?`<br>${t('payBy')}: ${showDay(b.due)}`:''}</p><div id="rows">${b.lines.map(l=>`<div class="line"><div><b>${name(l.p)}</b><br><small>${qtyText(l)} × ${rs(l.cost/(l.p.g100?10:1))}${per(l.p)}${l.exp?` · ${t('expDate2')} ${showDay(l.exp)}`:''}</small></div><b class="num">${rs(l.sum)}</b><span></span></div>`).join('')||`<p>${t('sampleBill')}</p>`}</div><div class="big"><span>${t('total')}</span><span class="num">${rs(b.total)}</span></div><div class="err" id="err" role="alert"></div><div class="foot"><button data-close id="next">${t('close')}</button><button id="void" ${on('suppliers')?'':'hidden'}>${t('cancelBill')}</button></div>`);
+  show(`<h3>${t('supBill')} · ${esc(b.no)}</h3><p>${esc(s.n)} · ${showDay(isoDay(new Date(b.at)))} · ${uname(b.by)}${b.due?`<br>${t('payBy')}: ${showDay(b.due)}`:''}</p><div id="rows">${b.lines.map(l=>`<div class="line"><div><b>${name(l.p)}</b><br><small>${l.box?`${boxText(l.box)} = ${l.q} · ${rs(l.cost)} ${t('perPack')}`:`${qtyText(l)} × ${rs(l.cost/(l.p.g100?10:1))}${per(l.p)}`}${l.exp?` · ${t('expDate2')} ${showDay(l.exp)}`:''}</small></div><b class="num">${rs(l.sum)}</b><span></span></div>`).join('')||`<p>${t('sampleBill')}</p>`}</div><div class="big"><span>${t('total')}</span><span class="num">${rs(b.total)}</span></div><div class="err" id="err" role="alert"></div><div class="foot"><button data-close id="next">${t('close')}</button><button id="void" ${on('suppliers')?'':'hidden'}>${t('cancelBill')}</button></div>`);
   $('#next').focus();
   $('#void').onclick=()=>{
     const a=b.lines.map(l=>db.batches.find(x=>x.id===l.batch));
@@ -1584,23 +1612,28 @@ const tip=e=>{
 };
 $('#rbody').addEventListener('pointerover',tip);$('#rbody').addEventListener('click',tip);$('#rbody').addEventListener('pointerleave',tip);
 // ---- order list: what to buy, worked out from recent sales, the stock and the lowest and highest levels ----
-let otab='need',oq={},ofil={sup:'all',days:30,cover:7,from:'usual'}; // oq = amounts typed by hand
+let otab='need',oq={},ounit={}, // ounit = items ordered in packs although they come in boxes
+  ofil={sup:'all',days:30,cover:7,from:'usual'}; // oq = amounts typed by hand
 const usable=p=>Math.max(0,batchesOf(p).filter(b=>!isOld(b)).reduce((n,b)=>n+b.left,0)-(db.over[p.id]||0)); // expired goods cannot be sold
 const orderSup=p=>ofil.from==='cheap'&&cheapest(p)?.id||p.sup||0; // who to buy this item from
 const orderCostOf=p=>on('suppliers')&&p.sups?.[orderSup(p)]?.cost||p.cost||0;
+const byBox=p=>hasBox(p)&&!ounit[p.id];
 function orderPlan(){
   const to=isoDay(),{days,cover,sup}=ofil,R=report(addDays(to,1-days),to);
   return P.filter(live).filter(p=>!shown('suppliers')||sup==='all'||orderSup(p)===+sup).map(p=>{
     const have=usable(p),sold=Math.max(0,R.items.get(p.id)?.q||0),day=sold/days,low=p.low??0,want=Math.ceil(day*cover);
     const q=have<=low||have<want?Math.max(0,(p.max??want+low)-have):0,step=p.kg?(p.g100?100:500):1;
-    return {p,have,day,q:Math.ceil(q/step)*step,need:q>0||have<=0||isLow(p)};
+    let n=Math.ceil(q/step)*step;
+    if(n&&byBox(p)){n=Math.ceil(n/p.box);if(p.max&&have+n*p.box>p.max)n=Math.max(1,n-1);n*=p.box} // whole boxes, but not over the most to keep
+    return {p,have,day,q:n,need:q>0||have<=0||isLow(p)};
   });
 }
-const orderText=x=>oq[x.p.id]??(x.q?plainQty(x.p,x.q):''),orderQty=x=>{const v=orderText(x).trim();return v===''?0:readQty(x.p,v)};
+const orderText=x=>oq[x.p.id]??(x.q?byBox(x.p)?String(x.q/x.p.box):plainQty(x.p,x.q):''),orderQty=x=>{const v=orderText(x).trim();return v===''?0:readQty(x.p,v)*(byBox(x.p)?x.p.box:1)};
 const orderCost=l=>l.reduce((n,x)=>n+Math.round(orderCostOf(x.p)*(orderQty(x)||0)/unitOf(x.p)),0);
 const olist=(l=orderPlan())=>{const q=$('#osearch').value.trim().toLowerCase();return l.filter(x=>(otab==='all'||x.need||orderQty(x)!==0)&&hit(x.p,q))};
 const supName=id=>db.suppliers.find(s=>s.id===id)?.n||t('noSup');
 const orderSum=l=>$('#osum').textContent=`${t('estCost')} ${rs(orderCost(l))}`;
+const boxSum=x=>{const q=orderQty(x);return byBox(x.p)?q>=0?`× ${x.p.box} = ${q} ${t('packW')}`:'':''};
 function drawOrders(){
   if(ofil.sup!=='all'&&+ofil.sup&&!db.suppliers.some(s=>s.id===+ofil.sup))ofil.sup='all';
   const l=orderPlan(),opt=(id,o,v)=>$(id).innerHTML=o.map(([a,b])=>`<option value="${a}" ${String(a)===String(v)?'selected':''}>${b}</option>`).join(''),n=l.filter(x=>x.need||orderQty(x)!==0).length;
@@ -1611,7 +1644,7 @@ function drawOrders(){
   $('#otabs').innerHTML=[['need',n],['all',l.length]].map(([k,n])=>`<button data-otab="${k}" aria-pressed="${k===otab}">${t('o_'+k)} (${n})</button>`).join('');orderSum(l);
   $('#orows').innerHTML=olist(l).map(x=>{
     const p=x.p,per=p.kg?(x.day/1000).toFixed(x.day<100?2:1)+' kg':x.day.toFixed(x.day<10?1:0),left=x.day?x.have/x.day:0,c=supCosts(p),mine=c.find(y=>y.id===orderSup(p)),k=p.g100?10:1;
-    return `<div class="prow orow"><span class="pic">${p.pic}</span><span class="sc num">${p.short}</span><span class="nm"><b>${name(p)}</b><br><small>${x.day?`${t('soldDay')} ${per} · ${t('lastsFor')} ${left<1?t('lessDay'):daysText(Math.floor(left))}`:t('noSales')}${shown('suppliers')&&ofil.sup==='all'?' · '+esc(supName(orderSup(p))):''}${mine&&c.length>1?`${ofil.sup==='all'?'':' ·'} ${rs(mine.cost/k)}`:''}${mine&&c[0].cost<mine.cost?`<br><b class="min">${t('cheaper')}: ${esc(supName(c[0].id))} ${rs(c[0].cost/k)}</b>`:''}</small></span><span class="pr num ${x.have<=(p.low??0)?'bad':''}"><small>${t('inStock')}</small><br>${qtyText({p,q:x.have})}</span><span class="oq"><input data-oq="${p.id}" class="${orderQty(x)>=0?'':'wrong'}" autocomplete="off" inputmode="decimal" maxlength="8" placeholder="0" aria-label="${t('o_need')}: ${name(p)}" value="${esc(orderText(x))}">${p.kg?'kg':''}</span></div>`}).join('')||`<p class="empty">${t(otab==='need'&&!$('#osearch').value.trim()?'noOrder':'noProducts')}</p>`;
+    return `<div class="prow orow"><span class="pic">${p.pic}</span><span class="sc num">${p.short}</span><span class="nm"><b>${name(p)}</b><br><small>${x.day?`${t('soldDay')} ${per} · ${t('lastsFor')} ${left<1?t('lessDay'):daysText(Math.floor(left))}`:t('noSales')}${shown('suppliers')&&ofil.sup==='all'?' · '+esc(supName(orderSup(p))):''}${mine&&c.length>1?`${ofil.sup==='all'?'':' ·'} ${rs(mine.cost/k)}`:''}${mine&&c[0].cost<mine.cost?`<br><b class="min">${t('cheaper')}: ${esc(supName(c[0].id))} ${rs(c[0].cost/k)}</b>`:''}</small></span><span class="pr num ${x.have<=(p.low??0)?'bad':''}"><small>${t('inStock')}</small><br>${qtyText({p,q:x.have})}</span><span class="oq"><input data-oq="${p.id}" class="${orderQty(x)>=0?'':'wrong'}" autocomplete="off" inputmode="decimal" maxlength="8" placeholder="0" aria-label="${t('o_need')}: ${name(p)}" value="${esc(orderText(x))}">${p.kg?'kg':hasBox(p)?`<button data-ou="${p.id}" title="${t('unitSwap')}" aria-label="${t('unitSwap')}: ${name(p)}">${t(byBox(p)?'boxW':'packW')}</button><small class="num">${boxSum(x)}</small>`:''}</span></div>`}).join('')||`<p class="empty">${t(otab==='need'&&!$('#osearch').value.trim()?'noOrder':'noProducts')}</p>`;
 }
 // the chosen items by supplier, or null when there is nothing to order or an amount is wrong
 function chosenOrder(){
@@ -1622,15 +1655,15 @@ function chosenOrder(){
 }
 function orderPaper(){
   const g=chosenOrder();if(!g)return;
-  show(`<h3 class="noprint">${t('orders')}</h3><div id="receipt" class="report"><div class="c">${shopHead()}<br>${t('proto')}<br><b>${t('orders')}</b><br>${showDay(isoDay())}</div>${g.map(([id,l])=>`<hr>${id<0?'':`<b>${esc(supName(id))}</b>${pair(esc(db.suppliers.find(s=>s.id===id)?.phone||''),'')}`}${l.map(x=>pair(name(x.p),`<b>${qtyText({p:x.p,q:orderQty(x)})}</b>`)).join('')}`).join('')}</div><div class="err" id="err" role="alert"></div><div class="foot noprint"><button data-close id="next">${t('close')}</button>${hosted?'':`<button class="primary" id="print">${t('printIt')}</button>`}</div>`);
+  show(`<h3 class="noprint">${t('orders')}</h3><div id="receipt" class="report"><div class="c">${shopHead()}<br>${t('proto')}<br><b>${t('orders')}</b><br>${showDay(isoDay())}</div>${g.map(([id,l])=>`<hr>${id<0?'':`<b>${esc(supName(id))}</b>${pair(esc(db.suppliers.find(s=>s.id===id)?.phone||''),'')}`}${l.map(x=>pair(name(x.p),`<b>${byBox(x.p)?boxText(inBoxes(x.p,orderQty(x)))+' = ':''}${qtyText({p:x.p,q:orderQty(x)})}</b>`)).join('')}`).join('')}</div><div class="err" id="err" role="alert"></div><div class="foot noprint"><button data-close id="next">${t('close')}</button>${hosted?'':`<button class="primary" id="print">${t('printIt')}</button>`}</div>`);
   if($('#print'))$('#print').onclick=()=>print();($('#print')||$('#next')).focus();
 }
 function orderFile(){
   const g=chosenOrder(),n=c=>(c/100).toFixed(2);if(!g)return null;
-  return {name:`order-${isoDay()}.csv`,text:csv([[t('supplier'),t('itemNo'),t('barcode'),t('item'),t('qty'),t('unit'),t('estCost')+' (Rs.)'],...g.flatMap(([id,l])=>l.map(x=>[id<0?'':supName(id),x.p.short,x.p.code||'',x.p[lang]||x.p.en,plainQty(x.p,orderQty(x)),x.p.kg?'kg':'',n(orderCost([x]))]))])};
+  return {name:`order-${isoDay()}.csv`,text:csv([[t('supplier'),t('itemNo'),t('barcode'),t('item'),t('qty'),t('unit'),...(on('boxes')?[t('boxesIn'),t('boxSize')]:[]),t('estCost')+' (Rs.)'],...g.flatMap(([id,l])=>l.map(x=>[id<0?'':supName(id),x.p.short,x.p.code||'',x.p[lang]||x.p.en,plainQty(x.p,orderQty(x)),x.p.kg?'kg':'',...(on('boxes')?byBox(x.p)?[orderQty(x)/x.p.box,x.p.box]:['','']:[]),n(orderCost([x]))]))])};
 }
 function orderScan(c){
-  const p=P.find(p=>p.code===c&&live(p));if(!p)return toast(t('newCode')+' '+c);
+  const p=byScan(c);if(!p||!live(p))return toast(t('newCode')+' '+c);
   if(shown('suppliers')&&ofil.sup!=='all'&&orderSup(p)!==+ofil.sup)ofil.sup='all';
   otab='all';$('#osearch').value='';drawOrders();const e=$(`[data-oq="${p.id}"]`);e.scrollIntoView({block:'center'});e.focus();e.select();
 }
@@ -1639,13 +1672,18 @@ $('#orders').addEventListener('click',e=>{
   if(b.id==='oback')closeView();
   if(b.id==='oprint')orderPaper();
   if(b.id==='ocsv'){const f=orderFile();if(f)download(f)}
+  if(b.dataset.ou){ // the typed amount is changed too, so 2 boxes become 48 packs
+    const p=byId(+b.dataset.ou),had=oq[p.id]!==undefined,q=orderQty({p,q:0});ounit[p.id]=!ounit[p.id];
+    if(had)oq[p.id]=q>=0?String(byBox(p)?Math.ceil(q/p.box):q):'';
+    drawOrders();const e=$(`[data-oq="${p.id}"]`);e?.focus();e?.select();
+  }
   if(b.dataset.otab){otab=b.dataset.otab;$('#osearch').value='';drawOrders();toSearch()}
 });
 $('#osearch').oninput=drawOrders;
 $('#osup').onchange=$('#odays').onchange=$('#ocover').onchange=$('#ofrom').onchange=()=>{ofil={from:$('#ofrom').value||'usual',sup:$('#osup').value,days:+$('#odays').value,cover:+$('#ocover').value};drawOrders()};
 $('#orows').addEventListener('input',e=>{
   const id=e.target.dataset.oq;if(!id)return;const p=byId(+id),v=e.target.value.trim();oq[id]=e.target.value;
-  e.target.classList.toggle('wrong',v!==''&&!(readQty(p,v)>=0));orderSum(orderPlan());
+  e.target.classList.toggle('wrong',v!==''&&!(readQty(p,v)>=0));const m=e.target.parentNode.querySelector('small');if(m)m.textContent=boxSum({p,q:0});orderSum(orderPlan());
 });
 $('#orders').addEventListener('keydown',e=>{
   const all=[...$('#orows').querySelectorAll('[data-oq]')],i=all.indexOf(e.target),go=x=>{if(x){x.focus();x.select()}},find=e.target.id==='osearch';
@@ -1859,7 +1897,7 @@ const fresh=()=>({no:{sale:1,return:1,credit:1,shift:1,loose:122,bar:1019},sales
 let db=fresh(),pays=[],user=null;
 const pack=a=>a.map(l=>l.pr!==undefined?[l.p.id,l.q,l.pr]:[l.p.id,l.q]),unpack=a=>a.map(([id,q,pr])=>({p:P.find(p=>p.id===id),q,...(pr!=null?{pr}:{})})).filter(l=>l.p);
 const samples=JSON.stringify(P);
-function loadProducts(){db.no.loose??=122;db.no.bar??=1013;P.splice(0,P.length,...(db.products||JSON.parse(samples)));if(!db.batches)sampleStock();if(!db.groups)addGroups();loadPeople();db.pastDay??=isoDay();db.no.user??=1;loadSettings()}
+function loadProducts(){db.no.loose??=122;db.no.bar??=1013;P.splice(0,P.length,...(db.products||JSON.parse(samples)));if(!db.batches)sampleStock();if(!db.groups)addGroups();P.forEach(p=>{if(p.box===undefined){p.box=sampleBox[p.id]||null;p.boxCode=p.id===101?ean('200000009101'):''}});loadPeople();db.pastDay??=isoDay();db.no.user??=1;loadSettings()}
 function addGroups(){ // also brings the sample groups to data saved by an older version
   db.groups=JSON.parse(JSON.stringify(sampleGroups));db.no.group=3;
   P.forEach(p=>{const k=sampleKind[p.id];if(k&&p.gid===undefined)[p.gid,p.brand,p.size]=k});
